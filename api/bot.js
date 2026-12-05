@@ -92,7 +92,13 @@ async function handle(u, req) {
       lang: me?.lang || (m.from.language_code === "ru" ? "ru" : "uz"), firstSeen: me?.firstSeen || Date.now(), lastSeen: Date.now(),
     }, true);
     if (!me?.langSet) return chooseLanguage(chat);
-    return welcome(chat, lang, m.from.first_name, base);
+    await welcome(chat, lang, m.from.first_name, base);
+    // A courier: the same Menu button opens the courier screens.
+    if (await getDoc("couriers/" + uid).then((c) => c && c.active !== false)) {
+      await tgApi("sendMessage", { chat_id: chat, parse_mode: "HTML", reply_markup: { inline_keyboard: [[{ text: "🛵 Kuryer ilovasi", web_app: { url: base } }]] },
+        text: lang === "ru" ? "🛵 <b>Вы курьер.</b> Меню открывает экран курьера: включите смену, и новые заказы будут приходить сюда." : "🛵 <b>Siz kuryersiz.</b> Menyu kuryer ekranini ochadi: smenani yoqing, yangi buyurtmalar shu yerga keladi." });
+    }
+    return;
   }
   if (cmd === "/til" || cmd === "/lang" || both("lang").includes(text)) return chooseLanguage(chat);
   if (cmd === "/id") return tgApi("sendMessage", { chat_id: chat, text: tr(lang, "yourId", { id: uid }), parse_mode: "HTML" });

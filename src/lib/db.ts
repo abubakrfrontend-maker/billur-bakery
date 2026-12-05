@@ -20,11 +20,19 @@ export interface Order {
   status: Status; history: { st: Status; at: number }[];
   lat?: number; lng?: number;                         // delivery point picked on the map
   recipient?: { name: string; phone: string } | null; // someone else receives the order
+  // delivery by a courier (set by the server)
+  courierId?: string; courierName?: string; courierPhone?: string; takenAt?: number; arrivedAt?: number; deliveredAt?: number;
+  etaAt?: number; courierLoc?: { lat: number; lng: number; at: number }; cashStatus?: "held" | "pending" | "settled";
+  problems?: { code: string; at: number }[];
+}
+export interface Courier {
+  id: string; name: string; phone: string; active?: boolean; onShift?: boolean; shiftSince?: number;
+  loc?: { lat: number; lng: number; at: number } | null; createdAt?: number;
 }
 export interface Customer { uid: string; name: string; phone: string; lang: string; firstSeen: number; lastSeen: number }
 export interface DB {
   settings: Settings; categories: Category[]; products: Product[]; slides: Slide[]; promos: Promo[]; branches: Branch[];
-  orders: Order[]; customers: Customer[];
+  orders: Order[]; customers: Customer[]; couriers: Courier[];
 }
 type ShopKey = "settings" | "categories" | "products" | "slides" | "promos" | "branches";
 const SHOP_KEYS: ShopKey[] = ["settings", "categories", "products", "slides", "promos", "branches"];
@@ -33,8 +41,8 @@ const SHOP_KEYS: ShopKey[] = ["settings", "categories", "products", "slides", "p
 if (import.meta.env.DEV && new URLSearchParams(location.search).has("local")) sessionStorage.setItem("billur.local", "1");
 export const REMOTE = firebaseConfig !== null && !(import.meta.env.DEV && sessionStorage.getItem("billur.local") === "1");
 const KEY = REMOTE ? "billur.cache.v1" : "billur.db.v1"; // remote mode keeps only a copy of the catalogue for a fast start
-const fresh = (): DB => ({ ...structuredClone(SEED), orders: [], customers: [] });
-const empty = (): DB => ({ settings: structuredClone(SEED.settings), categories: [], products: [], slides: [], promos: [], branches: [], orders: [], customers: [] });
+const fresh = (): DB => ({ ...structuredClone(SEED), orders: [], customers: [], couriers: [] });
+const empty = (): DB => ({ settings: structuredClone(SEED.settings), categories: [], products: [], slides: [], promos: [], branches: [], orders: [], customers: [], couriers: [] });
 
 let cached = false;
 function load(): DB {
@@ -44,7 +52,7 @@ function load(): DB {
     if (raw) {
       const d = JSON.parse(raw);
       cached = true;
-      return { ...base, ...d, settings: { ...base.settings, ...d.settings }, ...(REMOTE ? { orders: [], customers: [] } : {}) };
+      return { ...base, ...d, settings: { ...base.settings, ...d.settings }, ...(REMOTE ? { orders: [], customers: [], couriers: [] } : {}) };
     }
   } catch { /* corrupted or blocked storage: start from the defaults */ }
   return base;
@@ -147,15 +155,15 @@ function startShop() {
   )).catch(report);
 }
 
-/** Mini app start. Returns the customer's id when Telegram confirmed who it is, otherwise "". */
-export async function startCustomer(initData: string): Promise<string> {
-  if (!REMOTE) return "";
+/** Mini app start. Returns the customer's id (and whether they are a courier) when Telegram confirmed who it is. */
+export async function startCustomer(initData: string): Promise<{ uid: string; courier: boolean }> {
+  if (!REMOTE) return { uid: "", courier: false };
   startShop();
-  if (!initData) return ""; // a plain browser: the catalogue is public, ordering needs Telegram
+  if (!initData) return { uid: "", courier: false }; // a plain browser: the catalogue is public, ordering needs Telegram
   const r = await remote!;
-  const uid = await r.signInTelegram(initData);
-  r.watchMyOrders(uid, applyOrders, report);
-  return uid;
+  const me = await r.signInTelegram(initData);
+  r.watchMyOrders(me.uid, applyOrders, report);
+  return me;
 }
 
 export type StaffState = "loading" | "in" | "out";
@@ -169,6 +177,7 @@ export function startStaff(cb: (state: StaffState, email: string) => void) {
       watching = true;
       r.watchAllOrders(applyOrders, report);
       r.watchCustomers((rows) => { db = { ...db, customers: rows as Customer[] }; emit(); }, report);
+      r.watchCouriers((rows) => { db = { ...db, couriers: rows as Courier[] }; emit(); }, report);
     }
     cb(state, email);
   })).catch(report);
@@ -246,3 +255,9 @@ export function touchCustomer(c: { uid: string; name?: string; phone?: string; l
   if (old && old.name === next.name && old.phone === next.phone && old.lang === next.lang && now - old.lastSeen < 60000) return;
   setDb({ customers: old ? db.customers.map((x) => (x.uid === c.uid ? next : x)) : [...db.customers, next] });
 }
+
+// ---- couriers (admin panel, remote mode) -------------------------------------
+export const saveCourier = async (id: string, data: Partial<Courier>) => (await remote!).saveCourier(id, data);
+export const deleteCourier = async (id: string) => (await remote!).deleteCourierDoc(id);
+/** Admin actions on orders that only the server may write. */
+export const staffAction = async <T,>(action: string, extra: object) => callApi<T>("staff", { idToken: await staffToken(), action, ...extra });

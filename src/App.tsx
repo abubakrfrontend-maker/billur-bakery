@@ -14,6 +14,8 @@ import Orders, { OrderPage } from "./pages/Orders";
 import Addresses from "./pages/Addresses";
 import { Favorites, LangSwitch, MenuRows, Profile, Promos } from "./pages/More";
 import { SHOP, useDbReady } from "./lib/db";
+import CourierApp from "./courier/CourierApp";
+import { useMode } from "./courier/mode";
 
 const TABS = ["home", "catalog", "cart", "promos", "profile"];
 const NO_NAV = ["product", "checkout", "order"];
@@ -94,6 +96,8 @@ export default function App() {
   useEffect(() => setBackButton(canGoBack() || !TABS.includes(route.name), () => back("/")), [route.path, route.name]);
 
   const ready = useDbReady();
+  const mode = useMode();
+  if (mode.courier && mode.view === "courier") return <CourierApp />;
   // First launch with a backend: nothing is cached yet, so wait for the catalogue.
   if (!ready) return <div className="splash"><Logo /><span>{t("loading")}</span></div>;
 

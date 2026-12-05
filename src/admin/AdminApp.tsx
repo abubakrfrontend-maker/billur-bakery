@@ -8,12 +8,14 @@ import Products from "./pages/Products";
 import Categories from "./pages/Categories";
 import { Banners, Promos } from "./pages/Marketing";
 import Customers from "./pages/Customers";
+import Couriers from "./pages/Couriers";
 import Settings from "./pages/Settings";
 
-type Route = "dashboard" | "orders" | "products" | "categories" | "banners" | "promos" | "customers" | "settings";
+type Route = "dashboard" | "orders" | "couriers" | "products" | "categories" | "banners" | "promos" | "customers" | "settings";
 const NAV: ({ section: string } | { route: Route; label: string; icon: IconName })[] = [
   { route: "dashboard", label: "Boshqaruv paneli", icon: "layout-dashboard" },
   { route: "orders", label: "Buyurtmalar", icon: "clipboard-list" },
+  { route: "couriers", label: "Kuryerlar", icon: "bike" },
   { section: "Katalog" },
   { route: "products", label: "Mahsulotlar", icon: "package" },
   { route: "categories", label: "Kategoriyalar", icon: "layout-grid" },
@@ -147,6 +149,7 @@ export default function AdminApp() {
         <main key={route}>
           {route === "dashboard" && <Dashboard />}
           {route === "orders" && <Orders />}
+          {route === "couriers" && <Couriers />}
           {route === "products" && <Products />}
           {route === "categories" && <Categories />}
           {route === "banners" && <Banners />}

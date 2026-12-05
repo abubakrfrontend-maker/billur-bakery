@@ -194,6 +194,13 @@ button:disabled { opacity: .4; cursor: default; }
 .a-order-side dt:first-child { margin-top: 0; }
 .a-order-side dd { margin: 2px 0 0 22px; font-weight: 600; overflow-wrap: anywhere; }
 .a-maplinks { display: flex; gap: 12px; }
+.a-select.sm { height: 34px; font-size: 13px; width: 100%; max-width: 260px; }
+.a-tag { display: inline-block; margin: 6px 6px 0 0; padding: 2px 8px; border-radius: 99px; background: var(--color-cream); color: var(--color-primary); font-size: 11px; font-weight: 700; }
+.a-tag.bad { background: #FDE2DF; color: #C0291F; }
+.a-cmap { height: 320px; border-radius: 12px; overflow: hidden; }
+.a-cmark { display: inline-flex; align-items: center; gap: 4px; transform: translate(-50%, -50%); padding: 4px 9px 4px 6px; border-radius: 99px; background: #2B1810; color: #fff; font: 700 12px/1 var(--font-sans); white-space: nowrap; box-shadow: 0 3px 10px rgb(30 14 6 / .35); }
+.a-cmark b { font-weight: 700; }
+.a-table td.c-st small { display: block; margin-top: 4px; }
 .a-maplinks a { color: var(--color-primary); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .a-order-side h3 { font-size: 12px; font-weight: 800; margin: 18px 0 8px; }
 .a-history li { display: flex; align-items: center; gap: 10px; padding: 4px 0; font-size: 13px; }
@@ -346,6 +353,15 @@ button:disabled { opacity: .4; cursor: default; }
   .a-t-customers .c-sum { grid-area: 2 / 2; }
   .a-t-customers .c-last { grid-area: 3 / 1 / 4 / 3; font-size: 12.5px; }
   .a-t-customers .c-lang, .a-t-customers .c-seen { display: none; }
+  .a-t-couriers tr { grid-template-columns: 1fr auto; }
+  .a-t-couriers .c-main { grid-area: 1 / 1 / 2 / 2; }
+  .a-t-couriers .c-toggle { grid-area: 1 / 2; justify-self: end; }
+  .a-t-couriers .c-st { grid-area: 2 / 1; }
+  .a-t-couriers .c-count { grid-area: 2 / 2; }
+  .a-t-couriers .c-count::before { content: "yoʻlda / bugun: "; color: var(--color-muted); font-weight: 500; }
+  .a-t-couriers .c-sum { grid-area: 3 / 1; text-align: left; }
+  .a-t-couriers .c-act { grid-area: 3 / 2; }
+  .a-cmap { height: 240px; }
 }
 @media (max-width: 520px) {
   .a-stats { grid-template-columns: 1fr 1fr; gap: 10px; }

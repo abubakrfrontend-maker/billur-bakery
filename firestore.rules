@@ -22,6 +22,11 @@ service cloud.firestore {
       allow read: if staff() || (signedIn() && request.auth.uid == uid);
       allow write: if false;
     }
+    // Couriers: managed by staff in the admin panel; shift and location are written by the server.
+    match /couriers/{id} {
+      allow read: if staff() || (signedIn() && request.auth.uid == id);
+      allow write: if staff();
+    }
     // A staff member can check their own record (the admin panel does this after sign-in).
     match /staff/{uid} {
       allow read: if signedIn() && request.auth.uid == uid;

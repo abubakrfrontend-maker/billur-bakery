@@ -9,6 +9,7 @@ import { useT } from "../i18n";
 import { Empty, Icon, PageHead, Photo, Sheet, toast } from "../components/ui";
 import type { IconName } from "../components/icons";
 import { GridCard } from "../components/cards";
+import { showView, useMode } from "../courier/mode";
 
 export function Favorites() {
   const { t } = useT();
@@ -134,7 +135,8 @@ export function MenuRows({ onNavigate }: { onNavigate?: () => void }) {
 }
 
 export function Profile() {
-  const { t } = useT();
+  const { t, lang } = useT();
+  const mode = useMode();
   const s = useStore();
   const [sheet, setSheet] = useState(false);
   const name = s.profile.name || t("pr.guest");
@@ -160,6 +162,7 @@ export function Profile() {
           <div className="row-main"><span>{t("pr.support")}</span><b>{SHOP.phone}</b></div></li>
       </ul>
 
+      {mode.courier && <div className="pad"><button type="button" className="btn btn-wide" onClick={() => showView("courier")}><Icon name="bike" size={16} stroke={2} />{lang === "ru" ? "Режим курьера" : "Kuryer rejimi"}</button></div>}
       <ProfileSheet open={sheet} onClose={() => setSheet(false)} />
     </div>
   );

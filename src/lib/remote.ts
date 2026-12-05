@@ -43,9 +43,9 @@ export async function api<T>(path: string, body: object): Promise<T> {
 // ---- customer (Telegram) ----
 /** Proves who we are to the server with Telegram's signed initData and signs in to Firebase. */
 export async function signInTelegram(initData: string) {
-  const { token, uid } = await api<{ token: string; uid: string }>("auth", { initData });
+  const { token, uid, courier } = await api<{ token: string; uid: string; courier?: boolean }>("auth", { initData });
   await signInWithCustomToken(auth, token);
-  return uid;
+  return { uid, courier: courier === true };
 }
 export const watchMyOrders = (uid: string, cb: (orders: unknown[]) => void, onError: (e: Error) => void) =>
   onSnapshot(query(collection(fs, "orders"), where("uid", "==", uid), limit(100)), (s) => cb(s.docs.map((d) => d.data())), onError);
@@ -71,6 +71,11 @@ export const staffSignOut = () => signOut(auth);
 export const idToken = async () => (await auth.currentUser?.getIdToken()) ?? "";
 export const watchAllOrders = (cb: (orders: unknown[]) => void, onError: (e: Error) => void) =>
   onSnapshot(query(collection(fs, "orders"), orderBy("at", "desc"), limit(500)), (s) => cb(s.docs.map((d) => d.data())), onError);
+export const watchCouriers = (cb: (rows: unknown[]) => void, onError: (e: Error) => void) =>
+  onSnapshot(collection(fs, "couriers"), (s) => cb(s.docs.map((d) => ({ ...d.data(), id: d.id }))), onError);
+/** Staff edit courier records directly (allowed by firestore.rules); shift and location come from the server. */
+export const saveCourier = (id: string, data: object) => setDoc(doc(fs, "couriers", id), data, { merge: true });
+export const deleteCourierDoc = async (id: string) => { const { deleteDoc } = await import("firebase/firestore"); await deleteDoc(doc(fs, "couriers", id)); };
 export const watchCustomers = (cb: (rows: unknown[]) => void, onError: (e: Error) => void) =>
   onSnapshot(query(collection(fs, "customers"), limit(2000)), (s) => cb(s.docs.map((d) => d.data())), onError);
 

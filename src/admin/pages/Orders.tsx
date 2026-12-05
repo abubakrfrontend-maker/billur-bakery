@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { REMOTE, callApi, getDb, getProduct, mergeOrder, nextStatus, optionOf, setOrderStatus, staffToken, useDb, type Order, type Status } from "../../lib/db";
+import { REMOTE, callApi, getDb, getProduct, mergeOrder, nextStatus, optionOf, setOrderStatus, staffAction, staffToken, useDb, type Order, type Status } from "../../lib/db";
 import { notifyBot } from "../../lib/notify";
 import { mapLinks } from "../../lib/geo";
 import { goTo, routeArg } from "../AdminApp";
@@ -23,6 +23,38 @@ async function move(o: Order, st: Status) {
   } catch (e) {
     toast(`№${o.no}: holat oʻzgarmadi (${e instanceof Error ? e.message : "xato"})`, true);
   }
+}
+
+/** Give a delivery order to a courier (the courier gets a Telegram message), or take it back. */
+function CourierPick({ o }: { o: Order }) {
+  const db = useDb();
+  const [busy, setBusy] = useState(false);
+  if (!REMOTE || o.mode !== "delivery") return null;
+  const open = o.status === "cooking" || o.status === "way";
+  const active = db.couriers.filter((c) => c.active !== false);
+  const assign = async (courierId: string) => {
+    setBusy(true);
+    try {
+      mergeOrder((await staffAction<{ order: Order }>("assign", { id: o.id, courierId })).order);
+      toast(courierId ? `Kuryerga yuborildi: ${active.find((c) => c.id === courierId)?.name}` : "Kuryerdan olindi");
+    } catch (e) { toast("Bajarilmadi: " + (e instanceof Error ? e.message : ""), true); } finally { setBusy(false); }
+  };
+  return (
+    <>
+      <dt><Icon name="bike" size={15} />Kuryer</dt>
+      <dd>
+        {open ? (
+          <select className="a-select sm" value={o.courierId || ""} disabled={busy || o.status === "new"} onChange={(e) => void assign(e.target.value)}>
+            <option value="">{o.status === "cooking" ? "Smenadagi hamma kuryerga" : "Kuryersiz"}</option>
+            {active.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+          </select>
+        ) : (o.courierName || "—")}
+        {o.arrivedAt && o.status === "way" && <small className="a-tag">eshik oldida</small>}
+        {o.cashStatus && <small className="a-tag">{o.cashStatus === "held" ? "naqd kuryerda" : o.cashStatus === "pending" ? "naqd topshirilmoqda" : "naqd kassada"}</small>}
+        {(o.problems || []).length > 0 && <small className="a-tag bad">muammo: {o.problems!.map((p) => ({ no_answer: "javob yoʻq", no_address: "manzil topilmadi", refused: "rad etdi" } as Record<string, string>)[p.code] ?? p.code).join(", ")}</small>}
+      </dd>
+    </>
+  );
 }
 
 function Details({ o, onClose }: { o: Order; onClose: () => void }) {
@@ -69,6 +101,7 @@ function Details({ o, onClose }: { o: Order; onClose: () => void }) {
             {o.lat !== undefined && o.lng !== undefined && <><dt><Icon name="map-pin" size={15} />Xaritada</dt><dd className="a-maplinks">
               <a href={mapLinks({ lat: o.lat, lng: o.lng }).yandex} target="_blank" rel="noreferrer">Yandex</a>
               <a href={mapLinks({ lat: o.lat, lng: o.lng }).google} target="_blank" rel="noreferrer">Google</a></dd></>}
+            <CourierPick o={o} />
             <dt><Icon name="clock" size={15} />Vaqt</dt><dd>{o.time === "asap" ? "Imkon qadar tez" : `Bugun, ${o.time}`}</dd>
             <dt><Icon name={o.pay === "cash" ? "banknote" : "credit-card"} size={15} />Toʻlov</dt><dd>{o.pay === "cash" ? "Naqd pul" : "Karta (terminal)"}</dd>
             {o.comment && <><dt><Icon name="message-circle" size={15} />Izoh</dt><dd>{o.comment}</dd></>}
@@ -117,6 +150,7 @@ export default function Orders() {
                   <div><Icon name="user" size={15} /><span>{o.name}<small>{o.phone}</small></span></div>
                   <div><Icon name={o.mode === "delivery" ? "truck" : "store"} size={15} /><span>{o.mode === "delivery" ? o.place : (db.branches.find((b) => b.id === o.place)?.name.uz ?? "Olib ketish")}<small>{o.time === "asap" ? "Imkon qadar tez" : `Bugun, ${o.time}`}</small></span></div>
                   {o.recipient && <div><Icon name="gift" size={15} /><span>{o.recipient.name}<small>Qabul qiladi · {o.recipient.phone}</small></span></div>}
+                  {o.courierName && <div><Icon name="bike" size={15} /><span>{o.courierName}<small>{o.status === "way" ? (o.arrivedAt ? "eshik oldida" : "yoʻlda") : o.status === "cooking" ? "biriktirilgan" : "kuryer"}</small></span></div>}
                   <p>{o.lines.map((l) => `${l.qty} × ${getProduct(l.id)?.name.uz ?? l.id}`).join(", ")}</p>
                 </div>
                 <footer>

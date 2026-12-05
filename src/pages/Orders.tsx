@@ -7,6 +7,7 @@ import { dateTime, money } from "../lib/format";
 import { useT, type Key } from "../i18n";
 import { Empty, Icon, PageHead, Photo, SumRows, pImg, toast } from "../components/ui";
 import type { IconName } from "../components/icons";
+import TrackMap from "../components/TrackMap";
 
 const stKey = (st: Status, o: Order): Key =>
   st === "way" && o.mode === "pickup" ? "st.ready" : st === "done" && o.mode === "pickup" ? "st.given" : (`st.${st}` as Key);
@@ -60,6 +61,21 @@ export function OrderPage({ id }: { id: string }) {
             </li>
           ))}
         </ol>
+      )}
+
+      {o.courierName && (st === "way" || st === "done") && (
+        <div className="card courier-card">
+          <span className="row-ic"><Icon name="bike" size={18} stroke={1.9} /></span>
+          <div className="row-main">
+            <span>{lang === "ru" ? "Курьер" : "Kuryer"}</span><b>{o.courierName}</b>
+            {st === "way" && o.arrivedAt && <em className="arrived">{lang === "ru" ? "У вашей двери" : "Eshik oldida"}</em>}
+            {st === "way" && !o.arrivedAt && o.etaAt && o.etaAt > Date.now() && <em>{lang === "ru" ? `≈ ${Math.max(1, Math.round((o.etaAt - Date.now()) / 60000))} мин` : `≈ ${Math.max(1, Math.round((o.etaAt - Date.now()) / 60000))} daqiqa`}</em>}
+          </div>
+          {o.courierPhone && st === "way" && <a className="roundbtn" href={"tel:" + o.courierPhone.replace(/\s/g, "")} aria-label="call"><Icon name="phone" size={17} stroke={2} /></a>}
+        </div>
+      )}
+      {st === "way" && o.courierLoc && Date.now() - o.courierLoc.at < 10 * 60000 && (
+        <div className="pad-x"><TrackMap courier={o.courierLoc} home={o.lat !== undefined && o.lng !== undefined ? { lat: o.lat, lng: o.lng } : null} /></div>
       )}
 
       <h2 className="label pad-x">{t("order.items")}</h2>

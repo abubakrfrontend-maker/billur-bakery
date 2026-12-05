@@ -94,6 +94,19 @@ Holatini koʻrish: `node tools/bot_webhook.mjs info`. Botni kompyuterda (`python
 boʻlsangiz, avval `node tools/bot_webhook.mjs delete`. Bot tokeni almashtirilsa: Vercel'dagi `BOT_TOKEN`,
 `bot/.env` ni yangilang, qayta deploy qiling va `set` ni yana ishga tushiring.
 
+## 5b. Kuryerlar
+
+1. Kuryer botga `/start` va `/id` yozadi, raqamini sizga beradi.
+2. Admin panel → **Kuryerlar** → **Yangi kuryer**: Telegram ID, ism, telefon.
+3. Kuryer botdagi «Menyu» ni bosadi: mini app unga kuryer ekranini ochadi. **Smena**ni yoqadi.
+4. Admin yetkazib berish buyurtmasini **Qabul qilish** bilan tasdiqlaganda, smenadagi kuryerlarga Telegram xabari
+   boradi. Buyurtma oynasida aniq bir kuryerni ham tanlash mumkin: shunda xabar faqat unga boradi.
+5. Kuryer «Olaman» → «Yetib keldim» → «Yetkazdim» (2 soniya bosib turiladi). Mijoz har qadamda xabar oladi
+   va buyurtma sahifasida kuryerni xaritada koʻradi. Naqd pul kuryerda qoladi, u «Kassaga topshirdim» bosadi,
+   admin **Kuryerlar** sahifasida «Pulni oldim» bilan tasdiqlaydi.
+
+Lokal sinov (server va Telegram'siz): `http://localhost:5173/?local&courier`.
+
 ## 6. Tekshirish
 
 - [ ] Telegram'da bot → «Menyu» → mini app ochiladi, katalog koʻrinadi

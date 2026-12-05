@@ -4,6 +4,7 @@ import { getDoc, setDoc, verifyIdToken } from "./_lib/google.js";
 import { sendMessage, staffChats, verifyInitData } from "./_lib/telegram.js";
 import { STEPS, isStaff } from "./_lib/shop.js";
 import { customerStatusText, staffCancelText } from "./_lib/texts.js";
+import { dispatchToCouriers } from "./_lib/courier.js";
 import { fail, requirePost, safe, str } from "./_lib/http.js";
 
 export default safe("status", async (req, res) => {
@@ -32,6 +33,10 @@ export default safe("status", async (req, res) => {
   const updated = { ...order, ...next };
 
   if (staff) {
+    if (status === "cooking" && order.mode === "delivery") {
+      const base = (process.env.MINI_APP_URL || `https://${req.headers["x-forwarded-host"] || req.headers.host}/`).replace(/\/?$/, "/");
+      await dispatchToCouriers(updated, base);
+    }
     if (/^\d+$/.test(order.uid)) {
       const lang = (await getDoc("customers/" + order.uid))?.lang || "uz";
       await sendMessage(order.uid, customerStatusText(lang, updated));

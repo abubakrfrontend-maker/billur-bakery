@@ -133,11 +133,37 @@ export async function nextCounter(path, field = "last") {
   });
   return Number(r.writeResults[0].transformResults[0].integerValue);
 }
-/** Documents of a collection where `field == value` (up to `limit`). */
+/** Documents of a collection where `field == value` (up to `limit`). Each result also carries its document id as `_id`. */
 export async function queryEqual(collection, field, value, limit = 50) {
   const r = await call(`${base()}:runQuery`, {
     method: "POST",
     body: JSON.stringify({ structuredQuery: { from: [{ collectionId: collection }], where: { fieldFilter: { field: { fieldPath: field }, op: "EQUAL", value: encode(value) } }, limit } }),
   });
-  return (r || []).filter((x) => x.document).map((x) => decodeFields(x.document.fields));
+  return (r || []).filter((x) => x.document).map((x) => ({ ...decodeFields(x.document.fields), _id: x.document.name.split("/").pop() }));
+}
+
+/** Reads a document with its update time (for conditional writes); null when it does not exist. */
+export async function getDocMeta(path) {
+  const d = await call(`${base()}/${path}`);
+  return d ? { data: decodeFields(d.fields), updateTime: d.updateTime } : null;
+}
+/**
+ * Updates the given top-level fields only if the document has not changed since `updateTime`.
+ * Returns false when someone else changed it first (the caller re-reads and decides).
+ * This is how two couriers pressing "take" at the same moment end up with one winner.
+ */
+export async function updateIf(path, data, updateTime) {
+  const r = await fetch(`${base()}:commit`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${await accessToken()}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ writes: [{
+      update: { name: docName(path), fields: fieldsOf(data) },
+      updateMask: { fieldPaths: Object.keys(data) },
+      currentDocument: { updateTime },
+    }] }),
+  });
+  if (r.ok) return true;
+  const e = await r.json().catch(() => ({}));
+  if (r.status === 400 || r.status === 409 || e.error?.status === "FAILED_PRECONDITION" || e.error?.status === "ABORTED") return false;
+  throw new Error(`Firestore ${r.status}: ${e.error?.message || "error"}`);
 }

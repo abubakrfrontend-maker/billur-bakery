@@ -37,3 +37,16 @@ export function staffOrderText(o, placeText) {
   return rows.join("\n");
 }
 export const staffCancelText = (o) => `❌ <b>Buyurtma №${o.no} bekor qilindi</b> (mijoz tomonidan)\n👤 ${esc(o.name)}, ${esc(o.phone)}`;
+
+// ---- courier events, to the customer ----
+const C = {
+  uz: { way: (o, eta) => `🛵 <b>Buyurtma №${o.no} yoʻlda!</b>\nKuryer: ${esc(o.courierName)}${o.courierPhone ? `, ${esc(o.courierPhone)}` : ""}${eta ? `\nTaxminan <b>${eta} daqiqada</b> yetib boradi.` : ""}`,
+    arrived: (o) => `📍 <b>Kuryer eshik oldida!</b>\nBuyurtma №${o.no} ni kutib oling.`,
+    callMe: (o) => `📞 <b>Kuryer sizga qoʻngʻiroq qilyapti</b>\nBuyurtma №${o.no} boʻyicha, iltimos, telefonga javob bering.` },
+  ru: { way: (o, eta) => `🛵 <b>Заказ №${o.no} в пути!</b>\nКурьер: ${esc(o.courierName)}${o.courierPhone ? `, ${esc(o.courierPhone)}` : ""}${eta ? `\nПриедет примерно через <b>${eta} мин</b>.` : ""}`,
+    arrived: (o) => `📍 <b>Курьер у двери!</b>\nВстречайте заказ №${o.no}.`,
+    callMe: (o) => `📞 <b>Курьер звонит вам</b>\nПо заказу №${o.no} — пожалуйста, ответьте на звонок.` },
+};
+export const courierWayText = (lang, o, eta) => (C[lang] || C.uz).way(o, eta);
+export const courierArrivedText = (lang, o) => (C[lang] || C.uz).arrived(o);
+export const courierCallMeText = (lang, o) => (C[lang] || C.uz).callMe(o);

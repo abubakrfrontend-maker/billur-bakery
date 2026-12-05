@@ -2,6 +2,7 @@
 // Checks Telegram's signature and returns a Firebase custom token, so Firestore rules can trust
 // request.auth.uid (the customer's Telegram id). Also records the customer for the admin panel.
 import { customToken, getDoc, setDoc } from "./_lib/google.js";
+import { courierFor } from "./_lib/courier.js";
 import { verifyInitData } from "./_lib/telegram.js";
 import { fail, requirePost, safe } from "./_lib/http.js";
 
@@ -23,5 +24,6 @@ export default safe("auth", async (req, res) => {
     firstSeen: old?.firstSeen || now,
     lastSeen: now,
   });
-  res.status(200).json({ token: customToken(uid), uid });
+  const courier = Boolean(await courierFor(uid));
+  res.status(200).json({ token: customToken(uid), uid, courier });
 });
