@@ -43,3 +43,21 @@ export function staffChats() {
   const group = ids(process.env.ADMIN_CHAT_ID);
   return group.length ? group : ids(process.env.ADMIN_IDS);
 }
+
+/** Any Bot API method. Returns the result, or null when Telegram refused (logged). */
+export async function tgApi(method, body = {}) {
+  try {
+    const r = await fetch(`https://api.telegram.org/bot${process.env.BOT_TOKEN}/${method}`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+    });
+    const d = await r.json();
+    if (!d.ok) console.warn("[telegram]", method, d.description);
+    return d.ok ? d.result : null;
+  } catch (e) {
+    console.warn("[telegram]", method, String(e));
+    return null;
+  }
+}
+
+/** Secret Telegram sends back with every webhook call (derived from the bot token, so no extra setting). */
+export const webhookSecret = () => crypto.createHash("sha256").update("billur-webhook:" + process.env.BOT_TOKEN).digest("hex").slice(0, 48);

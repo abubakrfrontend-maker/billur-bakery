@@ -6,7 +6,7 @@ Loyiha uch qismdan iborat:
 |---|---|---|
 | Mini app va admin panel | Vercel (statik sahifalar) | `/` mijozlar uchun, `/admin` xodimlar uchun |
 | `/api/*` | Vercel (serverless) | Telegram orqali kirishni tekshirish, buyurtmani hisoblash va saqlash, xabar yuborish |
-| Bot | Hozircha shu kompyuter | `/start`, til, «Buyurtmalarim», «Menyu» tugmasi |
+| Bot | Vercel (webhook, `api/bot.js`) | `/start`, til, «Buyurtmalarim», «Menyu» tugmasi |
 
 Firebase sozlanmaguncha (`src/config/firebase.ts` da `null`) ilova sinov rejimida ishlaydi:
 hamma maʼlumot bitta brauzerda, server kerak emas.
@@ -81,6 +81,19 @@ Kod yuklanadi; `.env`, `bot/.env`, kalit fayllari va `node_modules` yuklanmaydi 
 3. ⚠️ Joriy token chatda ochiq yozilgan. Ishga chiqishdan oldin @BotFather → **API Token → Revoke**,
    yangisini `bot/.env` va Vercel'dagi `BOT_TOKEN` ga yozing.
 
+## 5a. Bot Vercel'da (webhook)
+
+Bot alohida server talab qilmaydi: Telegram har bir xabarni `https://<domen>/api/bot` ga yuboradi
+(`api/bot.js`). Ulash va «Menyu» tugmasini mini app'ga bogʻlash:
+
+```powershell
+node tools/bot_webhook.mjs set https://billur-bakery.vercel.app
+```
+
+Holatini koʻrish: `node tools/bot_webhook.mjs info`. Botni kompyuterda (`python bot/bot.py`) ishlatmoqchi
+boʻlsangiz, avval `node tools/bot_webhook.mjs delete`. Bot tokeni almashtirilsa: Vercel'dagi `BOT_TOKEN`,
+`bot/.env` ni yangilang, qayta deploy qiling va `set` ni yana ishga tushiring.
+
 ## 6. Tekshirish
 
 - [ ] Telegram'da bot → «Menyu» → mini app ochiladi, katalog koʻrinadi
@@ -97,7 +110,6 @@ Kod yuklanadi; `.env`, `bot/.env`, kalit fayllari va `node_modules` yuklanmaydi 
 
 ## Hozircha cheklovlar
 
-- Bot shu kompyuterda ishlaydi: kompyuter oʻchsa, `/start` va «Buyurtmalarim» javob bermaydi.
-  Buyurtma xabarlari esa serverdan ketadi, ular botga bogʻliq emas.
+- Bot Vercel'da: birinchi xabarga javob bir-ikki soniya kechikishi mumkin (sovuq ishga tushish).
 - Rasmlar Firestore'da saqlanadi (bepul tarif uchun). Rasm 900 KB dan kichik boʻlishi kerak;
   admin panel yuklashda oʻzi kichraytiradi.

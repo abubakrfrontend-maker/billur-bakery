@@ -1,4 +1,7 @@
-"""Billur Bakery Telegram bot (aiogram 3).
+"""Billur Bakery Telegram bot (aiogram 3), for running on a computer or a server.
+
+The live bot runs on Vercel instead (api/bot.js, webhook). Before starting this file, switch the
+webhook off:  node tools/bot_webhook.mjs delete   (and back on with: node tools/bot_webhook.mjs set <site>).
 
 Customers: /start, language, the mini app button, phone number, their orders, contacts.
 Staff: a message for every new order, /id and /panel.
@@ -33,7 +36,9 @@ HTTPS_APP = MINI_APP_URL.startswith("https://")  # Telegram opens mini apps only
 
 # ---- keyboards ---------------------------------------------------------------
 def main_kb(lang: str) -> ReplyKeyboardMarkup:
-    menu = KeyboardButton(text=t(lang, "btn_menu"), web_app=WebAppInfo(url=MINI_APP_URL)) if HTTPS_APP else KeyboardButton(text=t(lang, "btn_menu"))
+    # A plain button: the bot answers with an inline Mini App button, which (unlike a keyboard-button
+    # Mini App) gives the app Telegram's signed user data that ordering needs.
+    menu = KeyboardButton(text=t(lang, "btn_menu"))
     return ReplyKeyboardMarkup(resize_keyboard=True, keyboard=[
         [menu],
         [KeyboardButton(text=t(lang, "btn_orders")), KeyboardButton(text=t(lang, "btn_contact"))],
@@ -104,7 +109,6 @@ async def choose_lang(message: Message) -> None:
 
 @dp.message(F.text.in_(labels("btn_menu")))
 async def open_menu(message: Message) -> None:
-    # Only reached when the button is a plain one (no https address yet).
     lang = storage.lang(message.from_user.id)
     kb = open_app_kb(lang)
     await message.answer(t(lang, "open_menu_text") if kb else t(lang, "menu_soon"), reply_markup=kb)
