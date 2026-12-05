@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { REMOTE, callApi, getDb, getProduct, mergeOrder, nextStatus, optionOf, setOrderStatus, staffToken, useDb, type Order, type Status } from "../../lib/db";
 import { notifyBot } from "../../lib/notify";
+import { mapLinks } from "../../lib/geo";
 import { goTo, routeArg } from "../AdminApp";
 import { Empty, Icon, Modal, PageHead, StatusPill, dateTime, money, nextLabel, stLabel, time, toast } from "../kit";
 import { downloadOrders } from "../lib/export";
@@ -64,6 +65,10 @@ function Details({ o, onClose }: { o: Order; onClose: () => void }) {
             <dt><Icon name="user" size={15} />Mijoz</dt><dd>{o.name}<br />{o.phone}</dd>
             <dt><Icon name={o.mode === "delivery" ? "truck" : "store"} size={15} />{o.mode === "delivery" ? "Yetkazib berish" : "Olib ketish"}</dt>
             <dd>{branch ? `${branch.name.uz}, ${branch.addr.uz}` : o.place}</dd>
+            {o.recipient && <><dt><Icon name="gift" size={15} />Qabul qiladi</dt><dd>{o.recipient.name}<br />{o.recipient.phone}</dd></>}
+            {o.lat !== undefined && o.lng !== undefined && <><dt><Icon name="map-pin" size={15} />Xaritada</dt><dd className="a-maplinks">
+              <a href={mapLinks({ lat: o.lat, lng: o.lng }).yandex} target="_blank" rel="noreferrer">Yandex</a>
+              <a href={mapLinks({ lat: o.lat, lng: o.lng }).google} target="_blank" rel="noreferrer">Google</a></dd></>}
             <dt><Icon name="clock" size={15} />Vaqt</dt><dd>{o.time === "asap" ? "Imkon qadar tez" : `Bugun, ${o.time}`}</dd>
             <dt><Icon name={o.pay === "cash" ? "banknote" : "credit-card"} size={15} />Toʻlov</dt><dd>{o.pay === "cash" ? "Naqd pul" : "Karta (terminal)"}</dd>
             {o.comment && <><dt><Icon name="message-circle" size={15} />Izoh</dt><dd>{o.comment}</dd></>}
@@ -111,6 +116,7 @@ export default function Orders() {
                 <div className="a-ocard-body">
                   <div><Icon name="user" size={15} /><span>{o.name}<small>{o.phone}</small></span></div>
                   <div><Icon name={o.mode === "delivery" ? "truck" : "store"} size={15} /><span>{o.mode === "delivery" ? o.place : (db.branches.find((b) => b.id === o.place)?.name.uz ?? "Olib ketish")}<small>{o.time === "asap" ? "Imkon qadar tez" : `Bugun, ${o.time}`}</small></span></div>
+                  {o.recipient && <div><Icon name="gift" size={15} /><span>{o.recipient.name}<small>Qabul qiladi · {o.recipient.phone}</small></span></div>}
                   <p>{o.lines.map((l) => `${l.qty} × ${getProduct(l.id)?.name.uz ?? l.id}`).join(", ")}</p>
                 </div>
                 <footer>

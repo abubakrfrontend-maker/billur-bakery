@@ -13,7 +13,10 @@ export { STEPS } from "./db";
 export type { Mode, Order, OrderLine, Status } from "./db";
 export type Lang = "uz" | "ru";
 export interface CartItem { id: string; opt: string; qty: number }
-export interface Address { id: string; title: string; street: string; flat: string; note: string }
+export interface Address {
+  id: string; title: string; street: string; flat: string; note: string;
+  entrance?: string; floor?: string; lat?: number; lng?: number; // older saved addresses have none of these
+}
 interface Saved {
   lang: Lang; cart: CartItem[]; favs: string[]; addresses: Address[];
   profile: { name: string; phone: string }; promo: string;
@@ -120,8 +123,12 @@ export function totals(s: State, mode: Mode): Totals {
 export const toggleFav = (id: string) =>
   setState((s) => ({ favs: s.favs.includes(id) ? s.favs.filter((f) => f !== id) : [...s.favs, id] }));
 export const setLang = (lang: Lang) => { setState({ lang }); registerCustomer(); };
-export const saveAddress = (a: Omit<Address, "id"> & { id?: string }) =>
-  setState((s) => ({ addresses: a.id ? s.addresses.map((x) => (x.id === a.id ? (a as Address) : x)) : [...s.addresses, { ...a, id: newId() }] }));
+/** Adds or replaces an address and returns its id. */
+export function saveAddress(a: Omit<Address, "id"> & { id?: string }): string {
+  const id = a.id ?? newId();
+  setState((s) => ({ addresses: a.id ? s.addresses.map((x) => (x.id === a.id ? { ...a, id } : x)) : [...s.addresses, { ...a, id }] }));
+  return id;
+}
 export const deleteAddress = (id: string) => setState((s) => ({ addresses: s.addresses.filter((a) => a.id !== id) }));
 export const setProfile = (profile: Saved["profile"]) => { setState({ profile }); registerCustomer(); };
 
@@ -133,7 +140,7 @@ export const canOrder = !REMOTE || Boolean(initData);
  * Places the order. Remote mode: the server prices it again from the catalogue, saves it and notifies
  * the staff; it throws an Error whose message is a code ("closed", "min", "telegram", ...).
  */
-export async function submitOrder(data: Pick<Order, "mode" | "place" | "time" | "name" | "phone" | "comment" | "pay">): Promise<Order> {
+export async function submitOrder(data: Pick<Order, "mode" | "place" | "time" | "name" | "phone" | "comment" | "pay" | "lat" | "lng" | "recipient">): Promise<Order> {
   const s = view;
   const t = totals(s, data.mode);
   let order: Order;

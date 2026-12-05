@@ -83,6 +83,8 @@ export function OrderPage({ id }: { id: string }) {
       <ul className="rows rows-info">
         <li><span className="row-ic"><Icon name={o.mode === "delivery" ? "map-pin" : "store"} size={17} stroke={1.75} /></span>
           <div className="row-main"><span>{t(o.mode === "delivery" ? "mode.delivery" : "mode.pickup")}</span><b>{branch ? `${l(branch.name)}, ${l(branch.addr)}` : o.place}</b></div></li>
+        {o.recipient && <li><span className="row-ic"><Icon name="user-round" size={17} stroke={1.75} /></span>
+          <div className="row-main"><span>{t("rcp.label")}</span><b>{o.recipient.name}, {o.recipient.phone}</b></div></li>}
         <li><span className="row-ic"><Icon name="clock" size={17} stroke={1.75} /></span>
           <div className="row-main"><span>{t("co.time")}</span><b>{o.time === "asap" ? t(o.mode === "delivery" ? "time.asap" : "time.ready") : t("time.today", { t: o.time })}</b></div></li>
         <li><span className="row-ic"><Icon name="user" size={17} stroke={1.75} /></span>

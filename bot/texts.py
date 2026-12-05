@@ -127,6 +127,11 @@ def order_for_staff(order: dict) -> str:
         f"{'🚚' if delivery else '🛍'} {place}",
         f"🕒 {time}",
     ]
+    rcp = order.get("recipient") or {}
+    if rcp.get("name"):
+        rows.append(f"🎁 Qabul qiladi: <b>{escape(str(rcp['name']))}</b>, {escape(str(rcp.get('phone', '')))}")
     if order.get("comment"):
         rows.append(f"💬 {escape(str(order['comment']))}")
+    if order.get("lat") is not None and order.get("lng") is not None:
+        rows.append(f"📍 https://yandex.uz/maps/?pt={order['lng']},{order['lat']}&z=17&l=map")
     return "\n".join(rows)

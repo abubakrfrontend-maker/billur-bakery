@@ -18,6 +18,8 @@ export interface Order {
   name: string; phone: string; comment: string; pay: "cash" | "card";
   subtotal: number; discount: number; delivery: number; total: number; promo: string;
   status: Status; history: { st: Status; at: number }[];
+  lat?: number; lng?: number;                         // delivery point picked on the map
+  recipient?: { name: string; phone: string } | null; // someone else receives the order
 }
 export interface Customer { uid: string; name: string; phone: string; lang: string; firstSeen: number; lastSeen: number }
 export interface DB {
@@ -27,7 +29,9 @@ export interface DB {
 type ShopKey = "settings" | "categories" | "products" | "slides" | "promos" | "branches";
 const SHOP_KEYS: ShopKey[] = ["settings", "categories", "products", "slides", "promos", "branches"];
 
-export const REMOTE = firebaseConfig !== null;
+// Dev only: "?local" (remembered for the tab) runs on sample data without Firebase, for QA screenshots.
+if (import.meta.env.DEV && new URLSearchParams(location.search).has("local")) sessionStorage.setItem("billur.local", "1");
+export const REMOTE = firebaseConfig !== null && !(import.meta.env.DEV && sessionStorage.getItem("billur.local") === "1");
 const KEY = REMOTE ? "billur.cache.v1" : "billur.db.v1"; // remote mode keeps only a copy of the catalogue for a fast start
 const fresh = (): DB => ({ ...structuredClone(SEED), orders: [], customers: [] });
 const empty = (): DB => ({ settings: structuredClone(SEED.settings), categories: [], products: [], slides: [], promos: [], branches: [], orders: [], customers: [] });

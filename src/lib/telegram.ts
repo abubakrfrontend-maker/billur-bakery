@@ -28,3 +28,22 @@ export function setBackButton(visible: boolean, onClick: () => void) {
   if (visible) { b.onClick(onClick); b.show(); } else b.hide();
   return () => { try { b.offClick(onClick); } catch { /* ignore */ } };
 }
+
+/**
+ * The user's position through Telegram's LocationManager (Bot API 8.0+). Returns null when it is not
+ * available here, so the caller can fall back to the browser. Telegram asks the user for permission itself.
+ */
+export async function tgLocation(): Promise<{ lat: number; lng: number } | null> {
+  const lm = tg?.LocationManager;
+  if (!inTelegram || !lm || !tg.isVersionAtLeast?.("8.0")) return null;
+  try {
+    if (!lm.isInited) await new Promise<void>((resolve) => lm.init(() => resolve()));
+    if (!lm.isLocationAvailable) return null;
+    const data = await new Promise<{ latitude: number; longitude: number } | null>((resolve) => lm.getLocation(resolve));
+    if (!data) throw new Error("denied");
+    return { lat: data.latitude, lng: data.longitude };
+  } catch (e) {
+    if (e instanceof Error && e.message === "denied") throw e;
+    return null;
+  }
+}

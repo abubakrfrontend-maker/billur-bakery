@@ -1,50 +1,39 @@
-import { useEffect, useState } from "react";
-import { deleteAddress, saveAddress, useStore, type Address } from "../lib/store";
+import { deleteAddress, useStore, type Address, type Lang } from "../lib/store";
+import { back, go, useRoute } from "../lib/router";
 import { useT } from "../i18n";
-import { Empty, Icon, PageHead, Sheet } from "../components/ui";
+import { Empty, Icon, PageHead } from "../components/ui";
+import AddressPicker from "../components/AddressPicker";
 
-export const addrText = (a: Address) => [a.street, a.flat].filter(Boolean).join(", ");
+/** One line for the address: street, flat, entrance, floor. Staff messages use Uzbek. */
+export function addrText(a: Address, lang: Lang = "uz") {
+  const ru = lang === "ru";
+  return [
+    a.street,
+    a.flat && (ru ? `кв. ${a.flat}` : `${a.flat}-xonadon`),
+    a.entrance && (ru ? `подъезд ${a.entrance}` : `${a.entrance}-podyezd`),
+    a.floor && (ru ? `этаж ${a.floor}` : `${a.floor}-qavat`),
+  ].filter(Boolean).join(", ");
+}
 
-export function AddressSheet({ open, onClose, edit, onSaved }:
-  { open: boolean; onClose: () => void; edit?: Address | null; onSaved?: () => void }) {
-  const { t } = useT();
-  const [f, setF] = useState({ title: "", street: "", flat: "", note: "" });
-  const [bad, setBad] = useState(false);
-  useEffect(() => {
-    if (open) { setF(edit ? { title: edit.title, street: edit.street, flat: edit.flat, note: edit.note } : { title: "", street: "", flat: "", note: "" }); setBad(false); }
-  }, [open, edit]);
-  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) => setF({ ...f, [k]: e.target.value });
-
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (f.street.trim().length < 3) { setBad(true); return; }
-    saveAddress({ ...f, street: f.street.trim(), title: f.title.trim(), id: edit?.id });
-    onSaved?.();
-    onClose();
+/**
+ * The picker is part of the page's address ("?map=new" or "?map=<id>"), so the Telegram back button
+ * and the phone's back gesture close it instead of leaving the page.
+ */
+export function usePicker(page: string) {
+  const route = useRoute();
+  const which = new URLSearchParams(route.path.split("?")[1] ?? "").get("map");
+  return {
+    which,
+    open: (id = "new") => go(`/${page}?map=${id}`),
+    close: () => back("/" + page),
   };
-
-  return (
-    <Sheet open={open} onClose={onClose} title={t(edit ? "addr.edit" : "addr.add")}>
-      <form className="form" onSubmit={submit}>
-        <label className={"field" + (bad ? " bad" : "")}><span>{t("addr.street")}</span>
-          <input value={f.street} onChange={(e) => { set("street")(e); setBad(false); }} placeholder={t("addr.streetPh")} autoFocus /></label>
-        <div className="field-2">
-          <label className="field"><span>{t("addr.flat")}</span><input value={f.flat} onChange={set("flat")} /></label>
-          <label className="field"><span>{t("addr.name")}</span><input value={f.title} onChange={set("title")} placeholder={t("addr.namePh")} /></label>
-        </div>
-        <label className="field"><span>{t("addr.note")}</span><input value={f.note} onChange={set("note")} /></label>
-        <button type="submit" className="btn btn-wide">{t("save")}</button>
-      </form>
-    </Sheet>
-  );
 }
 
 export default function Addresses() {
-  const { t } = useT();
+  const { t, lang } = useT();
   const s = useStore();
-  const [sheet, setSheet] = useState(false);
-  const [edit, setEdit] = useState<Address | null>(null);
-  const open = (a: Address | null) => { setEdit(a); setSheet(true); };
+  const picker = usePicker("addresses");
+  const editing = picker.which && picker.which !== "new" ? s.addresses.find((a) => a.id === picker.which) ?? null : null;
 
   return (
     <div className="page">
@@ -55,16 +44,16 @@ export default function Addresses() {
           <ul className="rows">
             {s.addresses.map((a) => (
               <li key={a.id}>
-                <span className="row-ic"><Icon name="map-pin" size={18} stroke={1.75} /></span>
-                <div className="row-main"><b>{a.title || addrText(a)}</b><span>{a.title ? addrText(a) : a.note}</span></div>
-                <button type="button" className="roundbtn roundbtn-sm" aria-label={t("edit")} onClick={() => open(a)}><Icon name="pencil" size={14} stroke={1.9} /></button>
+                <span className="row-ic"><Icon name={a.lat !== undefined ? "map-pin" : "house"} size={18} stroke={1.75} /></span>
+                <div className="row-main"><b>{a.title || a.street}</b><span>{a.title ? addrText(a, lang) : addrText({ ...a, street: "" }, lang) || a.note}</span></div>
+                <button type="button" className="roundbtn roundbtn-sm" aria-label={t("edit")} onClick={() => picker.open(a.id)}><Icon name="pencil" size={14} stroke={1.9} /></button>
                 <button type="button" className="roundbtn roundbtn-sm danger" aria-label={t("delete")} onClick={() => deleteAddress(a.id)}><Icon name="trash-2" size={14} stroke={1.9} /></button>
               </li>
             ))}
           </ul>
         )}
-      <div className="pad"><button type="button" className="btn btn-wide btn-outline" onClick={() => open(null)}><Icon name="plus" size={16} stroke={2.25} />{t("addr.add")}</button></div>
-      <AddressSheet open={sheet} onClose={() => setSheet(false)} edit={edit} />
+      <div className="pad"><button type="button" className="btn btn-wide btn-outline" onClick={() => picker.open()}><Icon name="plus" size={16} stroke={2.25} />{t("addr.add")}</button></div>
+      {picker.which && <AddressPicker key={picker.which} edit={editing} onClose={picker.close} />}
     </div>
   );
 }

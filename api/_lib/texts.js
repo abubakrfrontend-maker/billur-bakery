@@ -32,6 +32,7 @@ export function staffOrderText(o, placeText) {
     `${delivery ? "🚚" : "🛍"} ${esc(placeText)}`,
     `🕒 ${o.time === "asap" ? "imkon qadar tez" : "bugun, " + esc(o.time)}`,
   ];
+  if (o.recipient) rows.push(`🎁 Qabul qiladi: <b>${esc(o.recipient.name)}</b>, ${esc(o.recipient.phone)}`);
   if (o.comment) rows.push(`💬 ${esc(o.comment)}`);
   return rows.join("\n");
 }

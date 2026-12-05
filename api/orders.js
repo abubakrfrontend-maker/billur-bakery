@@ -25,13 +25,20 @@ export default safe("orders", async (req, res) => {
     throw e;
   }
 
+  // Optional: the point picked on the map (must be inside Uzbekistan) and a different recipient.
+  const lat = Number(input.lat), lng = Number(input.lng);
+  const point = priced.order.mode === "delivery" && lat >= 37.1 && lat <= 45.6 && lng >= 55.9 && lng <= 73.2
+    ? { lat: Math.round(lat * 1e6) / 1e6, lng: Math.round(lng * 1e6) / 1e6 } : {};
+  const rName = str(input.recipient?.name, 60), rPhone = str(input.recipient?.phone, 24);
+  const recipient = rName.length >= 2 && rPhone.replace(/\D/g, "").length >= 9 ? { name: rName, phone: rPhone } : null;
+
   const at = Date.now();
   const order = {
     id: crypto.randomBytes(10).toString("hex"),
     no: 1000 + (await nextCounter("counters/orders")),
     at, uid, ...priced.order,
     time: /^\d{2}:\d{2}$/.test(input.time) ? input.time : "asap",
-    name, phone, comment: str(input.comment, 300), pay: input.pay === "card" ? "card" : "cash",
+    name, phone, comment: str(input.comment, 300), pay: input.pay === "card" ? "card" : "cash", ...point, recipient,
     status: "new", history: [{ st: "new", at }],
   };
   await setDoc("orders/" + order.id, order);
@@ -40,8 +47,13 @@ export default safe("orders", async (req, res) => {
   await setDoc("customers/" + uid, { uid, name, phone, lastSeen: at, firstSeen: customer?.firstSeen || at, lang: customer?.lang || "uz" }, true);
 
   // Messages must never fail the order: it is already saved.
-  const kb = /^https:\/\//.test(process.env.ADMIN_PANEL_URL || "")
-    ? { reply_markup: { inline_keyboard: [[{ text: "Admin panelni ochish", url: process.env.ADMIN_PANEL_URL }]] } } : {};
+  const rows = [];
+  if (order.lat !== undefined) rows.push([
+    { text: "📍 Yandex xarita", url: `https://yandex.uz/maps/?pt=${order.lng},${order.lat}&z=17&l=map` },
+    { text: "📍 Google", url: `https://www.google.com/maps/search/?api=1&query=${order.lat},${order.lng}` },
+  ]);
+  if (/^https:\/\//.test(process.env.ADMIN_PANEL_URL || "")) rows.push([{ text: "Admin panelni ochish", url: process.env.ADMIN_PANEL_URL }]);
+  const kb = rows.length ? { reply_markup: { inline_keyboard: rows } } : {};
   await Promise.all([
     ...staffChats().map((chat) => sendMessage(chat, staffOrderText(order, priced.placeText), kb)),
     sendMessage(uid, customerOrderText(customer?.lang || "uz", order)),
