@@ -1,0 +1,158 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { BRANCHES, SHOP } from "../lib/db";
+import { cartLines, submitOrder, totals, useStore, type Mode } from "../lib/store";
+import { go } from "../lib/router";
+import { haptic, tgUser } from "../lib/telegram";
+import { formatPhone, money, phoneValid } from "../lib/format";
+import { useT } from "../i18n";
+import { Icon, PageHead, SumRows, toast } from "../components/ui";
+import { AddressSheet, addrText } from "./Addresses";
+
+// Time slots for today: every 30 minutes, starting an hour from now, until closing.
+function slots() {
+  const out: string[] = [];
+  const now = new Date();
+  const start = new Date(now.getTime() + 60 * 60000);
+  start.setMinutes(start.getMinutes() < 30 ? 30 : 60, 0, 0);
+  for (const d = start; d.getDate() === now.getDate() && d.getHours() * 60 + d.getMinutes() <= 21 * 60 + 30; d.setMinutes(d.getMinutes() + 30)) {
+    if (d.getHours() >= 8) out.push(`${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`);
+  }
+  return out;
+}
+
+export default function Checkout() {
+  const { t, l, lang } = useT();
+  const s = useStore();
+  const [mode, setMode] = useState<Mode>("delivery");
+  const [addr, setAddr] = useState(s.addresses[0]?.id ?? "");
+  const [branch, setBranch] = useState(BRANCHES[0].id);
+  const [time, setTime] = useState("asap");
+  const [name, setName] = useState(s.profile.name || tgUser()?.first_name || "");
+  const [phone, setPhone] = useState(s.profile.phone || "+998");
+  const [comment, setComment] = useState("");
+  const [pay, setPay] = useState<"cash" | "card">("cash");
+  const [sheet, setSheet] = useState(false);
+  const [err, setErr] = useState<"" | "addr" | "name" | "phone">("");
+  const [busy, setBusy] = useState(false);
+  const times = useMemo(slots, []);
+  const tt = totals(s, mode);
+  const empty = cartLines(s).length === 0;
+
+  const blocked = empty || !SHOP.open; // nothing to order, or the shop stopped taking orders
+  useEffect(() => { if (blocked) go("/cart", { replace: true }); }, [blocked]);
+  // A newly saved address becomes the selected one.
+  const pickLast = useRef(false);
+  useEffect(() => {
+    if (pickLast.current || !s.addresses.some((a) => a.id === addr)) setAddr(s.addresses[s.addresses.length - 1]?.id ?? "");
+    pickLast.current = false;
+  }, [s.addresses, addr]);
+
+  const submit = async () => {
+    const a = s.addresses.find((x) => x.id === addr);
+    const bad = mode === "delivery" && !a ? "addr" : name.trim().length < 2 ? "name" : !phoneValid(phone) ? "phone" : "";
+    setErr(bad);
+    if (bad) {
+      haptic("error");
+      document.getElementById("co-" + bad)?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    setBusy(true);
+    try {
+      const order = await submitOrder({
+        mode, time, name: name.trim(), phone, comment: comment.trim(), pay,
+        place: mode === "delivery" ? [addrText(a!), a!.note].filter(Boolean).join(" · ") : branch,
+      });
+      haptic("success");
+      go("/order/" + order.id, { replace: true });
+    } catch (e) {
+      // The server refused: say why in the customer's language.
+      const code = e instanceof Error ? e.message : "";
+      haptic("error");
+      toast(code === "closed" ? t("closed", { hours: SHOP.workHours }) : code === "min" ? t("minOrder", { sum: money(SHOP.minOrder, lang) })
+        : code === "telegram" ? t("err.telegram") : code === "empty" ? t("err.empty") : t("err.server"));
+      setBusy(false);
+    }
+  };
+
+  if (blocked) return null;
+
+  return (
+    <div className="page checkout">
+      <PageHead title={t("co.title")} fallback="/cart" />
+
+      <div className="seg">
+        <button type="button" className={mode === "delivery" ? "on" : ""} onClick={() => setMode("delivery")}><Icon name="truck" size={16} stroke={1.9} />{t("mode.delivery")}</button>
+        <button type="button" className={mode === "pickup" ? "on" : ""} onClick={() => setMode("pickup")}><Icon name="store" size={16} stroke={1.9} />{t("mode.pickup")}</button>
+      </div>
+
+      {mode === "delivery" ? (
+        <section className="block" id="co-addr">
+          <h2 className="label">{t("co.address")}</h2>
+          <div className="radios">
+            {s.addresses.map((a) => (
+              <button type="button" key={a.id} className={addr === a.id ? "on" : ""} onClick={() => { setAddr(a.id); setErr(""); }}>
+                <Icon name="map-pin" size={17} stroke={1.75} />
+                <span><b>{a.title || addrText(a)}</b>{(a.title || a.note) && <small>{a.title ? addrText(a) : a.note}</small>}</span><i />
+              </button>
+            ))}
+            <button type="button" className="radio-add" onClick={() => setSheet(true)}><Icon name="plus" size={17} stroke={2} /><span><b>{t("addr.add")}</b></span></button>
+          </div>
+          {err === "addr" && <p className="field-err">{t("need.addr")}</p>}
+        </section>
+      ) : (
+        <section className="block">
+          <h2 className="label">{t("co.branch")}</h2>
+          <div className="radios">
+            {BRANCHES.map((b) => (
+              <button type="button" key={b.id} className={branch === b.id ? "on" : ""} onClick={() => setBranch(b.id)}>
+                <Icon name="store" size={17} stroke={1.75} />
+                <span><b>{l(b.name)}</b><small>{l(b.addr)} · {b.hours}</small></span><i />
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="block">
+        <h2 className="label">{t("co.time")}</h2>
+        <div className="timechips">
+          <button type="button" className={time === "asap" ? "on" : ""} onClick={() => setTime("asap")}>
+            <b>{t(mode === "delivery" ? "time.asap" : "time.ready")}</b>
+            <small>{t("time.asapHint", { min: mode === "delivery" ? SHOP.deliveryMinutes : 20 })}</small>
+          </button>
+          {times.map((x) => <button type="button" key={x} className={time === x ? "on" : ""} onClick={() => setTime(x)}><b>{x}</b></button>)}
+        </div>
+      </section>
+
+      <section className="block form">
+        <h2 className="label">{t("co.contact")}</h2>
+        <label className={"field" + (err === "name" ? " bad" : "")} id="co-name"><span>{t("name")}</span>
+          <input value={name} onChange={(e) => { setName(e.target.value); setErr(""); }} autoComplete="given-name" maxLength={40} /></label>
+        {err === "name" && <p className="field-err">{t("need.name")}</p>}
+        <label className={"field" + (err === "phone" ? " bad" : "")} id="co-phone"><span>{t("phone")}</span>
+          <input value={phone} onChange={(e) => { setPhone(formatPhone(e.target.value)); setErr(""); }} inputMode="tel" autoComplete="tel" /></label>
+        {err === "phone" && <p className="field-err">{t("need.phone")}</p>}
+        <label className="field"><span>{t("co.comment")}</span>
+          <textarea value={comment} onChange={(e) => setComment(e.target.value)} placeholder={t("co.commentPh")} rows={2} maxLength={200} /></label>
+      </section>
+
+      <section className="block">
+        <h2 className="label">{t("co.pay")}</h2>
+        <div className="radios">
+          <button type="button" className={pay === "cash" ? "on" : ""} onClick={() => setPay("cash")}><Icon name="banknote" size={17} stroke={1.75} /><span><b>{t("pay.cash")}</b></span><i /></button>
+          <button type="button" className={pay === "card" ? "on" : ""} onClick={() => setPay("card")}><Icon name="credit-card" size={17} stroke={1.75} /><span><b>{t("pay.card")}</b><small>{t("pay.cardHint")}</small></span><i /></button>
+        </div>
+      </section>
+
+      <div className="card">
+        <SumRows subtotal={tt.subtotal} discount={tt.discount} delivery={tt.delivery} total={tt.total} showDelivery={mode === "delivery"} />
+      </div>
+
+      <div className="stickycta stickycta-bottom">
+        <button type="button" className="btn btn-wide" disabled={busy} onClick={() => void submit()}><span>{busy ? t("loading") : t("confirm")}</span><b>{money(tt.total, lang)}</b></button>
+      </div>
+
+      <AddressSheet open={sheet} onClose={() => setSheet(false)} onSaved={() => { pickLast.current = true; setErr(""); }} />
+    </div>
+  );
+}

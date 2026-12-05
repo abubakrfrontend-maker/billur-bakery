@@ -1,0 +1,40 @@
+rules_version = '2';
+// Billur Bakery. Who is who:
+//   customer = signed in with a custom token from /api/auth, uid = Telegram id
+//   staff    = signed in with e-mail and password AND has a document in /staff/{uid}
+// Orders and customers are written only by the server API (service account), which ignores these rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function staff() { return signedIn() && exists(/databases/$(database)/documents/staff/$(request.auth.uid)); }
+
+    // Catalogue, banners, promo codes, branches, settings: everyone reads, staff edits.
+    match /shop/{key} {
+      allow read: if true;
+      allow write: if staff();
+    }
+    // A customer sees only their own orders. Creating and changing goes through /api/orders and /api/status.
+    match /orders/{id} {
+      allow read: if staff() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow write: if false;
+    }
+    match /customers/{uid} {
+      allow read: if staff() || (signedIn() && request.auth.uid == uid);
+      allow write: if false;
+    }
+    // A staff member can check their own record (the admin panel does this after sign-in).
+    match /staff/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+    // Uploaded pictures: written by staff (under 900 KB), served to the public by /api/media.
+    match /media/{id} {
+      allow read: if false;
+      allow create, update: if staff() && request.resource.data.data.size() < 900000;
+      allow delete: if staff();
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- QA helper: shows a page inside an iframe of an exact width, so phone layouts can be screenshotted
+     by a headless browser whose window cannot be narrower than about 500 px.
+     /tools/frame.html?w=390&h=1500&src=%2Fadmin.html%23%2Forders -->
+<html><body style="margin:0;background:#fff">
+<script>
+  const q = new URLSearchParams(location.search);
+  const f = document.createElement("iframe");
+  f.src = q.get("src") || "/";
+  f.style.cssText = `border:0;display:block;width:${+q.get("w") || 390}px;height:${+q.get("h") || 844}px`;
+  document.body.appendChild(f);
+</script>
+</body></html>

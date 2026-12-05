@@ -1,0 +1,19 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+*firebase-adminsdk*.json
+qa/.shot-profile
+generated/raw
+bot/data.json
+__pycache__/
+*.map
+.vercel
+# Design research: Pinterest references and QA screenshots stay on this PC
+research/
+directions/refs/
+qa/
+generated/thumbs/
+.claude/settings.local.json
+backup/

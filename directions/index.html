@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billur Bakery: yoʻnalishlar</title>
+<!--
+  Moodboard of 3-4 design directions. Copy to <project>/directions/index.html and
+  replace PROJECT and DIRECTIONS below. Everything else renders from that data.
+-->
+<style>
+  @font-face { font-family:"Playfair Display"; src:url("../assets/fonts/PlayfairDisplay.ttf") format("truetype"); font-weight:300 800; font-display:swap; }
+  @font-face { font-family:"Manrope"; src:url("../assets/fonts/Manrope.ttf") format("truetype"); font-weight:300 800; font-display:swap; }
+  @font-face { font-family:"Oswald"; src:url("../assets/fonts/Oswald.ttf") format("truetype"); font-weight:300 800; font-display:swap; }
+  @font-face { font-family:"Cormorant"; src:url("../assets/fonts/Cormorant.ttf") format("truetype"); font-weight:300 800; font-display:swap; }
+  @font-face { font-family:"Jost"; src:url("../assets/fonts/Jost.ttf") format("truetype"); font-weight:300 800; font-display:swap; }
+  @font-face { font-family:"Onest"; src:url("../assets/fonts/Onest.ttf") format("truetype"); font-weight:300 800; font-display:swap; }
+  :root { --ink:#16161a; --soft:#6b6b76; --line:#e6e6ea; --page:#f6f6f8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--page); }
+  header { padding:40px 48px 8px; }
+  header h1 { margin:0 0 4px; font-size:28px; letter-spacing:-.01em; }
+  header p { margin:0; color:var(--soft); max-width:760px; }
+  main { display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:24px; padding:24px 48px 64px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:20px; overflow:hidden; display:flex; flex-direction:column; }
+  .tag { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; background:var(--ink); color:#fff; font-weight:700; font-size:13px; }
+  .head { display:flex; gap:12px; align-items:center; padding:20px 20px 4px; }
+  .head h2 { margin:0; font-size:20px; }
+  .mood { padding:0 20px 12px; color:var(--soft); }
+  .sample { margin:0 20px; border-radius:14px; padding:28px 24px; min-height:220px; display:flex; flex-direction:column; justify-content:center; gap:12px; position:relative; overflow:hidden; }
+  .sample h3 { margin:0; font-size:30px; line-height:1.1; letter-spacing:-.01em; }
+  .sample p { margin:0; max-width:34ch; }
+  .sample .btns { display:flex; gap:10px; margin-top:6px; }
+  .sample .btn { padding:11px 18px; font-weight:600; font-size:14px; border:0; }
+  .sample .chip { position:absolute; right:18px; top:18px; padding:6px 10px; font-size:12px; font-weight:600; }
+  .swatches { display:flex; margin:16px 20px 0; border-radius:10px; overflow:hidden; border:1px solid var(--line); }
+  .sw { flex:1; height:54px; position:relative; }
+  .sw span { position:absolute; left:6px; bottom:4px; font:600 10px/1.2 ui-monospace, Consolas, monospace; }
+  dl { margin:16px 20px 0; display:grid; grid-template-columns:96px 1fr; gap:6px 12px; font-size:14px; }
+  dt { color:var(--soft); }
+  dd { margin:0; }
+  .refs { display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin:16px 20px 20px; }
+  .refs a { display:block; aspect-ratio:3/4; border-radius:8px; overflow:hidden; background:#eee; }
+  .refs img { width:100%; height:100%; object-fit:cover; display:block; }
+  .concept { margin:16px 20px 0; border-radius:12px; overflow:hidden; border:1px solid var(--line); }
+  .concept img { width:100%; display:block; }
+  footer { padding:0 48px 48px; color:var(--soft); }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <p id="intro"></p>
+</header>
+<main id="grid"></main>
+<footer id="foot"></footer>
+
+<script>
+// ===== Billur Bakery =========================================================
+const L = "refs/";
+const PROJECT = {
+  title: "Billur Bakery mini app: dizayn yoʻnalishlari",
+  intro: "Kutubxonadagi namunalardan 4 ta yoʻnalish. Har birida katta rasm asosiy namuna: tanlasangiz, ekranlar shu namunaga 1:1 mos quriladi (joylashuv, shrift, rang, burchaklar). Aralashtirsa ham boʻladi, masalan: \"A ranglari + C savat paneli\".",
+  foot: "Namunalar faqat joylashuv va uslub uchun. Mahsulot rasmlari Billur Bakery'ning oʻz suratlari yoki shu uslubda yangidan yasalgan rasmlar boʻladi."
+};
+const DIRECTIONS = [
+  {
+    key: "A", name: "Issiq Novvoyxona", mood: "iliq, mazali, premium, klassik",
+    colors: { bg:"#FBF5EE", surface:"#FFFFFF", text:"#2B1810", muted:"#8A7568", primary:"#6B3A22", onPrimary:"#FFFFFF", accent:"#C98A4B" },
+    fonts: { head:"Playfair Display", body:"Manrope", headWeight:700 }, radius: 24,
+    sample: { title:"Har kuni issiq non", text:"Tandirdan endi chiqqan shirin nonlar va pishiriqlar.", cta:"Buyurtma berish", ghost:"Menyu", chip:"Yangi" },
+    layout: "Tepada logo va savat, qidiruv, toʻq jigarrang hero banner (karusel), dumaloq kategoriya tugmalari, 3 ustunli mahsulot kartalari, aksiya banneri, markazida katta tugmali pastki menyu.",
+    components: "Hero karusel, dumaloq kategoriyalar, nishonli (Xit / Yangi) kartalar, chiqib turgan markaziy Savat tugmasi",
+    imagery: "Toʻq yogʻoch fonda iliq yorugʻlikdagi mahsulot suratlari",
+    concept: L + "pin_894597913509116979.jpg",
+    refs: [L + "pin_768426755220652798.jpg", L + "pin_1122522275923047811.jpg"]
+  },
+  {
+    key: "B", name: "Yorqin Vitrina", mood: "quvnoq, ishtaha ochar, aksiyabop",
+    colors: { bg:"#FDF1E3", surface:"#FFFAF4", text:"#1E1410", muted:"#7B6A5E", primary:"#E8590C", onPrimary:"#FFFFFF", accent:"#C8102E" },
+    fonts: { head:"Oswald", body:"Manrope", headWeight:700 }, radius: 24,
+    sample: { title:"YANGI PISHGAN, HAR KUNI", text:"Bugungi aksiya: 2 ta kruassan olsangiz, kofe sovgʻa.", cta:"Buyurtma", ghost:"Aksiyalar", chip:"-25%" },
+    layout: "Krem fon, rangli katta aksiya banneri (fonsiz kesilgan mahsulotlar bilan), rasmli dumaloq kategoriyalar, oq fondagi kesilgan mahsulotli kartalar, yurakcha va + tugma, pastda aksiya tasmasi.",
+    components: "Yirik bosh harfli sarlavhalar, chegirma nishonlari, kesilgan (PNG) mahsulotlar, markaziy Buyurtma tugmasi",
+    imagery: "Fonsiz kesilgan mahsulotlar, uchib turgan boʻlaklar (kruassan, shokolad, qulupnay)",
+    concept: L + "pin_893331276112098620.jpg",
+    refs: [L + "pin_893331276112346420.jpg", L + "pin_1053420169113196966.jpg"]
+  },
+  {
+    key: "C", name: "Sokin Krem", mood: "nafis, sokin, minimal, butik",
+    colors: { bg:"#F6EFE4", surface:"#FFFDF9", text:"#3B2A1E", muted:"#8C7B6C", primary:"#9A6B3F", onPrimary:"#FFFFFF", accent:"#D9B58A" },
+    fonts: { head:"Cormorant", body:"Jost", headWeight:600 }, radius: 16,
+    sample: { title:"Bugun nima yeymiz?", text:"Mavsumiy masalliqlardan, mehr bilan pishirilgan.", cta:"Savatga", ghost:"Barchasi", chip:"Mavsumiy" },
+    layout: "Salomlashuv sarlavhasi, kvadrat kategoriya tugmalari, 2 ustunli yirik rasmli kartalar, pastda doim koʻrinib turadigan \"Savat (2) · summa\" paneli. Telegram mini app uchun eng qulay tuzilma.",
+    components: "Ingichka serif sarlavha, 2 ustunli katalog, dumaloq + tugma, yopishqoq savat paneli",
+    imagery: "Och fonda, oq likopchada, yumshoq kunduzgi yorugʻlik",
+    concept: L + "pin_1097119159278540529.jpg",
+    refs: [L + "pin_1096696946787076953.jpg", L + "pin_220957925465338537.jpg"]
+  },
+  {
+    key: "D", name: "Tungi Shokolad", mood: "toʻq, zamonaviy, shisha effekt, dadil",
+    colors: { bg:"#17110D", surface:"#2A211B", text:"#FFF7EE", muted:"#B5A698", primary:"#F28C1E", onPrimary:"#1B120C", accent:"#FFB347" },
+    fonts: { head:"Onest", body:"Onest", headWeight:700 }, radius: 24,
+    sample: { title:"Shirin kayfiyat shu yerda", text:"Yangi tort va desertlar har kuni soat 9:00 dan.", cta:"Savatga qoʻshish", ghost:"Batafsil", chip:"Xit" },
+    layout: "Toʻq fon, shishasimon kartalar, yirik sarlavha, kategoriya plitkalari, gorizontal mahsulot lentasi; mahsulot sahifasida katta rasm, oʻlcham va qoʻshimchalar tanlovi, pastda miqdor + Savatga tugmasi.",
+    components: "Shisha (glass) kartalar, toʻq sariq urgʻu, suzuvchi tab bar, sozlanadigan mahsulot sahifasi",
+    imagery: "Toʻq fonda dramatik yorugʻlik, uchib turgan uvoqlar",
+    concept: L + "pin_1053420169112505886.jpg",
+    refs: [L + "pin_1096696946789423557.jpg"]
+  }
+];
+
+const $ = (s) => document.querySelector(s);
+$('#title').textContent = PROJECT.title;
+$('#intro').textContent = PROJECT.intro;
+$('#foot').textContent = PROJECT.foot;
+
+const lum = (hex) => {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return 0;
+  const n = parseInt(m[1], 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
+    .map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; })
+    .reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
+};
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const grid = $('#grid');
+DIRECTIONS.forEach(d => {
+  const c = d.colors, r = d.radius ?? 16;
+  const pill = Math.min(r, 999);
+  const card = document.createElement('section');
+  card.className = 'card';
+  const sw = Object.entries(c).map(([k, v]) =>
+    `<div class="sw" style="background:${esc(v)}"><span style="color:${lum(v) > .45 ? '#111' : '#fff'}">${esc(k)}<br>${esc(v)}</span></div>`).join('');
+  const refs = (d.refs || []).map(x => {
+    const img = typeof x === 'string' ? x : x.img, pin = typeof x === 'string' ? x : (x.pin || x.img);
+    return `<a href="${esc(pin)}" target="_blank" rel="noopener"><img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer"></a>`;
+  }).join('');
+  card.innerHTML = `
+    <div class="head"><span class="tag">${esc(d.key)}</span><h2>${esc(d.name)}</h2></div>
+    <div class="mood">${esc(d.mood)}</div>
+    <div class="sample" style="background:${esc(c.bg)};color:${esc(c.text)};border:1px solid ${esc(c.surface)};font-family:'${esc(d.fonts.body)}',system-ui">
+      ${d.sample?.chip ? `<span class="chip" style="background:${esc(c.accent)};color:${esc(c.text)};border-radius:${pill}px">${esc(d.sample.chip)}</span>` : ''}
+      <h3 style="font-family:'${esc(d.fonts.head)}',system-ui;font-weight:${d.fonts.headWeight || 700}">${esc(d.sample?.title)}</h3>
+      <p style="color:${esc(c.muted)}">${esc(d.sample?.text)}</p>
+      <div class="btns">
+        <button class="btn" style="background:${esc(c.primary)};color:${esc(c.onPrimary || '#fff')};border-radius:${pill}px;font-family:inherit">${esc(d.sample?.cta)}</button>
+        <button class="btn" style="background:${esc(c.surface)};color:${esc(c.text)};border-radius:${pill}px;font-family:inherit">${esc(d.sample?.ghost)}</button>
+      </div>
+    </div>
+    ${d.concept ? `<div class="concept"><img src="${esc(d.concept)}" alt="concept"></div>` : ''}
+    <div class="swatches">${sw}</div>
+    <dl>
+      <dt>Shriftlar</dt><dd>${esc(d.fonts.head)} / ${esc(d.fonts.body)}</dd>
+      <dt>Burchak</dt><dd>${esc(r)} px</dd>
+      <dt>Layout</dt><dd>${esc(d.layout)}</dd>
+      <dt>Komponent</dt><dd>${esc(d.components)}</dd>
+      <dt>Rasmlar</dt><dd>${esc(d.imagery)}</dd>
+    </dl>
+    <div class="refs">${refs}</div>`;
+  grid.appendChild(card);
+});
+
+// Lets scripts/shot.ps1 -Full capture the whole page.
+const setH = () => document.body.dataset.h = Math.ceil(document.documentElement.scrollHeight);
+window.addEventListener('load', setH); setTimeout(setH, 1500);
+</script>
+</body>
+</html>
