@@ -1,0 +1,116 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=390">
+<title>Billur · 3 · Xarita tepada</title><style>
+@font-face { font-family: "Playfair Display"; src: url("/fonts/PlayfairDisplay.ttf"); font-weight: 400 900; }
+@font-face { font-family: "Playfair Display"; src: url("/fonts/PlayfairDisplay-Italic.ttf"); font-weight: 400 900; font-style: italic; }
+@font-face { font-family: "Manrope"; src: url("/fonts/Manrope.ttf"); font-weight: 200 800; }
+:root { --bg:#FAF6F1; --ink:#2B1810; --ink2:#5E4E44; --muted:#8A7568; --pr:#58280F; --brand:#682905; --acc:#C37B28; --gold:#D9A566;
+  --line:#EFE6DC; --cream:#EEE1D2; --cream2:#EAD6C3; --ok:#2F7D4F; --serif:"Playfair Display", Georgia, serif;
+  --sh1: 0 1px 2px rgb(60 30 10 / .05), 0 6px 16px rgb(60 30 10 / .06); --sh2: 0 2px 6px rgb(60 30 10 / .06), 0 14px 32px rgb(60 30 10 / .12); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); }
+body { width: 390px; margin: 0 auto; color: var(--ink); font: 14px/1.4 Manrope, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; }
+.ic { display: block; flex: none; }
+.mk { display: block; }
+.pad { padding: 0 16px; }
+.row { display: flex; align-items: center; }
+.scroll { display: flex; gap: 12px; overflow: hidden; padding: 0 16px; }
+.sec { display: flex; align-items: baseline; justify-content: space-between; padding: 0 16px; margin: 26px 0 12px; }
+.sec h2 { font: 700 21px/1.1 var(--serif); }
+.sec a { display: flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; color: var(--acc); }
+.add { width: 32px; height: 32px; border-radius: 50%; background: var(--pr); color: #fff; display: grid; place-items: center; flex: none; }
+.price { font-weight: 800; font-size: 14px; color: var(--pr); }
+.search { flex: 1; height: 48px; border-radius: 16px; background: #fff; box-shadow: var(--sh1); display: flex; align-items: center; gap: 10px; padding: 0 16px; color: var(--muted); font-size: 13.5px; }
+.logo { display: flex; flex-direction: column; align-items: center; color: var(--brand); }
+.logo b { margin-top: 4px; font-size: 11.5px; font-weight: 800; letter-spacing: .07em; line-height: 1; }
+.badge { position: absolute; top: -3px; right: -4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 99px; background: var(--acc); color: #fff;
+  font-size: 9px; font-weight: 800; line-height: 16px; text-align: center; }
+.tb { position: relative; width: 38px; height: 38px; display: grid; place-items: center; }
+.bnav { position: sticky; bottom: 0; z-index: 9; margin-top: 30px; height: 62px; display: grid; grid-template-columns: repeat(5, 1fr); background: #FFFDFB;
+  border-radius: 22px 22px 0 0; box-shadow: 0 -6px 24px rgb(60 30 10 / .08); }
+.bnav span { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 9px; font-weight: 600; color: #3B2A21; }
+.bnav span.on { color: var(--pr); font-weight: 800; }
+.bnav .main { justify-content: flex-start; }
+.bnav .main i { margin-top: -13px; width: 54px; height: 54px; border-radius: 50%; background: var(--pr); color: #fff; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 2px; font-style: normal; font-size: 8px; font-weight: 700; box-shadow: 0 6px 16px rgb(88 40 15 / .35); position: relative; }
+
+.hd { display: flex; align-items: center; gap: 12px; padding: 14px 16px 0; }
+.hd .bk { width: 42px; height: 42px; border-radius: 50%; background: #fff; box-shadow: var(--sh1); display: grid; place-items: center; flex: none; }
+.hd h1 { font: 700 24px/1.1 var(--serif); }
+.body { padding: 0 16px; }
+.lbl { font-size: 15px; font-weight: 800; margin: 22px 0 10px; }
+.card { background: #fff; border-radius: 20px; box-shadow: var(--sh1); }
+.seg { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 16px; background: var(--cream); }
+.seg span { height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 13px; font-weight: 800; color: var(--ink2); }
+.seg span.on { background: var(--pr); color: #fff; }
+.seg.light span.on { background: #fff; color: var(--pr); box-shadow: var(--sh1); }
+.chipsx { display: flex; gap: 8px; overflow: hidden; }
+.chipsx span { flex: none; height: 52px; padding: 0 14px; border-radius: 16px; background: #fff; border: 1.5px solid var(--line); display: flex; flex-direction: column; justify-content: center; font-size: 13px; font-weight: 800; }
+.chipsx span small { font-size: 10.5px; font-weight: 600; color: var(--muted); }
+.chipsx span.on { border-color: var(--pr); background: #FFF8F1; color: var(--pr); }
+.field { background: #fff; border-radius: 16px; border: 1.5px solid var(--line); padding: 9px 14px; }
+.field small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
+.field b { font-size: 14.5px; font-weight: 700; } .field b.ph { color: #B9A898; font-weight: 500; }
+.go { position: sticky; bottom: 0; z-index: 9; margin-top: 24px; padding: 12px 16px 18px; background: linear-gradient(180deg, rgb(250 246 241 / 0), var(--bg) 30%); }
+.go div { height: 56px; border-radius: 99px; background: var(--pr); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-weight: 800; font-size: 15.5px; box-shadow: 0 10px 24px rgb(88 40 15 / .3); }
+.sum div { display: flex; justify-content: space-between; padding: 5px 0; font-size: 13.5px; color: var(--ink2); } .sum div b { color: var(--ink); }
+.sum .tot { border-top: 1px dashed var(--line); margin-top: 6px; padding-top: 12px; font-size: 16px; font-weight: 800; color: var(--ink); } .sum .tot b { font-size: 19px; }
+.radio { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #D3C2B1; flex: none; margin-left: auto; }
+.radio.on { border: 7px solid var(--pr); }
+
+.map { position: relative; height: 330px; background: linear-gradient(115deg, transparent 0 44%, #fff 44% 47%, transparent 47%), linear-gradient(28deg, transparent 0 58%, #fff 58% 61%, transparent 61%), linear-gradient(170deg, transparent 0 30%, #F7F1E8 30% 32%, transparent 32%), radial-gradient(60% 50% at 80% 20%, #D9E5CF 0 40%, transparent 41%), linear-gradient(160deg, #EDE6DA, #E3D8C7); }
+.map .route { position: absolute; left: 70px; top: 90px; width: 210px; height: 110px; border: 3.5px dashed var(--acc); border-left: 0; border-bottom: 0; border-radius: 0 60px 0 0; }
+.map .s { position: absolute; left: 52px; top: 182px; width: 38px; height: 38px; border-radius: 50%; background: var(--pr); color: #fff; display: grid; place-items: center; box-shadow: 0 0 0 5px rgb(255 255 255 / .85); }
+.map .d { position: absolute; left: 262px; top: 66px; color: #B93A2B; filter: drop-shadow(0 4px 6px rgb(0 0 0 / .25)); }
+.map .bar { position: absolute; left: 16px; right: 16px; top: 14px; display: flex; justify-content: space-between; }
+.map .bar span { width: 42px; height: 42px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: var(--sh1); }
+.map .eta { position: absolute; left: 110px; top: 196px; padding: 7px 12px; border-radius: 99px; background: #fff; box-shadow: var(--sh2); font-size: 12px; font-weight: 800; display: flex; gap: 6px; align-items: center; color: var(--pr); }
+.sheet { position: relative; margin-top: -30px; background: var(--bg); border-radius: 30px 30px 0 0; padding: 12px 16px 0; }
+.grab { width: 44px; height: 5px; border-radius: 9px; background: #D8C8B8; margin: 0 auto 14px; }
+.addr { display: flex; align-items: center; gap: 12px; }
+.addr .ic.l { width: 44px; height: 44px; padding: 11px; border-radius: 14px; background: var(--cream); color: var(--pr); }
+.addr b { display: block; font: 700 19px/1.15 var(--serif); } .addr small { font-size: 12px; color: var(--muted); }
+.addr .chg { margin-left: auto; font-size: 12.5px; font-weight: 800; color: var(--acc); }
+.row3 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pchip { height: 48px; border-radius: 16px; background: #fff; border: 1.5px solid var(--line); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 800; }
+.pchip.on { border-color: var(--pr); background: #FFF8F1; color: var(--pr); } .pchip .ic { color: var(--acc); }
+</style></head><body>
+<div class="map"><div class="bar"><span><svg class="ic " width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg></span><span><svg class="ic " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" x2="5" y1="12" y2="12" />
+  <line x1="19" x2="22" y1="12" y2="12" />
+  <line x1="12" x2="12" y1="2" y2="5" />
+  <line x1="12" x2="12" y1="19" y2="22" />
+  <circle cx="12" cy="12" r="7" />
+  <circle cx="12" cy="12" r="3" /></svg></span></div>
+  <span class="route"></span><span class="s"><svg class="ic " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" />
+  <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" />
+  <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" /></svg></span><span class="d"><svg class="ic " width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></span><span class="eta"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2" />
+  <line x1="12" x2="15" y1="14" y2="11" />
+  <circle cx="12" cy="14" r="8" /></svg>~35 daqiqa · 3,2 km</span></div>
+<div class="sheet"><div class="grab"></div>
+  <div class="addr"><svg class="ic l" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><div><b>Navoiy koʻchasi, 15</b><small>Uy · 12-xonadon, 3-podyezd</small></div><span class="chg">Oʻzgartirish</span></div>
+  <div class="lbl">Qachon?</div>
+  <div class="chipsx"><span class="on">Tezroq<small>30–45 daq</small></span><span>15:00<small>bugun</small></span><span>16:30<small>bugun</small></span><span>18:00<small>bugun</small></span><span><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" />
+  <path d="M8 13h.01" />
+  <path d="M12 13h.01" />
+  <path d="M16 13h.01" />
+  <path d="M8 17h.01" />
+  <path d="M12 17h.01" />
+  <path d="M16 17h.01" /></svg><small>sana</small></span></div>
+  <div class="lbl">Kim qabul qiladi?</div><div class="seg light"><span class="on"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5" />
+  <path d="M20 21a8 8 0 0 0-16 0" /></svg>Oʻzim</span><span><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+  <circle cx="9" cy="7" r="4" /></svg>Boshqa odam</span></div>
+  <div class="lbl">Toʻlov</div><div class="row3"><span class="pchip on"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2" />
+  <circle cx="12" cy="12" r="2" />
+  <path d="M6 12h.01M18 12h.01" /></svg>Naqd</span><span class="pchip"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2" />
+  <line x1="2" x2="22" y1="10" y2="10" />
+  <path d="M6 14h2" /></svg>Karta</span></div>
+  <div class="lbl">Hisob</div><div class="card sum" style="padding:14px 18px"><div><span>Mahsulotlar · 6 ta</span><b>78 000 soʻm</b></div><div><span>Yetkazish</span><b>15 000 soʻm</b></div><div class="tot"><span>Jami</span><b>93 000 soʻm</b></div></div>
+</div><div class="go"><div><span>Buyurtmani tasdiqlash</span><span>93 000 soʻm</span></div></div>
+</body></html>

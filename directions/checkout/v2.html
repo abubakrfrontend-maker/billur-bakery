@@ -1,0 +1,89 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=390">
+<title>Billur · 2 · Yigʻiladigan boʻlimlar</title><style>
+@font-face { font-family: "Playfair Display"; src: url("/fonts/PlayfairDisplay.ttf"); font-weight: 400 900; }
+@font-face { font-family: "Playfair Display"; src: url("/fonts/PlayfairDisplay-Italic.ttf"); font-weight: 400 900; font-style: italic; }
+@font-face { font-family: "Manrope"; src: url("/fonts/Manrope.ttf"); font-weight: 200 800; }
+:root { --bg:#FAF6F1; --ink:#2B1810; --ink2:#5E4E44; --muted:#8A7568; --pr:#58280F; --brand:#682905; --acc:#C37B28; --gold:#D9A566;
+  --line:#EFE6DC; --cream:#EEE1D2; --cream2:#EAD6C3; --ok:#2F7D4F; --serif:"Playfair Display", Georgia, serif;
+  --sh1: 0 1px 2px rgb(60 30 10 / .05), 0 6px 16px rgb(60 30 10 / .06); --sh2: 0 2px 6px rgb(60 30 10 / .06), 0 14px 32px rgb(60 30 10 / .12); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); }
+body { width: 390px; margin: 0 auto; color: var(--ink); font: 14px/1.4 Manrope, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; }
+.ic { display: block; flex: none; }
+.mk { display: block; }
+.pad { padding: 0 16px; }
+.row { display: flex; align-items: center; }
+.scroll { display: flex; gap: 12px; overflow: hidden; padding: 0 16px; }
+.sec { display: flex; align-items: baseline; justify-content: space-between; padding: 0 16px; margin: 26px 0 12px; }
+.sec h2 { font: 700 21px/1.1 var(--serif); }
+.sec a { display: flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; color: var(--acc); }
+.add { width: 32px; height: 32px; border-radius: 50%; background: var(--pr); color: #fff; display: grid; place-items: center; flex: none; }
+.price { font-weight: 800; font-size: 14px; color: var(--pr); }
+.search { flex: 1; height: 48px; border-radius: 16px; background: #fff; box-shadow: var(--sh1); display: flex; align-items: center; gap: 10px; padding: 0 16px; color: var(--muted); font-size: 13.5px; }
+.logo { display: flex; flex-direction: column; align-items: center; color: var(--brand); }
+.logo b { margin-top: 4px; font-size: 11.5px; font-weight: 800; letter-spacing: .07em; line-height: 1; }
+.badge { position: absolute; top: -3px; right: -4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 99px; background: var(--acc); color: #fff;
+  font-size: 9px; font-weight: 800; line-height: 16px; text-align: center; }
+.tb { position: relative; width: 38px; height: 38px; display: grid; place-items: center; }
+.bnav { position: sticky; bottom: 0; z-index: 9; margin-top: 30px; height: 62px; display: grid; grid-template-columns: repeat(5, 1fr); background: #FFFDFB;
+  border-radius: 22px 22px 0 0; box-shadow: 0 -6px 24px rgb(60 30 10 / .08); }
+.bnav span { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 9px; font-weight: 600; color: #3B2A21; }
+.bnav span.on { color: var(--pr); font-weight: 800; }
+.bnav .main { justify-content: flex-start; }
+.bnav .main i { margin-top: -13px; width: 54px; height: 54px; border-radius: 50%; background: var(--pr); color: #fff; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 2px; font-style: normal; font-size: 8px; font-weight: 700; box-shadow: 0 6px 16px rgb(88 40 15 / .35); position: relative; }
+
+.hd { display: flex; align-items: center; gap: 12px; padding: 14px 16px 0; }
+.hd .bk { width: 42px; height: 42px; border-radius: 50%; background: #fff; box-shadow: var(--sh1); display: grid; place-items: center; flex: none; }
+.hd h1 { font: 700 24px/1.1 var(--serif); }
+.body { padding: 0 16px; }
+.lbl { font-size: 15px; font-weight: 800; margin: 22px 0 10px; }
+.card { background: #fff; border-radius: 20px; box-shadow: var(--sh1); }
+.seg { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 16px; background: var(--cream); }
+.seg span { height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 13px; font-weight: 800; color: var(--ink2); }
+.seg span.on { background: var(--pr); color: #fff; }
+.seg.light span.on { background: #fff; color: var(--pr); box-shadow: var(--sh1); }
+.chipsx { display: flex; gap: 8px; overflow: hidden; }
+.chipsx span { flex: none; height: 52px; padding: 0 14px; border-radius: 16px; background: #fff; border: 1.5px solid var(--line); display: flex; flex-direction: column; justify-content: center; font-size: 13px; font-weight: 800; }
+.chipsx span small { font-size: 10.5px; font-weight: 600; color: var(--muted); }
+.chipsx span.on { border-color: var(--pr); background: #FFF8F1; color: var(--pr); }
+.field { background: #fff; border-radius: 16px; border: 1.5px solid var(--line); padding: 9px 14px; }
+.field small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
+.field b { font-size: 14.5px; font-weight: 700; } .field b.ph { color: #B9A898; font-weight: 500; }
+.go { position: sticky; bottom: 0; z-index: 9; margin-top: 24px; padding: 12px 16px 18px; background: linear-gradient(180deg, rgb(250 246 241 / 0), var(--bg) 30%); }
+.go div { height: 56px; border-radius: 99px; background: var(--pr); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-weight: 800; font-size: 15.5px; box-shadow: 0 10px 24px rgb(88 40 15 / .3); }
+.sum div { display: flex; justify-content: space-between; padding: 5px 0; font-size: 13.5px; color: var(--ink2); } .sum div b { color: var(--ink); }
+.sum .tot { border-top: 1px dashed var(--line); margin-top: 6px; padding-top: 12px; font-size: 16px; font-weight: 800; color: var(--ink); } .sum .tot b { font-size: 19px; }
+.radio { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #D3C2B1; flex: none; margin-left: auto; }
+.radio.on { border: 7px solid var(--pr); }
+
+.acc { display: grid; gap: 10px; margin-top: 16px; }
+.sec2 { background: #fff; border-radius: 20px; box-shadow: var(--sh1); }
+.sec2 .h { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+.sec2 .ok { width: 28px; height: 28px; border-radius: 50%; background: #E3F1E7; color: var(--ok); display: grid; place-items: center; flex: none; }
+.sec2 .n { width: 28px; height: 28px; border-radius: 50%; background: var(--pr); color: #fff; display: grid; place-items: center; flex: none; font-size: 12.5px; font-weight: 800; }
+.sec2 .h small { display: block; font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.sec2 .h b { font-size: 14px; }
+.sec2 .h .chg { margin-left: auto; font-size: 12.5px; font-weight: 800; color: var(--acc); }
+.sec2 .in { padding: 0 16px 16px; display: grid; gap: 8px; }
+.opt { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1.5px solid var(--line); }
+.opt.on { border-color: var(--pr); background: #FFF8F1; }
+.opt .ic.l { color: var(--acc); } .opt b { display: block; font-size: 13.5px; } .opt small { font-size: 11.5px; color: var(--muted); }
+</style></head><body>
+<div class="hd"><span class="bk"><svg class="ic " width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg></span><h1>Rasmiylashtirish</h1></div>
+<div class="body"><div class="acc">
+  <div class="sec2"><div class="h"><span class="ok"><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span><div><small>Yetkazish</small><b>Navoiy koʻchasi, 15 · 12-xonadon</b></div><span class="chg">Oʻzgartirish</span></div></div>
+  <div class="sec2"><div class="h"><span class="ok"><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span><div><small>Vaqt</small><b>Imkon qadar tez · ~45 daqiqa</b></div><span class="chg">Oʻzgartirish</span></div></div>
+  <div class="sec2"><div class="h"><span class="ok"><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span><div><small>Qabul qiladi</small><b>Oʻzim · Aziza, +998 90 123 45 67</b></div><span class="chg">Oʻzgartirish</span></div></div>
+  <div class="sec2"><div class="h"><span class="n">4</span><div><small>Toʻlov</small><b>Qanday toʻlaysiz?</b></div><span class="chg" style="color:var(--muted)"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6" /></svg></span></div>
+    <div class="in"><div class="opt on"><svg class="ic l" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2" />
+  <circle cx="12" cy="12" r="2" />
+  <path d="M6 12h.01M18 12h.01" /></svg><span><b>Naqd pul</b><small>Kuryerga</small></span><span class="radio on"></span></div>
+      <div class="opt"><svg class="ic l" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2" />
+  <line x1="2" x2="22" y1="10" y2="10" />
+  <path d="M6 14h2" /></svg><span><b>Karta orqali</b><small>Qabul qilganda terminal orqali</small></span><span class="radio"></span></div></div></div>
+  <div class="sec2"><div class="h"><span class="n" style="background:#EFE6DC;color:var(--muted)">5</span><div><small>Izoh · ixtiyoriy</small><b style="color:var(--muted);font-weight:600">Kuryerga izoh qoldirish</b></div><span class="chg" style="color:var(--muted)"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></span></div></div>
+</div>
+<div class="lbl">Buyurtma</div><div class="card sum" style="padding:14px 18px"><div><span>Mahsulotlar · 6 ta</span><b>78 000 soʻm</b></div><div><span>Yetkazish</span><b>15 000 soʻm</b></div><div class="tot"><span>Jami</span><b>93 000 soʻm</b></div></div></div><div class="go"><div><span>Buyurtmani tasdiqlash</span><span>93 000 soʻm</span></div></div>
+</body></html>

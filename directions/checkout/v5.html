@@ -1,0 +1,113 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=390">
+<title>Billur · 5 · Sovgʻa yuborish</title><style>
+@font-face { font-family: "Playfair Display"; src: url("/fonts/PlayfairDisplay.ttf"); font-weight: 400 900; }
+@font-face { font-family: "Playfair Display"; src: url("/fonts/PlayfairDisplay-Italic.ttf"); font-weight: 400 900; font-style: italic; }
+@font-face { font-family: "Manrope"; src: url("/fonts/Manrope.ttf"); font-weight: 200 800; }
+:root { --bg:#FAF6F1; --ink:#2B1810; --ink2:#5E4E44; --muted:#8A7568; --pr:#58280F; --brand:#682905; --acc:#C37B28; --gold:#D9A566;
+  --line:#EFE6DC; --cream:#EEE1D2; --cream2:#EAD6C3; --ok:#2F7D4F; --serif:"Playfair Display", Georgia, serif;
+  --sh1: 0 1px 2px rgb(60 30 10 / .05), 0 6px 16px rgb(60 30 10 / .06); --sh2: 0 2px 6px rgb(60 30 10 / .06), 0 14px 32px rgb(60 30 10 / .12); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); }
+body { width: 390px; margin: 0 auto; color: var(--ink); font: 14px/1.4 Manrope, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; }
+.ic { display: block; flex: none; }
+.mk { display: block; }
+.pad { padding: 0 16px; }
+.row { display: flex; align-items: center; }
+.scroll { display: flex; gap: 12px; overflow: hidden; padding: 0 16px; }
+.sec { display: flex; align-items: baseline; justify-content: space-between; padding: 0 16px; margin: 26px 0 12px; }
+.sec h2 { font: 700 21px/1.1 var(--serif); }
+.sec a { display: flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; color: var(--acc); }
+.add { width: 32px; height: 32px; border-radius: 50%; background: var(--pr); color: #fff; display: grid; place-items: center; flex: none; }
+.price { font-weight: 800; font-size: 14px; color: var(--pr); }
+.search { flex: 1; height: 48px; border-radius: 16px; background: #fff; box-shadow: var(--sh1); display: flex; align-items: center; gap: 10px; padding: 0 16px; color: var(--muted); font-size: 13.5px; }
+.logo { display: flex; flex-direction: column; align-items: center; color: var(--brand); }
+.logo b { margin-top: 4px; font-size: 11.5px; font-weight: 800; letter-spacing: .07em; line-height: 1; }
+.badge { position: absolute; top: -3px; right: -4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 99px; background: var(--acc); color: #fff;
+  font-size: 9px; font-weight: 800; line-height: 16px; text-align: center; }
+.tb { position: relative; width: 38px; height: 38px; display: grid; place-items: center; }
+.bnav { position: sticky; bottom: 0; z-index: 9; margin-top: 30px; height: 62px; display: grid; grid-template-columns: repeat(5, 1fr); background: #FFFDFB;
+  border-radius: 22px 22px 0 0; box-shadow: 0 -6px 24px rgb(60 30 10 / .08); }
+.bnav span { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 9px; font-weight: 600; color: #3B2A21; }
+.bnav span.on { color: var(--pr); font-weight: 800; }
+.bnav .main { justify-content: flex-start; }
+.bnav .main i { margin-top: -13px; width: 54px; height: 54px; border-radius: 50%; background: var(--pr); color: #fff; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 2px; font-style: normal; font-size: 8px; font-weight: 700; box-shadow: 0 6px 16px rgb(88 40 15 / .35); position: relative; }
+
+.hd { display: flex; align-items: center; gap: 12px; padding: 14px 16px 0; }
+.hd .bk { width: 42px; height: 42px; border-radius: 50%; background: #fff; box-shadow: var(--sh1); display: grid; place-items: center; flex: none; }
+.hd h1 { font: 700 24px/1.1 var(--serif); }
+.body { padding: 0 16px; }
+.lbl { font-size: 15px; font-weight: 800; margin: 22px 0 10px; }
+.card { background: #fff; border-radius: 20px; box-shadow: var(--sh1); }
+.seg { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 16px; background: var(--cream); }
+.seg span { height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 13px; font-weight: 800; color: var(--ink2); }
+.seg span.on { background: var(--pr); color: #fff; }
+.seg.light span.on { background: #fff; color: var(--pr); box-shadow: var(--sh1); }
+.chipsx { display: flex; gap: 8px; overflow: hidden; }
+.chipsx span { flex: none; height: 52px; padding: 0 14px; border-radius: 16px; background: #fff; border: 1.5px solid var(--line); display: flex; flex-direction: column; justify-content: center; font-size: 13px; font-weight: 800; }
+.chipsx span small { font-size: 10.5px; font-weight: 600; color: var(--muted); }
+.chipsx span.on { border-color: var(--pr); background: #FFF8F1; color: var(--pr); }
+.field { background: #fff; border-radius: 16px; border: 1.5px solid var(--line); padding: 9px 14px; }
+.field small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
+.field b { font-size: 14.5px; font-weight: 700; } .field b.ph { color: #B9A898; font-weight: 500; }
+.go { position: sticky; bottom: 0; z-index: 9; margin-top: 24px; padding: 12px 16px 18px; background: linear-gradient(180deg, rgb(250 246 241 / 0), var(--bg) 30%); }
+.go div { height: 56px; border-radius: 99px; background: var(--pr); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; font-weight: 800; font-size: 15.5px; box-shadow: 0 10px 24px rgb(88 40 15 / .3); }
+.sum div { display: flex; justify-content: space-between; padding: 5px 0; font-size: 13.5px; color: var(--ink2); } .sum div b { color: var(--ink); }
+.sum .tot { border-top: 1px dashed var(--line); margin-top: 6px; padding-top: 12px; font-size: 16px; font-weight: 800; color: var(--ink); } .sum .tot b { font-size: 19px; }
+.radio { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #D3C2B1; flex: none; margin-left: auto; }
+.radio.on { border: 7px solid var(--pr); }
+
+.rcp { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rcp div { border-radius: 20px; padding: 14px; background: #fff; border: 1.5px solid var(--line); }
+.rcp div.on { border-color: var(--pr); background: #FFF8F1; }
+.rcp .ic { color: var(--acc); } .rcp b { display: block; font-size: 14px; margin-top: 8px; } .rcp small { font-size: 11.5px; color: var(--muted); }
+.gift { margin-top: 10px; display: grid; gap: 8px; }
+.tog { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; background: #fff; box-shadow: var(--sh1); }
+.tog .ic.l { color: var(--acc); } .tog b { display: block; font-size: 13.5px; } .tog small { font-size: 11.5px; color: var(--muted); }
+.sw { margin-left: auto; width: 44px; height: 26px; border-radius: 99px; background: #E3D7CA; position: relative; flex: none; }
+.sw::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .2); }
+.sw.on { background: var(--ok); } .sw.on::after { left: 21px; }
+.card2 { position: relative; border-radius: 22px; padding: 18px; color: #FFF7EE; background: linear-gradient(135deg, #6E3418, #3A1A0C); overflow: hidden; }
+.card2::after { content: ""; position: absolute; right: -30px; top: -30px; width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(circle, rgb(217 165 102 / .35), transparent 70%); }
+.card2 small { font-size: 10.5px; font-weight: 800; letter-spacing: .14em; color: var(--gold); }
+.card2 p { font: italic 19px/1.3 var(--serif); margin-top: 8px; }
+.card2 span { display: block; margin-top: 10px; font-size: 11.5px; color: rgb(255 247 238 / .7); }
+.days { display: flex; gap: 8px; }
+.days span { flex: 1; height: 58px; border-radius: 16px; background: #fff; border: 1.5px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 800; }
+.days span small { font-size: 10.5px; color: var(--muted); font-weight: 600; } .days span.on { border-color: var(--pr); background: #FFF8F1; color: var(--pr); }
+.slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+.slots span { height: 38px; border-radius: 12px; background: #fff; border: 1.5px solid var(--line); display: grid; place-items: center; font-size: 12.5px; font-weight: 700; }
+.slots span.on { background: var(--pr); border-color: var(--pr); color: #fff; } .slots span.off { color: #C9B9A9; text-decoration: line-through; }
+</style></head><body>
+<div class="hd"><span class="bk"><svg class="ic " width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg></span><h1>Rasmiylashtirish</h1></div>
+<div class="body">
+  <div class="lbl">Kim qabul qiladi?</div>
+  <div class="rcp"><div><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5" />
+  <path d="M20 21a8 8 0 0 0-16 0" /></svg><b>Oʻzim</b><small>Aziza</small></div><div class="on"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14" />
+  <path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" />
+  <path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" />
+  <rect x="3" y="7" width="18" height="4" rx="1" /></svg><b>Boshqa odam</b><small>Sovgʻa yuborish</small></div></div>
+  <div class="gift" style="margin-top:12px"><div class="field"><small>Qabul qiluvchi ismi</small><b>Dilnoza</b></div><div class="field"><small>Uning telefoni</small><b>+998 93 555 12 34</b></div></div>
+  <div class="lbl">Tabriknoma</div>
+  <div class="card2"><small>BILLUR BAKERY · SOVGʻA</small><p>Tugʻilgan kuning bilan, opajon! Shirin kunlar tilayman.</p><span>— Aziza</span></div>
+  <div class="gift"><div class="tog"><svg class="ic l" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" />
+  <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
+  <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" />
+  <path d="m2 2 20 20" /></svg><div><b>Narxni koʻrsatmaslik</b><small>Chekda narx yozilmaydi</small></div><span class="sw on"></span></div>
+    <div class="tog"><svg class="ic l" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg><div><b>Kuryer avval menga qoʻngʻiroq qilsin</b><small>Syurpriz buzilmasin</small></div><span class="sw"></span></div></div>
+  <div class="lbl">Qachon yetkazamiz?</div>
+  <div class="days"><span>Bugun<small>6-dek</small></span><span class="on">Ertaga<small>7-dek</small></span><span>Shanba<small>8-dek</small></span><span><svg class="ic " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" />
+  <path d="M8 13h.01" />
+  <path d="M12 13h.01" />
+  <path d="M16 13h.01" />
+  <path d="M8 17h.01" />
+  <path d="M12 17h.01" />
+  <path d="M16 17h.01" /></svg><small>sana</small></span></div>
+  <div class="slots"><span>09–10</span><span class="on">10–11</span><span>11–12</span><span class="off">12–13</span><span>14–15</span><span>15–16</span><span>17–18</span><span>18–19</span></div>
+  <div class="lbl">Hisob</div><div class="card sum" style="padding:14px 18px"><div><span>Mahsulotlar · 6 ta</span><b>78 000 soʻm</b></div><div><span>Yetkazish</span><b>15 000 soʻm</b></div><div class="tot"><span>Jami</span><b>93 000 soʻm</b></div></div>
+</div><div class="go"><div><span>Sovgʻani yuborish</span><span>93 000 soʻm</span></div></div>
+</body></html>
