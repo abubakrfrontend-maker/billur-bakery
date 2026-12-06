@@ -1,0 +1,147 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=390">
+<title>Billur · 1 · Sodiqlik kartasi</title><style>
+@font-face { font-family: "Playfair Display"; src: url("/fonts/PlayfairDisplay.ttf"); font-weight: 400 900; }
+@font-face { font-family: "Playfair Display"; src: url("/fonts/PlayfairDisplay-Italic.ttf"); font-weight: 400 900; font-style: italic; }
+@font-face { font-family: "Manrope"; src: url("/fonts/Manrope.ttf"); font-weight: 200 800; }
+:root { --bg:#FAF6F1; --ink:#2B1810; --ink2:#5E4E44; --muted:#8A7568; --pr:#58280F; --brand:#682905; --acc:#C37B28; --gold:#D9A566;
+  --line:#EFE6DC; --cream:#EEE1D2; --cream2:#EAD6C3; --ok:#2F7D4F; --serif:"Playfair Display", Georgia, serif;
+  --sh1: 0 1px 2px rgb(60 30 10 / .05), 0 6px 16px rgb(60 30 10 / .06); --sh2: 0 2px 6px rgb(60 30 10 / .06), 0 14px 32px rgb(60 30 10 / .12); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); }
+body { width: 390px; margin: 0 auto; color: var(--ink); font: 14px/1.4 Manrope, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; }
+.ic { display: block; flex: none; }
+.mk { display: block; }
+.pad { padding: 0 16px; }
+.row { display: flex; align-items: center; }
+.scroll { display: flex; gap: 12px; overflow: hidden; padding: 0 16px; }
+.sec { display: flex; align-items: baseline; justify-content: space-between; padding: 0 16px; margin: 26px 0 12px; }
+.sec h2 { font: 700 21px/1.1 var(--serif); }
+.sec a { display: flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; color: var(--acc); }
+.add { width: 32px; height: 32px; border-radius: 50%; background: var(--pr); color: #fff; display: grid; place-items: center; flex: none; }
+.price { font-weight: 800; font-size: 14px; color: var(--pr); }
+.search { flex: 1; height: 48px; border-radius: 16px; background: #fff; box-shadow: var(--sh1); display: flex; align-items: center; gap: 10px; padding: 0 16px; color: var(--muted); font-size: 13.5px; }
+.logo { display: flex; flex-direction: column; align-items: center; color: var(--brand); }
+.logo b { margin-top: 4px; font-size: 11.5px; font-weight: 800; letter-spacing: .07em; line-height: 1; }
+.badge { position: absolute; top: -3px; right: -4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 99px; background: var(--acc); color: #fff;
+  font-size: 9px; font-weight: 800; line-height: 16px; text-align: center; }
+.tb { position: relative; width: 38px; height: 38px; display: grid; place-items: center; }
+.bnav { position: sticky; bottom: 0; z-index: 9; margin-top: 30px; height: 62px; display: grid; grid-template-columns: repeat(5, 1fr); background: #FFFDFB;
+  border-radius: 22px 22px 0 0; box-shadow: 0 -6px 24px rgb(60 30 10 / .08); }
+.bnav span { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 9px; font-weight: 600; color: #3B2A21; }
+.bnav span.on { color: var(--pr); font-weight: 800; }
+.bnav .main { justify-content: flex-start; }
+.bnav .main i { margin-top: -13px; width: 54px; height: 54px; border-radius: 50%; background: var(--pr); color: #fff; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 2px; font-style: normal; font-size: 8px; font-weight: 700; box-shadow: 0 6px 16px rgb(88 40 15 / .35); position: relative; }
+
+.ttl { display: flex; align-items: center; justify-content: space-between; padding: 18px 16px 0; }
+.ttl h1 { font: 700 30px/1 var(--serif); }
+.body { padding: 0 16px; }
+.lbl { font-size: 15px; font-weight: 800; margin: 22px 0 10px; }
+.list { background: #fff; border-radius: 20px; box-shadow: var(--sh1); overflow: hidden; }
+.it { display: flex; align-items: center; gap: 12px; padding: 13px 14px; }
+.it + .it { border-top: 1px solid var(--line); }
+.it .ri { width: 38px; height: 38px; border-radius: 12px; background: var(--cream); color: var(--pr); display: grid; place-items: center; flex: none; position: relative; }
+.it .ri i { position: absolute; top: -2px; right: -2px; width: 10px; height: 10px; border-radius: 50%; background: #E5352B; box-shadow: 0 0 0 2px #fff; }
+.it b { font-size: 14.5px; } .it small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.it .n { margin-left: auto; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 99px; background: var(--cream); color: var(--pr); font-size: 12px; font-weight: 800; display: grid; place-items: center; }
+.it .chev { margin-left: auto; color: #C9B9A9; } .it .n + .chev { margin-left: 4px; }
+.lang { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 16px; background: var(--cream); }
+.lang span { height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 13px; font-weight: 800; color: var(--ink2); }
+.lang span.on { background: var(--pr); color: #fff; }
+.foot { display: flex; justify-content: center; gap: 18px; margin-top: 18px; font-size: 12px; color: var(--muted); font-weight: 600; }
+.foot span { display: flex; align-items: center; gap: 5px; }
+
+.mcard { position: relative; margin: 16px 16px 0; border-radius: 26px; padding: 18px 18px 16px; color: #FFF7EE; overflow: hidden;
+  background: radial-gradient(120% 90% at 100% 0%, #8A4520 0%, transparent 55%), linear-gradient(135deg, #5A2A12, #2E140A); box-shadow: 0 16px 34px rgb(60 30 10 / .3); }
+.mcard .mk.bg { position: absolute; right: -40px; bottom: -30px; color: rgb(255 247 238 / .06); }
+.mcard .top { display: flex; align-items: center; gap: 12px; }
+.mcard .av { width: 48px; height: 48px; border-radius: 50%; background: var(--gold); color: var(--pr); display: grid; place-items: center; font: 700 22px var(--serif); }
+.mcard b { display: block; font-size: 17px; } .mcard small { font-size: 12px; color: rgb(255 247 238 / .7); }
+.mcard .lvl { margin-left: auto; height: 26px; padding: 0 10px; border-radius: 99px; background: rgb(217 165 102 / .2); color: var(--gold); font-size: 11px; font-weight: 800; display: flex; align-items: center; gap: 5px; }
+.stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 18px; }
+.stamps span { aspect-ratio: 1; border-radius: 50%; border: 1.5px dashed rgb(255 247 238 / .3); display: grid; place-items: center; color: rgb(255 247 238 / .3); }
+.stamps span.on { border: 0; background: var(--gold); color: var(--pr); }
+.stamps span.gift { border: 1.5px solid var(--gold); color: var(--gold); }
+.mcard p { margin-top: 14px; font-size: 12.5px; color: rgb(255 247 238 / .85); } .mcard p b { display: inline; font-size: 12.5px; color: var(--gold); }
+.quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+.quick div { background: #fff; border-radius: 18px; box-shadow: var(--sh1); padding: 12px 4px; text-align: center; font-size: 11px; font-weight: 700; color: var(--ink2); position: relative; }
+.quick .ic { margin: 0 auto 6px; color: var(--pr); }
+.quick i { position: absolute; top: 8px; right: 14px; width: 9px; height: 9px; border-radius: 50%; background: #E5352B; }
+</style></head><body>
+<div class="ttl"><h1>Profil</h1><span class="tb"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0" />
+  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></svg></span></div>
+<div class="mcard"><svg class="mk bg" width="220" height="140.5" viewBox="0 0 830 530" fill="currentColor" fill-rule="evenodd"><path d="M481.5 25L469.5 34.5L460 44L450.5 56.5L447.5 61.5L447.5 63L451.5 70L459 80L472 91.5L488.5 100.5L504 105.5L510.5 106.5L511 107.5L497.5 110L484 110L470 107L460.5 103L451.5 97.5L446.5 93.5L436.5 83L432 93.5L429 104L425 128.5L425 150L427 166.5L440 179.5L449.5 186L469.5 195L484.5 198.5L509 200L507 201.5L491.5 206.5L476.5 209L466 209L456.5 207.5L436.5 200.5L444 218.5L452 233L464.5 250.5L481 268.5L481 270L469 286.5L458 303.5L447 324L441 337.5L435 355L430 378L429 389L429 404L432 426.5L440 453L447 468L453 478L462 490L473.5 501.5L488.5 512.5L500 518.5L519.5 525.5L534 528.5L550.5 530L829.5 530L830 0.5L775.5 0.5L766 3L758.5 6.5L751 12L743.5 19.5L737 28.5L728 45L719 68L717.5 67L716 54L716 45L718 32L720.5 23.5L725 14.5L731 6L736 1L735.5 0L673.5 0.5L668.5 1.5L659.5 5L650.5 11L642.5 19L636 27.5L627 43.5L623 53.5L619 67.5L618 68.5L617 67.5L615 54L615.5 40.5L619.5 24.5L623.5 15.5L629 7.5L635 1L635 0L560 0.5L556.5 1.5L548.5 6.5L544.5 11.5L540.5 19.5L537.5 31.5L537 46.5L538 54.5L541.5 67L546 77L545.5 78L539 72L529.5 58.5L526 51L523 41.5L522 36L522 23.5L523.5 15.5L528 5L522.5 6L506.5 11.5L496.5 16ZM555 106.5L568.5 101.5L578.5 100L743 100.5L743.5 440L717 440.5L716 441L715.5 443L715.5 458L718 470L723 484L729 495L737 506.5L736.5 507L728.5 502L719.5 494.5L712.5 487L705.5 477.5L699.5 466.5L696.5 459L693 440.5L628.5 440.5L627.5 441.5L625 449.5L624 456.5L624 469.5L628 487L634 500.5L637.5 506L637 507L623.5 495.5L616 486L610.5 476L607.5 468.5L605.5 460.5L604.5 453.5L604.5 446.5L605.5 441.5L604.5 440.5L592.5 440.5L580 438.5L570 435L560 429.5L548 433.5L540 437.5L524.5 448.5L515 458L503.5 473.5L503.5 467L507 453.5L510.5 445L515 437.5L521 430L529.5 422L538 416L544 413L538 402L535.5 395.5L534.5 389.5L525 384.5L515 381L496 377.5L478.5 377.5L468.5 379L458 382L456.5 381.5L462 376L469.5 370.5L483.5 363.5L491.5 361L500.5 359.5L513.5 359.5L523 361.5L534 366L535 365.5L537.5 358.5L545.5 346L553.5 330L557.5 319L560.5 307L562.5 292.5L562.5 276L559 254.5L556.5 247.5L557 246L564 252.5L572 263L577 273.5L580 283L581.5 291.5L581.5 303L579 316.5L573 330.5L568 338L562 344.5L563.5 347L569.5 351.5L576.5 355L584 357.5L593.5 359L611 358.5L624 355.5L634 351.5L647.5 343L658.5 332.5L659.5 333.5L655 345.5L648 356.5L642 363L636 368L625.5 374L615.5 377.5L605.5 379L609 383L615.5 387.5L624 391.5L636.5 394.5L645 394.5L651 393.5L659 391L665.5 387.5L675.5 379L680.5 372L684.5 363.5L687 352.5L687 342.5L685.5 333.5L680.5 320.5L671.5 306.5L661.5 294.5L645.5 279L630.5 267.5L630.5 266.5L637 258L643.5 242L646 227.5L646 212.5L644.5 200.5L640.5 187L635.5 176L628.5 164.5L629.5 164L633 166L642 173L649 180L656 189.5L661 199.5L664 209L665 216.5L664.5 229.5L666.5 228.5L677 217L681.5 208L683.5 201L683.5 184.5L681.5 178L678.5 172L673.5 165L666.5 158L658 152L651 148.5L638 145L626 145L613 149L607.5 152L593.5 163L573.5 183.5L555 206L553.5 206L542 198.5L535.5 192L531 186L527 178.5L524.5 171.5L523 164.5L522.5 155L525 141L532.5 126L543.5 114ZM0.5 0L0 529.5L279.5 530L296.5 528.5L317 524L332 518.5L347.5 510L360.5 500L369.5 491L381 476L390 459.5L394.5 448.5L398.5 435.5L401.5 421L403 406.5L402.5 385L400.5 372L395.5 353.5L388.5 336.5L378 316.5L360 287.5L348 270.5L348 269.5L365.5 251.5L376.5 237L387.5 218.5L395.5 200L385 204.5L374 207.5L367.5 208.5L351 208.5L331.5 204L323.5 201.5L321.5 199.5L341.5 198.5L356 196L375 189L392 178.5L404.5 166.5L407.5 142L406 117.5L403.5 104L399.5 90.5L396 83L386 93.5L380 98L367 105L361.5 107L346.5 110L326.5 109L324 108L320.5 108L320 107L334.5 103.5L343 100.5L356.5 93.5L366 86.5L375.5 77L385 63L385 61.5L381.5 55.5L372 43.5L361 32.5L350 24L338.5 17L327 11.5L308 5.5L307.5 6.5L310.5 13L312.5 23L312.5 33L310 46L306 56L299.5 67L289.5 77.5L288 78L287.5 77L290 73L295.5 56L297 44.5L297 35L295.5 25.5L293 17.5L290 12L286 7L280.5 3L273.5 0.5L201 0.5L207 7.5L214 18.5L219 33.5L220 40L220 50.5L219 58L216.5 66.5L215 68L208.5 44.5L202.5 32L193.5 19L188 13.5L178.5 6.5L171 3L161 0.5L96.5 0.5L106.5 14L111 23.5L113.5 32.5L115 43.5L115 50L113.5 61L112 67L111 68L105.5 49.5L98 33.5L91.5 23.5L86.5 17.5L74.5 7.5L65.5 3L55.5 0.5ZM87.5 100L261.5 100.5L273 103.5L281 107.5L290 114L301 126.5L306 136L309.5 148L310 160.5L308 171L303 182.5L296 192L286.5 200.5L277 206L250 176.5L234 161L222.5 152L209 146L204.5 145L192 145L180 148L171.5 152L163.5 157.5L158 162.5L152.5 169.5L149.5 175L146.5 183.5L145.5 189.5L146 198.5L148.5 208L152 215.5L156.5 222L164.5 229.5L164.5 212.5L167.5 201L171.5 192L179.5 180.5L186 174L200 164L201 164.5L193 178L189 187L185 201L183.5 213.5L184 229L187 242L192 253.5L196 260L201 266L201 267L180.5 283L168 295.5L160 305.5L154 315L148 328.5L146 338.5L146 348.5L150 362.5L157 374L163.5 381L171 386.5L177.5 390L189.5 393.5L205 393.5L213 391L225 384L229.5 379.5L229 379L221 378.5L210 375.5L202.5 372L193 365.5L186.5 359L180.5 351L175.5 341.5L172.5 332L173.5 331.5L183.5 341.5L193.5 348.5L206 354.5L216.5 357.5L227.5 359L241.5 358.5L256 354.5L266.5 348.5L270.5 345L262 335L254 321L251.5 314L249.5 304.5L249 293L250.5 282L256.5 266.5L264 255.5L273 246.5L274.5 247L270.5 259.5L268.5 271.5L268 288.5L270 304L273 316.5L279 332L285 343.5L295 358.5L297.5 365L299 365.5L305.5 362.5L318 359.5L333 359.5L339 360.5L349.5 363.5L360 368.5L368 373.5L377.5 381L377 382L364.5 379L348 377L334.5 377.5L320 380L306.5 385L299.5 389L296 402.5L290.5 413L298 416.5L307 423L316.5 432.5L321 438.5L327 448.5L330 456L333 466.5L333 470.5L334 472.5L333 474L321.5 458.5L305.5 444.5L297 439L287 434L276.5 430.5L271.5 430L263.5 434.5L253.5 438L240 440.5L230 440.5L230 453L229 460L224 476L218 487L214 492.5L205.5 501L197.5 507L197 506L202.5 496L206.5 485L209.5 470.5L209.5 455L206 441.5L205 440.5L141 441L140 452L138.5 458L134 470.5L128 481L122.5 488L115 495.5L100.5 506L98 506L108.5 490L114 477.5L118 463L119 447.5L118 441L117 440.5L104.5 441L87 440L86.5 101.5Z"/></svg>
+  <div class="top"><span class="av">A</span><div><b>Aziza</b><small>+998 90 123 45 67</small></div><span class="lvl"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" />
+  <path d="M5 21h14" /></svg>Billur doʻsti</span></div>
+  <div class="stamps"><span class="on"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 18H4.774a1.5 1.5 0 0 1-1.352-.97 11 11 0 0 1 .132-6.487" />
+  <path d="M18 10.2V4.774a1.5 1.5 0 0 0-.97-1.352 11 11 0 0 0-6.486.132" />
+  <path d="M18 5a4 3 0 0 1 4 3 2 2 0 0 1-2 2 10 10 0 0 0-5.139 1.42" />
+  <path d="M5 18a3 4 0 0 0 3 4 2 2 0 0 0 2-2 10 10 0 0 1 1.42-5.14" />
+  <path d="M8.709 2.554a10 10 0 0 0-6.155 6.155 1.5 1.5 0 0 0 .676 1.626l9.807 5.42a2 2 0 0 0 2.718-2.718l-5.42-9.807a1.5 1.5 0 0 0-1.626-.676" /></svg></span><span class="on"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 18H4.774a1.5 1.5 0 0 1-1.352-.97 11 11 0 0 1 .132-6.487" />
+  <path d="M18 10.2V4.774a1.5 1.5 0 0 0-.97-1.352 11 11 0 0 0-6.486.132" />
+  <path d="M18 5a4 3 0 0 1 4 3 2 2 0 0 1-2 2 10 10 0 0 0-5.139 1.42" />
+  <path d="M5 18a3 4 0 0 0 3 4 2 2 0 0 0 2-2 10 10 0 0 1 1.42-5.14" />
+  <path d="M8.709 2.554a10 10 0 0 0-6.155 6.155 1.5 1.5 0 0 0 .676 1.626l9.807 5.42a2 2 0 0 0 2.718-2.718l-5.42-9.807a1.5 1.5 0 0 0-1.626-.676" /></svg></span><span class="on"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 18H4.774a1.5 1.5 0 0 1-1.352-.97 11 11 0 0 1 .132-6.487" />
+  <path d="M18 10.2V4.774a1.5 1.5 0 0 0-.97-1.352 11 11 0 0 0-6.486.132" />
+  <path d="M18 5a4 3 0 0 1 4 3 2 2 0 0 1-2 2 10 10 0 0 0-5.139 1.42" />
+  <path d="M5 18a3 4 0 0 0 3 4 2 2 0 0 0 2-2 10 10 0 0 1 1.42-5.14" />
+  <path d="M8.709 2.554a10 10 0 0 0-6.155 6.155 1.5 1.5 0 0 0 .676 1.626l9.807 5.42a2 2 0 0 0 2.718-2.718l-5.42-9.807a1.5 1.5 0 0 0-1.626-.676" /></svg></span><span class="on"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 18H4.774a1.5 1.5 0 0 1-1.352-.97 11 11 0 0 1 .132-6.487" />
+  <path d="M18 10.2V4.774a1.5 1.5 0 0 0-.97-1.352 11 11 0 0 0-6.486.132" />
+  <path d="M18 5a4 3 0 0 1 4 3 2 2 0 0 1-2 2 10 10 0 0 0-5.139 1.42" />
+  <path d="M5 18a3 4 0 0 0 3 4 2 2 0 0 0 2-2 10 10 0 0 1 1.42-5.14" />
+  <path d="M8.709 2.554a10 10 0 0 0-6.155 6.155 1.5 1.5 0 0 0 .676 1.626l9.807 5.42a2 2 0 0 0 2.718-2.718l-5.42-9.807a1.5 1.5 0 0 0-1.626-.676" /></svg></span><span class="on"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 18H4.774a1.5 1.5 0 0 1-1.352-.97 11 11 0 0 1 .132-6.487" />
+  <path d="M18 10.2V4.774a1.5 1.5 0 0 0-.97-1.352 11 11 0 0 0-6.486.132" />
+  <path d="M18 5a4 3 0 0 1 4 3 2 2 0 0 1-2 2 10 10 0 0 0-5.139 1.42" />
+  <path d="M5 18a3 4 0 0 0 3 4 2 2 0 0 0 2-2 10 10 0 0 1 1.42-5.14" />
+  <path d="M8.709 2.554a10 10 0 0 0-6.155 6.155 1.5 1.5 0 0 0 .676 1.626l9.807 5.42a2 2 0 0 0 2.718-2.718l-5.42-9.807a1.5 1.5 0 0 0-1.626-.676" /></svg></span><span class="on"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 18H4.774a1.5 1.5 0 0 1-1.352-.97 11 11 0 0 1 .132-6.487" />
+  <path d="M18 10.2V4.774a1.5 1.5 0 0 0-.97-1.352 11 11 0 0 0-6.486.132" />
+  <path d="M18 5a4 3 0 0 1 4 3 2 2 0 0 1-2 2 10 10 0 0 0-5.139 1.42" />
+  <path d="M5 18a3 4 0 0 0 3 4 2 2 0 0 0 2-2 10 10 0 0 1 1.42-5.14" />
+  <path d="M8.709 2.554a10 10 0 0 0-6.155 6.155 1.5 1.5 0 0 0 .676 1.626l9.807 5.42a2 2 0 0 0 2.718-2.718l-5.42-9.807a1.5 1.5 0 0 0-1.626-.676" /></svg></span><span class="on"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 18H4.774a1.5 1.5 0 0 1-1.352-.97 11 11 0 0 1 .132-6.487" />
+  <path d="M18 10.2V4.774a1.5 1.5 0 0 0-.97-1.352 11 11 0 0 0-6.486.132" />
+  <path d="M18 5a4 3 0 0 1 4 3 2 2 0 0 1-2 2 10 10 0 0 0-5.139 1.42" />
+  <path d="M5 18a3 4 0 0 0 3 4 2 2 0 0 0 2-2 10 10 0 0 1 1.42-5.14" />
+  <path d="M8.709 2.554a10 10 0 0 0-6.155 6.155 1.5 1.5 0 0 0 .676 1.626l9.807 5.42a2 2 0 0 0 2.718-2.718l-5.42-9.807a1.5 1.5 0 0 0-1.626-.676" /></svg></span><span><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 18H4.774a1.5 1.5 0 0 1-1.352-.97 11 11 0 0 1 .132-6.487" />
+  <path d="M18 10.2V4.774a1.5 1.5 0 0 0-.97-1.352 11 11 0 0 0-6.486.132" />
+  <path d="M18 5a4 3 0 0 1 4 3 2 2 0 0 1-2 2 10 10 0 0 0-5.139 1.42" />
+  <path d="M5 18a3 4 0 0 0 3 4 2 2 0 0 0 2-2 10 10 0 0 1 1.42-5.14" />
+  <path d="M8.709 2.554a10 10 0 0 0-6.155 6.155 1.5 1.5 0 0 0 .676 1.626l9.807 5.42a2 2 0 0 0 2.718-2.718l-5.42-9.807a1.5 1.5 0 0 0-1.626-.676" /></svg></span><span><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 18H4.774a1.5 1.5 0 0 1-1.352-.97 11 11 0 0 1 .132-6.487" />
+  <path d="M18 10.2V4.774a1.5 1.5 0 0 0-.97-1.352 11 11 0 0 0-6.486.132" />
+  <path d="M18 5a4 3 0 0 1 4 3 2 2 0 0 1-2 2 10 10 0 0 0-5.139 1.42" />
+  <path d="M5 18a3 4 0 0 0 3 4 2 2 0 0 0 2-2 10 10 0 0 1 1.42-5.14" />
+  <path d="M8.709 2.554a10 10 0 0 0-6.155 6.155 1.5 1.5 0 0 0 .676 1.626l9.807 5.42a2 2 0 0 0 2.718-2.718l-5.42-9.807a1.5 1.5 0 0 0-1.626-.676" /></svg></span><span class="gift"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14" />
+  <path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" />
+  <path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" />
+  <rect x="3" y="7" width="18" height="4" rx="1" /></svg></span></div>
+  <p>Har buyurtma — bitta shtamp. Yana <b>3 ta</b> buyurtmadan keyin <b>tort boʻlagi sovgʻa</b>.</p></div>
+<div class="body">
+  <div class="quick"><div><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 16H8" />
+  <path d="M14 8H8" />
+  <path d="M16 12H8" />
+  <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></svg>Buyurtmalar<i></i></div><div><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg>Sevimlilar</div><div><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg>Manzillar</div><div><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 1 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 1 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+  <path d="M9 9h.01" />
+  <path d="m15 9-6 6" />
+  <path d="M15 15h.01" /></svg>Aksiyalar</div></div>
+  <div class="lbl">Sozlamalar</div>
+  <div class="list"><div class="it"><span class="ri"><svg class="ic " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+  <path d="m15 5 4 4" /></svg></span><div><b>Ism va telefon</b><small>Aziza · +998 90 123 45 67</small></div><span class="chev"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></div><div class="it"><span class="ri"><svg class="ic " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0" />
+  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></svg></span><div><b>Bildirishnomalar</b><small>Telegram orqali</small></div><span class="chev"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></div><div class="it"><span class="ri"><svg class="ic " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z" />
+  <path d="M21 16v2a4 4 0 0 1-4 4h-5" /></svg></span><div><b>Yordam</b><small>Savol va taklif</small></div><span class="chev"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></div></div>
+  <div class="lbl">Til</div><div class="lang"><span class="on">Oʻzbekcha</span><span>Русский</span></div><div class="foot"><span><svg class="ic " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6h4" /></svg>07:00–22:00</span><span><svg class="ic " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>+998 90 000 00 00</span></div>
+</div>
+<nav class="bnav"><span><svg class="ic " width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>Asosiy</span><span><svg class="ic " width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="14" rx="1" />
+  <rect width="7" height="7" x="3" y="14" rx="1" /></svg>Menyu</span>
+<span class="main"><i><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a4 4 0 0 1-8 0" />
+  <path d="M3.103 6.034h17.794" />
+  <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /></svg>Savat<b class="badge" style="top:-2px;right:-3px">3</b></i></span>
+<span><svg class="ic " width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 1 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 1 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+  <path d="M9 9h.01" />
+  <path d="m15 9-6 6" />
+  <path d="M15 15h.01" /></svg>Aksiyalar</span><span class="on"><svg class="ic " width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5" />
+  <path d="M20 21a8 8 0 0 0-16 0" /></svg>Profil</span></nav></body></html>

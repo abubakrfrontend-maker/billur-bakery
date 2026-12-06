@@ -83,7 +83,7 @@ def bnav(active="home"):
     on = lambda k: ' class="on"' if k == active else ""
     return f"""<nav class="bnav"><span{on("home")}>{ic('house', 21, 1.9)}Asosiy</span><span{on("menu")}>{ic('layout-grid', 21, 1.9)}Menyu</span>
 <span class="main"><i>{ic('shopping-bag', 20, 2)}Savat<b class="badge" style="top:-2px;right:-3px">3</b></i></span>
-<span>{ic('ticket-percent', 21, 1.9)}Aksiyalar</span><span>{ic('user-round', 21, 1.9)}Profil</span></nav>"""
+<span{on("promos")}>{ic('ticket-percent', 21, 1.9)}Aksiyalar</span><span{on("profile")}>{ic('user-round', 21, 1.9)}Profil</span></nav>"""
 
 
 def page(title, css, body, nav="home"):

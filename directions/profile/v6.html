@@ -1,0 +1,122 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=390">
+<title>Billur · 6 · Bonus hamyon</title><style>
+@font-face { font-family: "Playfair Display"; src: url("/fonts/PlayfairDisplay.ttf"); font-weight: 400 900; }
+@font-face { font-family: "Playfair Display"; src: url("/fonts/PlayfairDisplay-Italic.ttf"); font-weight: 400 900; font-style: italic; }
+@font-face { font-family: "Manrope"; src: url("/fonts/Manrope.ttf"); font-weight: 200 800; }
+:root { --bg:#FAF6F1; --ink:#2B1810; --ink2:#5E4E44; --muted:#8A7568; --pr:#58280F; --brand:#682905; --acc:#C37B28; --gold:#D9A566;
+  --line:#EFE6DC; --cream:#EEE1D2; --cream2:#EAD6C3; --ok:#2F7D4F; --serif:"Playfair Display", Georgia, serif;
+  --sh1: 0 1px 2px rgb(60 30 10 / .05), 0 6px 16px rgb(60 30 10 / .06); --sh2: 0 2px 6px rgb(60 30 10 / .06), 0 14px 32px rgb(60 30 10 / .12); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); }
+body { width: 390px; margin: 0 auto; color: var(--ink); font: 14px/1.4 Manrope, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; }
+.ic { display: block; flex: none; }
+.mk { display: block; }
+.pad { padding: 0 16px; }
+.row { display: flex; align-items: center; }
+.scroll { display: flex; gap: 12px; overflow: hidden; padding: 0 16px; }
+.sec { display: flex; align-items: baseline; justify-content: space-between; padding: 0 16px; margin: 26px 0 12px; }
+.sec h2 { font: 700 21px/1.1 var(--serif); }
+.sec a { display: flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; color: var(--acc); }
+.add { width: 32px; height: 32px; border-radius: 50%; background: var(--pr); color: #fff; display: grid; place-items: center; flex: none; }
+.price { font-weight: 800; font-size: 14px; color: var(--pr); }
+.search { flex: 1; height: 48px; border-radius: 16px; background: #fff; box-shadow: var(--sh1); display: flex; align-items: center; gap: 10px; padding: 0 16px; color: var(--muted); font-size: 13.5px; }
+.logo { display: flex; flex-direction: column; align-items: center; color: var(--brand); }
+.logo b { margin-top: 4px; font-size: 11.5px; font-weight: 800; letter-spacing: .07em; line-height: 1; }
+.badge { position: absolute; top: -3px; right: -4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 99px; background: var(--acc); color: #fff;
+  font-size: 9px; font-weight: 800; line-height: 16px; text-align: center; }
+.tb { position: relative; width: 38px; height: 38px; display: grid; place-items: center; }
+.bnav { position: sticky; bottom: 0; z-index: 9; margin-top: 30px; height: 62px; display: grid; grid-template-columns: repeat(5, 1fr); background: #FFFDFB;
+  border-radius: 22px 22px 0 0; box-shadow: 0 -6px 24px rgb(60 30 10 / .08); }
+.bnav span { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 9px; font-weight: 600; color: #3B2A21; }
+.bnav span.on { color: var(--pr); font-weight: 800; }
+.bnav .main { justify-content: flex-start; }
+.bnav .main i { margin-top: -13px; width: 54px; height: 54px; border-radius: 50%; background: var(--pr); color: #fff; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 2px; font-style: normal; font-size: 8px; font-weight: 700; box-shadow: 0 6px 16px rgb(88 40 15 / .35); position: relative; }
+
+.ttl { display: flex; align-items: center; justify-content: space-between; padding: 18px 16px 0; }
+.ttl h1 { font: 700 30px/1 var(--serif); }
+.body { padding: 0 16px; }
+.lbl { font-size: 15px; font-weight: 800; margin: 22px 0 10px; }
+.list { background: #fff; border-radius: 20px; box-shadow: var(--sh1); overflow: hidden; }
+.it { display: flex; align-items: center; gap: 12px; padding: 13px 14px; }
+.it + .it { border-top: 1px solid var(--line); }
+.it .ri { width: 38px; height: 38px; border-radius: 12px; background: var(--cream); color: var(--pr); display: grid; place-items: center; flex: none; position: relative; }
+.it .ri i { position: absolute; top: -2px; right: -2px; width: 10px; height: 10px; border-radius: 50%; background: #E5352B; box-shadow: 0 0 0 2px #fff; }
+.it b { font-size: 14.5px; } .it small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.it .n { margin-left: auto; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 99px; background: var(--cream); color: var(--pr); font-size: 12px; font-weight: 800; display: grid; place-items: center; }
+.it .chev { margin-left: auto; color: #C9B9A9; } .it .n + .chev { margin-left: 4px; }
+.lang { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 16px; background: var(--cream); }
+.lang span { height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 13px; font-weight: 800; color: var(--ink2); }
+.lang span.on { background: var(--pr); color: #fff; }
+.foot { display: flex; justify-content: center; gap: 18px; margin-top: 18px; font-size: 12px; color: var(--muted); font-weight: 600; }
+.foot span { display: flex; align-items: center; gap: 5px; }
+
+.wallet { margin: 16px 16px 0; border-radius: 26px; padding: 18px; background: linear-gradient(140deg, #F6DDBA, #E9BD84); color: var(--pr); position: relative; overflow: hidden; }
+.wallet::after { content: ""; position: absolute; right: -50px; top: -50px; width: 180px; height: 180px; border-radius: 50%; background: rgb(255 255 255 / .25); }
+.wallet .h { display: flex; align-items: center; gap: 10px; position: relative; z-index: 1; }
+.wallet .av { width: 40px; height: 40px; border-radius: 50%; background: var(--pr); color: var(--gold); display: grid; place-items: center; font: 700 18px var(--serif); }
+.wallet .h b { font-size: 15px; } .wallet .h small { display: block; font-size: 11.5px; color: #7A4A2A; }
+.wallet .lvl { margin-left: auto; height: 28px; padding: 0 11px; border-radius: 99px; background: #fff; font-size: 11.5px; font-weight: 800; display: flex; align-items: center; gap: 5px; }
+.wallet .bal { margin-top: 18px; position: relative; z-index: 1; }
+.wallet .bal small { font-size: 12px; font-weight: 700; color: #7A4A2A; } .wallet .bal b { display: block; font: 700 38px/1.05 var(--serif); }
+.wallet .bal span { font-size: 12px; font-weight: 700; }
+.lv { margin-top: 14px; position: relative; z-index: 1; }
+.lv .bar { height: 8px; border-radius: 9px; background: rgb(88 40 15 / .15); overflow: hidden; } .lv .bar i { display: block; width: 64%; height: 100%; background: var(--pr); border-radius: 9px; }
+.lv div.t { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11px; font-weight: 700; color: #7A4A2A; }
+.invite { margin-top: 16px; border-radius: 24px; background: var(--pr); color: #FFF7EE; padding: 16px; display: flex; gap: 14px; align-items: center; }
+.invite .ic.l { width: 52px; height: 52px; padding: 13px; border-radius: 16px; background: rgb(217 165 102 / .18); color: var(--gold); flex: none; }
+.invite b { display: block; font-size: 14.5px; } .invite small { font-size: 11.5px; color: rgb(255 247 238 / .72); }
+.invite .code { margin-top: 12px; display: flex; gap: 8px; }
+.invite .code span { height: 36px; padding: 0 12px; border-radius: 11px; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; }
+.invite .code span.c { border: 1.5px dashed var(--gold); color: var(--gold); letter-spacing: .08em; } .invite .code span.s { background: var(--gold); color: var(--pr); }
+.codes { display: grid; gap: 8px; }
+.cp { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; background: #fff; box-shadow: var(--sh1); position: relative; }
+.cp .pct { width: 50px; height: 50px; border-radius: 14px; background: var(--cream); color: var(--pr); display: grid; place-items: center; font: 800 15px Manrope; flex: none; }
+.cp b { display: block; font-size: 13.5px; letter-spacing: .04em; } .cp small { font-size: 11.5px; color: var(--muted); }
+.cp .use { margin-left: auto; font-size: 12px; font-weight: 800; color: var(--acc); }
+</style></head><body>
+<div class="ttl"><h1>Profil</h1><span class="tb"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+  <path d="m15 5 4 4" /></svg></span></div>
+<div class="wallet"><div class="h"><span class="av">A</span><div><b>Aziza</b><small>+998 90 123 45 67</small></div><span class="lvl"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" />
+  <circle cx="12" cy="8" r="6" /></svg>Kumush</span></div>
+  <div class="bal"><small>Bonus hisobingiz</small><b>12 400</b><span>soʻm · keyingi buyurtmada ishlatiladi</span></div>
+  <div class="lv"><div class="bar"><i></i></div><div class="t"><span>Kumush · 3% bonus</span><span>Oltingacha 180 000 soʻm</span></div></div></div>
+<div class="body">
+  <div class="invite"><svg class="ic l" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+  <circle cx="9" cy="7" r="4" /></svg><div><b>Doʻstingizni taklif qiling</b><small>Doʻstingiz birinchi buyurtma qilsa, ikkalangizga 20 000 soʻm bonus</small>
+    <div class="code"><span class="c">AZIZA20</span><span class="s"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
+  <path d="m21.854 2.147-10.94 10.939" /></svg>Yuborish</span></div></div></div>
+  <div class="lbl">Mening promokodlarim</div>
+  <div class="codes"><div class="cp"><span class="pct">−20%</span><div><b>SHIRIN20</b><small>Birinchi buyurtmaga · 31-dek gacha</small></div><span class="use">Ishlatish</span></div>
+    <div class="cp"><span class="pct"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+  <path d="M15 18H9" />
+  <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+  <circle cx="17" cy="18" r="2" />
+  <circle cx="7" cy="18" r="2" /></svg></span><div><b>YETKAZ</b><small>Bepul yetkazish · 150 000 dan</small></div><span class="use">Ishlatish</span></div></div>
+  <div class="lbl">Mening</div><div class="list"><div class="it"><span class="ri"><svg class="ic " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 16H8" />
+  <path d="M14 8H8" />
+  <path d="M16 12H8" />
+  <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></svg><i></i></span><div><b>Buyurtmalarim</b><small>Oxirgisi: bugun, 14:32</small></div><span class="chev"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></div><div class="it"><span class="ri"><svg class="ic " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg></span><div><b>Sevimlilar</b></div><span class=n>3</span><span class="chev"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></div><div class="it"><span class="ri"><svg class="ic " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></span><div><b>Manzillarim</b></div><span class=n>2</span><span class="chev"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></div><div class="it"><span class="ri"><svg class="ic " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 1 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 1 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+  <path d="M9 9h.01" />
+  <path d="m15 9-6 6" />
+  <path d="M15 15h.01" /></svg></span><div><b>Aksiyalar va promokodlar</b></div><span class="chev"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg></span></div></div>
+  <div class="lbl">Til</div><div class="lang"><span class="on">Oʻzbekcha</span><span>Русский</span></div><div class="foot"><span><svg class="ic " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6h4" /></svg>07:00–22:00</span><span><svg class="ic " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>+998 90 000 00 00</span></div>
+</div>
+<nav class="bnav"><span><svg class="ic " width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>Asosiy</span><span><svg class="ic " width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="14" rx="1" />
+  <rect width="7" height="7" x="3" y="14" rx="1" /></svg>Menyu</span>
+<span class="main"><i><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a4 4 0 0 1-8 0" />
+  <path d="M3.103 6.034h17.794" />
+  <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /></svg>Savat<b class="badge" style="top:-2px;right:-3px">3</b></i></span>
+<span><svg class="ic " width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 1 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 1 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+  <path d="M9 9h.01" />
+  <path d="m15 9-6 6" />
+  <path d="M15 15h.01" /></svg>Aksiyalar</span><span class="on"><svg class="ic " width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5" />
+  <path d="M20 21a8 8 0 0 0-16 0" /></svg>Profil</span></nav></body></html>
