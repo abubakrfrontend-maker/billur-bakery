@@ -79,13 +79,15 @@ button { font: inherit; color: inherit; background: none; border: 0; }
 """
 
 
-def bnav():
-    return f"""<nav class="bnav"><span class="on">{ic('house', 21, 1.9)}Asosiy</span><span>{ic('layout-grid', 21, 1.9)}Menyu</span>
+def bnav(active="home"):
+    on = lambda k: ' class="on"' if k == active else ""
+    return f"""<nav class="bnav"><span{on("home")}>{ic('house', 21, 1.9)}Asosiy</span><span{on("menu")}>{ic('layout-grid', 21, 1.9)}Menyu</span>
 <span class="main"><i>{ic('shopping-bag', 20, 2)}Savat<b class="badge" style="top:-2px;right:-3px">3</b></i></span>
 <span>{ic('ticket-percent', 21, 1.9)}Aksiyalar</span><span>{ic('user-round', 21, 1.9)}Profil</span></nav>"""
 
 
-def page(title, css, body, nav=True):
+def page(title, css, body, nav="home"):
+    """nav: which bottom tab is active ("home", "menu"), or False for no bottom bar."""
     return f"""<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=390">
-<title>{title}</title><style>{BASE_CSS}{css}</style></head><body>{body}{bnav() if nav else ""}</body></html>"""
+<title>{title}</title><style>{BASE_CSS}{css}</style></head><body>{body}{bnav(nav) if nav else ""}</body></html>"""
 

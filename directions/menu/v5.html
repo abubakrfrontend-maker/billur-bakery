@@ -1,0 +1,114 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=390">
+<title>Billur · 5 · Menyu taxtasi</title><style>
+@font-face { font-family: "Playfair Display"; src: url("/fonts/PlayfairDisplay.ttf"); font-weight: 400 900; }
+@font-face { font-family: "Playfair Display"; src: url("/fonts/PlayfairDisplay-Italic.ttf"); font-weight: 400 900; font-style: italic; }
+@font-face { font-family: "Manrope"; src: url("/fonts/Manrope.ttf"); font-weight: 200 800; }
+:root { --bg:#FAF6F1; --ink:#2B1810; --ink2:#5E4E44; --muted:#8A7568; --pr:#58280F; --brand:#682905; --acc:#C37B28; --gold:#D9A566;
+  --line:#EFE6DC; --cream:#EEE1D2; --cream2:#EAD6C3; --ok:#2F7D4F; --serif:"Playfair Display", Georgia, serif;
+  --sh1: 0 1px 2px rgb(60 30 10 / .05), 0 6px 16px rgb(60 30 10 / .06); --sh2: 0 2px 6px rgb(60 30 10 / .06), 0 14px 32px rgb(60 30 10 / .12); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); }
+body { width: 390px; margin: 0 auto; color: var(--ink); font: 14px/1.4 Manrope, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; }
+.ic { display: block; flex: none; }
+.mk { display: block; }
+.pad { padding: 0 16px; }
+.row { display: flex; align-items: center; }
+.scroll { display: flex; gap: 12px; overflow: hidden; padding: 0 16px; }
+.sec { display: flex; align-items: baseline; justify-content: space-between; padding: 0 16px; margin: 26px 0 12px; }
+.sec h2 { font: 700 21px/1.1 var(--serif); }
+.sec a { display: flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; color: var(--acc); }
+.add { width: 32px; height: 32px; border-radius: 50%; background: var(--pr); color: #fff; display: grid; place-items: center; flex: none; }
+.price { font-weight: 800; font-size: 14px; color: var(--pr); }
+.search { flex: 1; height: 48px; border-radius: 16px; background: #fff; box-shadow: var(--sh1); display: flex; align-items: center; gap: 10px; padding: 0 16px; color: var(--muted); font-size: 13.5px; }
+.logo { display: flex; flex-direction: column; align-items: center; color: var(--brand); }
+.logo b { margin-top: 4px; font-size: 11.5px; font-weight: 800; letter-spacing: .07em; line-height: 1; }
+.badge { position: absolute; top: -3px; right: -4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 99px; background: var(--acc); color: #fff;
+  font-size: 9px; font-weight: 800; line-height: 16px; text-align: center; }
+.tb { position: relative; width: 38px; height: 38px; display: grid; place-items: center; }
+.bnav { position: sticky; bottom: 0; z-index: 9; margin-top: 30px; height: 62px; display: grid; grid-template-columns: repeat(5, 1fr); background: #FFFDFB;
+  border-radius: 22px 22px 0 0; box-shadow: 0 -6px 24px rgb(60 30 10 / .08); }
+.bnav span { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 9px; font-weight: 600; color: #3B2A21; }
+.bnav span.on { color: var(--pr); font-weight: 800; }
+.bnav .main { justify-content: flex-start; }
+.bnav .main i { margin-top: -13px; width: 54px; height: 54px; border-radius: 50%; background: var(--pr); color: #fff; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 2px; font-style: normal; font-size: 8px; font-weight: 700; box-shadow: 0 6px 16px rgb(88 40 15 / .35); position: relative; }
+
+.ttl { display: flex; align-items: center; justify-content: space-between; padding: 18px 16px 0; }
+.ttl h1 { font: 700 30px/1 var(--serif); }
+.sbar { display: flex; gap: 10px; padding: 14px 16px 0; }
+.fbtn { width: 48px; height: 48px; border-radius: 16px; background: #fff; box-shadow: var(--sh1); display: grid; place-items: center; flex: none; position: relative; }
+.fbtn i { position: absolute; top: 9px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--acc); }
+
+html, body { background: #F6EEE3; }
+.paper { margin: 16px 14px 0; background: #FFFCF7; border-radius: 26px; padding: 6px 18px 10px; box-shadow: var(--sh1);
+  background-image: radial-gradient(rgb(104 41 5 / .035) 1px, transparent 1px); background-size: 6px 6px; }
+.blk { padding: 14px 0 6px; } .blk + .blk { border-top: 1px dashed #DCC9B5; }
+.blk h2 { display: flex; align-items: center; gap: 10px; font: 700 22px var(--serif); color: var(--brand); }
+.blk h2 .ic { color: var(--acc); }
+.blk h2 small { margin-left: auto; font: 700 10.5px Manrope; letter-spacing: .14em; color: var(--muted); }
+.ln { display: flex; align-items: center; gap: 10px; padding: 9px 0; }
+.ln .ph { width: 40px; height: 40px; border-radius: 12px; background: center/cover; flex: none; }
+.ln .t { flex: 1; min-width: 0; }
+.ln .t div { display: flex; align-items: baseline; gap: 6px; }
+.ln b { font-size: 14px; white-space: nowrap; }
+.ln .dots { flex: 1; border-bottom: 2px dotted #D3BFA9; transform: translateY(-4px); }
+.ln .pr { font-size: 14px; font-weight: 800; color: var(--pr); white-space: nowrap; }
+.ln small { display: block; font-size: 11px; color: var(--muted); margin-top: 1px; }
+.ln .q { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--pr); color: var(--pr); display: grid; place-items: center; flex: none; }
+.ln .q.on { background: var(--pr); color: #fff; font-size: 12px; font-weight: 800; }
+</style></head><body>
+<div class="ttl"><h1>Menyu</h1><span class="tb"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg></span></div><div class="sbar"><div class="search"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg>Non, tort, shirinlik qidirish…</div><span class="fbtn"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3" />
+  <path d="M12 19H3" />
+  <path d="M14 3v4" />
+  <path d="M16 17v4" />
+  <path d="M21 12h-9" />
+  <path d="M21 19h-5" />
+  <path d="M21 5h-7" />
+  <path d="M8 10v4" />
+  <path d="M8 12H3" /></svg></span></div>
+<div class="paper"><div class="blk"><h2><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22 16 8" />
+  <path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" />
+  <path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" />
+  <path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" />
+  <path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z" />
+  <path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" />
+  <path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" />
+  <path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" /></svg>Nonlar<small>SOʻM</small></h2><div class="ln"><span class="ph" style="background-image:url(/img/p/patir.webp)"></span><div class="t"><div><b>Patir non</b><span class="dots"></span><span class="pr">9 000</span></div><small>Sariyogʻli, tandirda yopilgan</small></div><span class="q on">2</span></div><div class="ln"><span class="ph" style="background-image:url(/img/p/tandir.webp)"></span><div class="t"><div><b>Tandir non</b><span class="dots"></span><span class="pr">5 000</span></div><small>Har kuni ertalab yopiladi</small></div><span class="q"><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg></span></div><div class="ln"><span class="ph" style="background-image:url(/img/p/baget.webp)"></span><div class="t"><div><b>Baget</b><span class="dots"></span><span class="pr">9 000</span></div><small>Qarsildoq poʻstli fransuz noni</small></div><span class="q"><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg></span></div><div class="ln"><span class="ph" style="background-image:url(/img/p/donli.webp)"></span><div class="t"><div><b>Donli non</b><span class="dots"></span><span class="pr">16 000</span></div><small>Bugʻdoy, javdar, urugʻlar</small></div><span class="q"><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg></span></div></div><div class="blk"><h2><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 18H4.774a1.5 1.5 0 0 1-1.352-.97 11 11 0 0 1 .132-6.487" />
+  <path d="M18 10.2V4.774a1.5 1.5 0 0 0-.97-1.352 11 11 0 0 0-6.486.132" />
+  <path d="M18 5a4 3 0 0 1 4 3 2 2 0 0 1-2 2 10 10 0 0 0-5.139 1.42" />
+  <path d="M5 18a3 4 0 0 0 3 4 2 2 0 0 0 2-2 10 10 0 0 1 1.42-5.14" />
+  <path d="M8.709 2.554a10 10 0 0 0-6.155 6.155 1.5 1.5 0 0 0 .676 1.626l9.807 5.42a2 2 0 0 0 2.718-2.718l-5.42-9.807a1.5 1.5 0 0 0-1.626-.676" /></svg>Shirin nonlar<small>SOʻM</small></h2><div class="ln"><span class="ph" style="background-image:url(/img/p/kruassan.webp)"></span><div class="t"><div><b>Sariyogʻli kruassan</b><span class="dots"></span><span class="pr">12 000</span></div><small>72 qatlam, haqiqiy sariyogʻ</small></div><span class="q on">1</span></div><div class="ln"><span class="ph" style="background-image:url(/img/p/shok-kruassan.webp)"></span><div class="t"><div><b>Shokoladli kruassan</b><span class="dots"></span><span class="pr">15 000</span></div><small>Ichida qora shokolad</small></div><span class="q"><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg></span></div><div class="ln"><span class="ph" style="background-image:url(/img/p/sinnabon.webp)"></span><div class="t"><div><b>Dolchinli bulochka</b><span class="dots"></span><span class="pr">16 000</span></div><small>Dolchin va krem-pishloq</small></div><span class="q"><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg></span></div><div class="ln"><span class="ph" style="background-image:url(/img/p/vatrushka.webp)"></span><div class="t"><div><b>Tvorogli vatrushka</b><span class="dots"></span><span class="pr">9 000</span></div><small>Yumshoq tvorog bilan</small></div><span class="q"><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg></span></div><div class="ln"><span class="ph" style="background-image:url(/img/p/ponchik.webp)"></span><div class="t"><div><b>Ponchik</b><span class="dots"></span><span class="pr">8 000</span></div><small>Shakar kukuni bilan</small></div><span class="q"><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg></span></div></div><div class="blk"><h2><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" />
+  <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1" />
+  <path d="M2 21h20" />
+  <path d="M7 8v3" />
+  <path d="M12 8v3" />
+  <path d="M17 8v3" />
+  <path d="M7 4h.01" />
+  <path d="M12 4h.01" />
+  <path d="M17 4h.01" /></svg>Tortlar<small>SOʻM</small></h2><div class="ln"><span class="ph" style="background-image:url(/img/p/medovik.webp)"></span><div class="t"><div><b>Medovik</b><span class="dots"></span><span class="pr">22 000</span></div><small>Asalli korjlar, smetanali krem</small></div><span class="q"><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg></span></div><div class="ln"><span class="ph" style="background-image:url(/img/p/napoleon.webp)"></span><div class="t"><div><b>Napoleon</b><span class="dots"></span><span class="pr">24 000</span></div><small>Qatlamli xamir, vanilli krem</small></div><span class="q"><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg></span></div><div class="ln"><span class="ph" style="background-image:url(/img/p/red-velvet.webp)"></span><div class="t"><div><b>Qizil baxmal</b><span class="dots"></span><span class="pr">28 000</span></div><small>Qizil biskvit, pishloqli krem</small></div><span class="q"><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg></span></div><div class="ln"><span class="ph" style="background-image:url(/img/p/chizkeyk.webp)"></span><div class="t"><div><b>Chizkeyk</b><span class="dots"></span><span class="pr">30 000</span></div><small>Nyu-York uslubida</small></div><span class="q"><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg></span></div></div></div>
+<nav class="bnav"><span><svg class="ic " width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>Asosiy</span><span class="on"><svg class="ic " width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="14" rx="1" />
+  <rect width="7" height="7" x="3" y="14" rx="1" /></svg>Menyu</span>
+<span class="main"><i><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a4 4 0 0 1-8 0" />
+  <path d="M3.103 6.034h17.794" />
+  <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /></svg>Savat<b class="badge" style="top:-2px;right:-3px">3</b></i></span>
+<span><svg class="ic " width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 1 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 1 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+  <path d="M9 9h.01" />
+  <path d="m15 9-6 6" />
+  <path d="M15 15h.01" /></svg>Aksiyalar</span><span><svg class="ic " width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5" />
+  <path d="M20 21a8 8 0 0 0-16 0" /></svg>Profil</span></nav></body></html>
