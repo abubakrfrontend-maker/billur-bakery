@@ -48,14 +48,12 @@ export function Mark({ width, className = "" }: { width: number; className?: str
   );
 }
 
-/** Mark + BILLUR BAKERY, as in the logo file. `big` adds the tagline (splash, drawer). */
+/** Mark + BILLUR BAKERY, as in the logo file. `big` for the splash and the side menu. */
 export function Logo({ small = false, big = false }: { small?: boolean; big?: boolean }) {
-  const { t } = useT();
   return (
     <div className={"logo" + (small ? " logo-sm" : big ? " logo-big" : "")} role="img" aria-label="Billur Bakery">
       <Mark width={small ? 34 : big ? 104 : 48} />
       <span className="logo-name">Billur Bakery</span>
-      {big && <span className="logo-tag">{t("tagline")}</span>}
     </div>
   );
 }
