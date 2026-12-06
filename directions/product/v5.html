@@ -1,0 +1,100 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=390">
+<title>Billur · 5 · Sharhlar + birga olinadi</title><style>
+@font-face { font-family: "Playfair Display"; src: url("/fonts/PlayfairDisplay.ttf"); font-weight: 400 900; }
+@font-face { font-family: "Playfair Display"; src: url("/fonts/PlayfairDisplay-Italic.ttf"); font-weight: 400 900; font-style: italic; }
+@font-face { font-family: "Manrope"; src: url("/fonts/Manrope.ttf"); font-weight: 200 800; }
+:root { --bg:#FAF6F1; --ink:#2B1810; --ink2:#5E4E44; --muted:#8A7568; --pr:#58280F; --brand:#682905; --acc:#C37B28; --gold:#D9A566;
+  --line:#EFE6DC; --cream:#EEE1D2; --cream2:#EAD6C3; --ok:#2F7D4F; --serif:"Playfair Display", Georgia, serif;
+  --sh1: 0 1px 2px rgb(60 30 10 / .05), 0 6px 16px rgb(60 30 10 / .06); --sh2: 0 2px 6px rgb(60 30 10 / .06), 0 14px 32px rgb(60 30 10 / .12); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); }
+body { width: 390px; margin: 0 auto; color: var(--ink); font: 14px/1.4 Manrope, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; }
+.ic { display: block; flex: none; }
+.mk { display: block; }
+.pad { padding: 0 16px; }
+.row { display: flex; align-items: center; }
+.scroll { display: flex; gap: 12px; overflow: hidden; padding: 0 16px; }
+.sec { display: flex; align-items: baseline; justify-content: space-between; padding: 0 16px; margin: 26px 0 12px; }
+.sec h2 { font: 700 21px/1.1 var(--serif); }
+.sec a { display: flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; color: var(--acc); }
+.add { width: 32px; height: 32px; border-radius: 50%; background: var(--pr); color: #fff; display: grid; place-items: center; flex: none; }
+.price { font-weight: 800; font-size: 14px; color: var(--pr); }
+.search { flex: 1; height: 48px; border-radius: 16px; background: #fff; box-shadow: var(--sh1); display: flex; align-items: center; gap: 10px; padding: 0 16px; color: var(--muted); font-size: 13.5px; }
+.logo { display: flex; flex-direction: column; align-items: center; color: var(--brand); }
+.logo b { margin-top: 4px; font-size: 11.5px; font-weight: 800; letter-spacing: .07em; line-height: 1; }
+.badge { position: absolute; top: -3px; right: -4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 99px; background: var(--acc); color: #fff;
+  font-size: 9px; font-weight: 800; line-height: 16px; text-align: center; }
+.tb { position: relative; width: 38px; height: 38px; display: grid; place-items: center; }
+.bnav { position: sticky; bottom: 0; z-index: 9; margin-top: 30px; height: 62px; display: grid; grid-template-columns: repeat(5, 1fr); background: #FFFDFB;
+  border-radius: 22px 22px 0 0; box-shadow: 0 -6px 24px rgb(60 30 10 / .08); }
+.bnav span { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 9px; font-weight: 600; color: #3B2A21; }
+.bnav span.on { color: var(--pr); font-weight: 800; }
+.bnav .main { justify-content: flex-start; }
+.bnav .main i { margin-top: -13px; width: 54px; height: 54px; border-radius: 50%; background: var(--pr); color: #fff; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 2px; font-style: normal; font-size: 8px; font-weight: 700; box-shadow: 0 6px 16px rgb(88 40 15 / .35); position: relative; }
+
+.buybar { position: sticky; bottom: 0; z-index: 9; margin-top: 26px; display: flex; gap: 10px; align-items: center; padding: 12px 16px 16px; background: #FFFDFB;
+  border-radius: 24px 24px 0 0; box-shadow: 0 -6px 24px rgb(60 30 10 / .08); }
+.stepper { display: flex; align-items: center; height: 52px; border-radius: 99px; border: 1.5px solid var(--line); background: #fff; }
+.stepper span { width: 42px; height: 50px; display: grid; place-items: center; }
+.stepper b { min-width: 22px; text-align: center; font-size: 16px; }
+.buy { flex: 1; height: 52px; border-radius: 99px; background: var(--pr); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; font-weight: 800; font-size: 15px; }
+.rbtn { width: 42px; height: 42px; border-radius: 50%; background: rgb(255 255 255 / .9); backdrop-filter: blur(8px); display: grid; place-items: center; color: var(--ink); box-shadow: 0 4px 14px rgb(0 0 0 / .1); }
+.rate { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: var(--ink2); }
+.rate .ic { color: var(--acc); }
+.rate i { font-style: normal; font-weight: 600; color: var(--muted); }
+.lbl { font-size: 15px; font-weight: 800; margin: 22px 0 10px; }
+.desc { font-size: 13.5px; line-height: 1.55; color: var(--ink2); }
+.sim { display: flex; gap: 10px; overflow: hidden; }
+.sim > div { width: 130px; flex: none; background: #fff; border-radius: 18px; box-shadow: var(--sh1); overflow: hidden; }
+.sim .ph { height: 96px; background: center/cover; }
+.sim b { display: block; font-size: 12.5px; padding: 8px 10px 0; }
+.sim span { display: block; font-size: 12px; font-weight: 800; color: var(--pr); padding: 2px 10px 10px; }
+
+.bar { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 0; }
+.bar .rbtn { background: #fff; }
+.bar b { font-size: 14px; font-weight: 800; }
+.photo { height: 320px; margin: 14px 16px 0; border-radius: 28px; background: url(/img/p/medovik.webp) center/cover; position: relative; }
+.photo .dots { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; justify-content: center; gap: 6px; }
+.photo .dots i { width: 7px; height: 7px; border-radius: 99px; background: rgb(255 255 255 / .6); } .photo .dots i.on { width: 20px; background: #fff; }
+.body { padding: 0 18px; }
+.head { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 18px; }
+h1 { font: 700 30px/1.05 var(--serif); }
+.head .p { text-align: right; } .head .p b { display: block; font-size: 21px; color: var(--pr); } .head .p span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.tabs { display: flex; gap: 22px; border-bottom: 1px solid var(--line); margin-top: 18px; }
+.tabs span { padding: 0 0 10px; font-size: 14px; font-weight: 700; color: var(--muted); }
+.tabs span.on { color: var(--pr); font-weight: 800; box-shadow: inset 0 -2.5px 0 var(--pr); }
+.rev { background: #fff; border-radius: 18px; padding: 14px; box-shadow: var(--sh1); margin-bottom: 10px; }
+.rev .who { display: flex; align-items: center; gap: 10px; }
+.rev .av { width: 34px; height: 34px; border-radius: 50%; background: var(--cream2); color: var(--pr); display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+.rev b { font-size: 13px; } .rev small { display: block; font-size: 11px; color: var(--muted); }
+.rev .st { margin-left: auto; display: flex; color: var(--acc); }
+.rev p { font-size: 12.5px; color: var(--ink2); margin-top: 8px; line-height: 1.5; }
+.score { display: flex; align-items: center; gap: 14px; margin: 14px 0; }
+.score > b { font: 700 40px/1 var(--serif); }
+.bars { flex: 1; display: grid; gap: 4px; }
+.bars div { display: flex; align-items: center; gap: 6px; font-size: 10px; color: var(--muted); font-weight: 700; }
+.bars i { flex: 1; height: 5px; border-radius: 9px; background: var(--line); overflow: hidden; } .bars i::before { content: ""; display: block; height: 100%; width: var(--w); background: var(--acc); }
+.fbt { background: var(--cream); border-radius: 22px; padding: 14px; }
+.fbt .it { display: flex; align-items: center; gap: 12px; padding: 7px 0; }
+.fbt .ph { width: 48px; height: 48px; border-radius: 14px; background: center/cover; }
+.fbt b { font-size: 13px; } .fbt small { display: block; font-size: 12px; font-weight: 800; color: var(--pr); }
+.cb { margin-left: auto; width: 24px; height: 24px; border-radius: 8px; border: 2px solid #CDB7A2; display: grid; place-items: center; }
+.cb.on { background: var(--pr); border-color: var(--pr); color: #fff; }
+.fbt .tot { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed #CDB7A2; margin-top: 8px; padding-top: 12px; font-size: 13px; font-weight: 700; }
+.fbt .tot b { font-size: 15px; color: var(--pr); } .fbt .tot s { color: var(--muted); font-size: 12px; margin-right: 6px; }
+</style></head><body>
+<div class="bar"><span class="rbtn"><svg class="ic " width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg></span><b>Tortlar</b><span class="rbtn"><svg class="ic " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg></span></div>
+<div class="photo"><div class="dots"><i class="on"></i><i></i><i></i></div></div>
+<div class="body">
+  <div class="head"><div><h1>Medovik</h1><span class="rate" style="margin-top:6px"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg>4.9 <i>· 1 320 ta baho</i></span></div><div class="p"><b>22 000</b><span>soʻm / boʻlak</span></div></div>
+  <div class="tabs"><span>Tavsif</span><span>Tarkibi</span><span class="on">Sharhlar 128</span></div>
+  <div class="score"><b>4.9</b><div class="bars"><div>5<i style="--w:88%"></i></div><div>4<i style="--w:9%"></i></div><div>3<i style="--w:2%"></i></div><div>2<i style="--w:1%"></i></div></div></div>
+  <div class="rev"><div class="who"><span class="av">D</span><div><b>Dilnoza</b><small>2 kun oldin</small></div><span class="st"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg></span></div><p>Xuddi onamning medovigidek. Kremi shirin emas, korjlari yumshoq. Butun tort ham oldim, hammaga yoqdi.</p></div>
+  <div class="rev"><div class="who"><span class="av">S</span><div><b>Sardor</b><small>1 hafta oldin</small></div><span class="st"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg></span></div><p>Yetkazish tez boʻldi, tort buzilmasdan keldi.</p></div>
+  <div class="lbl">Koʻpincha birga olinadi</div>
+  <div class="fbt"><div class="it"><span class="ph" style="background-image:url(/img/p/medovik.webp)"></span><div><b>Medovik</b><small>22 000 soʻm</small></div><span class="cb on"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span></div><div class="it"><span class="ph" style="background-image:url(/img/p/kapuchino.webp)"></span><div><b>Kapuchino</b><small>18 000 soʻm</small></div><span class="cb on"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></span></div><div class="it"><span class="ph" style="background-image:url(/img/p/ekler.webp)"></span><div><b>Ekler</b><small>12 000 soʻm</small></div><span class="cb"></span></div><div class="tot"><span>2 ta mahsulot</span><span><s>40 000</s><b>36 000 soʻm</b></span></div></div>
+</div><div class="buybar"><div class="stepper"><span><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span><b>1</b><span><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg></span></div><div class="buy"><span>Birga olish</span><span>36 000 soʻm</span></div></div>
+</body></html>
