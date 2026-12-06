@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { REMOTE, onDbError, staffSignIn, staffSignOut, startStaff, useDb, type StaffState } from "../lib/db";
 import type { IconName } from "../components/icons";
 import { Icon, ToastHost, toast } from "./kit";
+import { Mark } from "../components/ui";
 import Dashboard from "./pages/Dashboard";
 import Orders from "./pages/Orders";
 import Products from "./pages/Products";
@@ -62,7 +63,7 @@ function Login({ onDone }: { onDone: () => void }) {
   return (
     <div className="a-login">
       <form onSubmit={submit}>
-        <div className="a-brand dark"><Icon name="wheat" size={22} stroke={1.6} /><b>Billur Bakery</b><span>BOSHQARUV PANELI</span></div>
+        <div className="a-brand dark"><Mark width={120} /><b>Billur Bakery</b><span>BOSHQARUV PANELI</span></div>
         {REMOTE && <label className="a-field"><span>Email</span>
           <input type="email" value={email} autoFocus autoComplete="username" onChange={(e) => { setEmail(e.target.value); setErr(""); }} /></label>}
         <label className={"a-field" + (err ? " bad" : "")}><span>Parol</span>
@@ -124,7 +125,7 @@ export default function AdminApp() {
   return (
     <div className="a-app">
       <aside className={"a-side" + (menu ? " open" : "")}>
-        <div className="a-brand"><Icon name="wheat" size={20} stroke={1.6} /><b>Billur Bakery</b><span>BOSHQARUV</span></div>
+        <div className="a-brand"><Mark width={64} /><b>Billur Bakery</b><span>BOSHQARUV</span></div>
         <nav>
           {NAV.map((n, i) => "section" in n ? <h3 key={i}>{n.section}</h3> : (
             <button type="button" key={n.route} className={route === n.route ? "on" : ""} onClick={() => goTo(n.route)}>

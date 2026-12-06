@@ -4,6 +4,7 @@ import { back } from "../lib/router";
 import { useT } from "../i18n";
 import { num, cur } from "../lib/format";
 import { productImg } from "../lib/db";
+import { MARK_H, MARK_PATH, MARK_W } from "./mark";
 
 // ---- Icon -------------------------------------------------------------------
 // `size` is in design pixels (390-wide screen) and scales with the root font size.
@@ -37,14 +38,24 @@ export function MenuGlyph({ size = 25 }: { size?: number }) {
 }
 
 // ---- Logo -------------------------------------------------------------------
-// Typographic lockup until the real logo file arrives (then swap this component's body for an <img>).
-export function Logo({ small = false }: { small?: boolean }) {
+/** The bread "BB" mark alone, sized by width in design pixels. */
+export function Mark({ width, className = "" }: { width: number; className?: string }) {
+  return (
+    <svg className={"mark " + className} style={{ width: width / 16 + "rem", height: (width * MARK_H) / MARK_W / 16 + "rem" }}
+      viewBox={`0 0 ${MARK_W} ${MARK_H}`} fill="currentColor" fillRule="evenodd" aria-hidden="true">
+      <path d={MARK_PATH} />
+    </svg>
+  );
+}
+
+/** Mark + BILLUR BAKERY, as in the logo file. `big` adds the tagline (splash, drawer). */
+export function Logo({ small = false, big = false }: { small?: boolean; big?: boolean }) {
   const { t } = useT();
   return (
-    <div className={"logo" + (small ? " logo-sm" : "")}>
-      <Icon name="wheat" size={small ? 16 : 19} stroke={1.6} />
+    <div className={"logo" + (small ? " logo-sm" : big ? " logo-big" : "")} role="img" aria-label="Billur Bakery">
+      <Mark width={small ? 34 : big ? 104 : 48} />
       <span className="logo-name">Billur Bakery</span>
-      <span className="logo-tag">{t("tagline")}</span>
+      {big && <span className="logo-tag">{t("tagline")}</span>}
     </div>
   );
 }

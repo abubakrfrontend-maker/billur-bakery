@@ -17,3 +17,4 @@ qa/
 generated/thumbs/
 .claude/settings.local.json
 backup/
+*.tsbuildinfo

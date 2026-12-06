@@ -53,7 +53,7 @@ function Drawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
     <div className={"drawer-wrap" + (open ? " open" : "")} onClick={onClose} aria-hidden={!open}>
       <aside className="drawer" onClick={(e) => e.stopPropagation()}>
-        <div className="drawer-head"><Logo /></div>
+        <div className="drawer-head"><Logo big /></div>
         <MenuRows onNavigate={onClose} />
         <h2 className="label pad-x">{t("pr.lang")}</h2>
         <div className="pad-x"><LangSwitch /></div>
@@ -99,7 +99,7 @@ export default function App() {
   const mode = useMode();
   if (mode.courier && mode.view === "courier") return <CourierApp />;
   // First launch with a backend: nothing is cached yet, so wait for the catalogue.
-  if (!ready) return <div className="splash"><Logo /><span>{t("loading")}</span></div>;
+  if (!ready) return <div className="splash"><Logo big /><span>{t("loading")}</span></div>;
 
   let page;
   switch (route.name) {
