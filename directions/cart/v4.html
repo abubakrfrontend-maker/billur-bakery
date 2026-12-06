@@ -1,0 +1,106 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=390">
+<title>Billur · 4 · Qorongʻi hisob paneli</title><style>
+@font-face { font-family: "Playfair Display"; src: url("/fonts/PlayfairDisplay.ttf"); font-weight: 400 900; }
+@font-face { font-family: "Playfair Display"; src: url("/fonts/PlayfairDisplay-Italic.ttf"); font-weight: 400 900; font-style: italic; }
+@font-face { font-family: "Manrope"; src: url("/fonts/Manrope.ttf"); font-weight: 200 800; }
+:root { --bg:#FAF6F1; --ink:#2B1810; --ink2:#5E4E44; --muted:#8A7568; --pr:#58280F; --brand:#682905; --acc:#C37B28; --gold:#D9A566;
+  --line:#EFE6DC; --cream:#EEE1D2; --cream2:#EAD6C3; --ok:#2F7D4F; --serif:"Playfair Display", Georgia, serif;
+  --sh1: 0 1px 2px rgb(60 30 10 / .05), 0 6px 16px rgb(60 30 10 / .06); --sh2: 0 2px 6px rgb(60 30 10 / .06), 0 14px 32px rgb(60 30 10 / .12); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); }
+body { width: 390px; margin: 0 auto; color: var(--ink); font: 14px/1.4 Manrope, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; }
+.ic { display: block; flex: none; }
+.mk { display: block; }
+.pad { padding: 0 16px; }
+.row { display: flex; align-items: center; }
+.scroll { display: flex; gap: 12px; overflow: hidden; padding: 0 16px; }
+.sec { display: flex; align-items: baseline; justify-content: space-between; padding: 0 16px; margin: 26px 0 12px; }
+.sec h2 { font: 700 21px/1.1 var(--serif); }
+.sec a { display: flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; color: var(--acc); }
+.add { width: 32px; height: 32px; border-radius: 50%; background: var(--pr); color: #fff; display: grid; place-items: center; flex: none; }
+.price { font-weight: 800; font-size: 14px; color: var(--pr); }
+.search { flex: 1; height: 48px; border-radius: 16px; background: #fff; box-shadow: var(--sh1); display: flex; align-items: center; gap: 10px; padding: 0 16px; color: var(--muted); font-size: 13.5px; }
+.logo { display: flex; flex-direction: column; align-items: center; color: var(--brand); }
+.logo b { margin-top: 4px; font-size: 11.5px; font-weight: 800; letter-spacing: .07em; line-height: 1; }
+.badge { position: absolute; top: -3px; right: -4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 99px; background: var(--acc); color: #fff;
+  font-size: 9px; font-weight: 800; line-height: 16px; text-align: center; }
+.tb { position: relative; width: 38px; height: 38px; display: grid; place-items: center; }
+.bnav { position: sticky; bottom: 0; z-index: 9; margin-top: 30px; height: 62px; display: grid; grid-template-columns: repeat(5, 1fr); background: #FFFDFB;
+  border-radius: 22px 22px 0 0; box-shadow: 0 -6px 24px rgb(60 30 10 / .08); }
+.bnav span { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 9px; font-weight: 600; color: #3B2A21; }
+.bnav span.on { color: var(--pr); font-weight: 800; }
+.bnav .main { justify-content: flex-start; }
+.bnav .main i { margin-top: -13px; width: 54px; height: 54px; border-radius: 50%; background: var(--pr); color: #fff; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 2px; font-style: normal; font-size: 8px; font-weight: 700; box-shadow: 0 6px 16px rgb(88 40 15 / .35); position: relative; }
+
+.ttl { display: flex; align-items: center; justify-content: space-between; padding: 18px 16px 0; }
+.ttl h1 { font: 700 30px/1 var(--serif); }
+.ttl .clr { display: flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.lbl { font-size: 15px; font-weight: 800; margin: 22px 0 10px; }
+.st { display: flex; align-items: center; height: 34px; border-radius: 99px; background: var(--cream); }
+.st span { width: 32px; height: 34px; display: grid; place-items: center; color: var(--pr); }
+.st span.p { width: 34px; border-radius: 50%; background: var(--pr); color: #fff; }
+.st b { min-width: 18px; text-align: center; font-size: 13.5px; }
+.cta { position: sticky; bottom: 70px; z-index: 8; margin: 22px 16px -8px; height: 56px; border-radius: 99px; background: var(--pr); color: #fff; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; font-weight: 800; font-size: 15.5px; box-shadow: 0 10px 24px rgb(88 40 15 / .3); }
+.sum { background: #fff; border-radius: 22px; box-shadow: var(--sh1); padding: 14px 18px; }
+.sum div { display: flex; justify-content: space-between; padding: 5px 0; font-size: 13.5px; color: var(--ink2); }
+.sum div b { color: var(--ink); }
+.sum .tot { border-top: 1px dashed var(--line); margin-top: 6px; padding-top: 12px; font-size: 16px; font-weight: 800; color: var(--ink); }
+.sum .tot b { font-size: 19px; }
+.sum .save { color: var(--ok); } .sum .save b { color: var(--ok); }
+.promo { display: flex; align-items: center; gap: 10px; height: 52px; border-radius: 18px; background: #fff; border: 1.5px dashed #D8C3AE; padding: 0 6px 0 14px; color: var(--muted); font-size: 13.5px; }
+.promo .ic { color: var(--acc); }
+.promo span.ap { margin-left: auto; height: 40px; padding: 0 16px; border-radius: 13px; background: var(--cream); color: var(--pr); font-weight: 800; display: flex; align-items: center; }
+
+.ln { display: flex; gap: 14px; padding: 14px 16px; align-items: center; }
+.ln + .ln { border-top: 1px solid var(--line); margin: 0 16px; padding-left: 0; padding-right: 0; }
+.ln .ph { width: 86px; height: 86px; border-radius: 22px; background: center/cover; flex: none; box-shadow: var(--sh1); }
+.ln .t { flex: 1; min-width: 0; align-self: stretch; display: flex; flex-direction: column; }
+.ln h3 { font: 700 18px/1.1 var(--serif); } .ln small { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.ln .row { justify-content: space-between; margin-top: auto; } .ln .price { font-size: 15px; }
+.panel { position: sticky; bottom: 62px; z-index: 8; margin-top: 18px; background: #24130A; color: #F6EADB; border-radius: 30px 30px 0 0; padding: 20px 20px 18px; }
+.panel .promo { background: rgb(255 255 255 / .06); border-color: #5A3A26; color: #A88E7A; }
+.panel .promo span.ap { background: var(--gold); color: #2B1810; }
+.panel .rows { margin-top: 14px; }
+.panel .rows div { display: flex; justify-content: space-between; font-size: 13.5px; color: #CDB8A4; padding: 4px 0; } .panel .rows b { color: #F6EADB; }
+.panel .free { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--gold); font-weight: 700; margin-top: 6px; }
+.panel .free i { flex: 1; height: 5px; border-radius: 9px; background: rgb(255 255 255 / .1); position: relative; overflow: hidden; } .panel .free i::before { content: ""; position: absolute; inset: 0 48% 0 0; background: var(--gold); }
+.panel .go { margin-top: 16px; height: 56px; border-radius: 18px; background: var(--gold); color: #2B1810; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; font-weight: 800; font-size: 15.5px; }
+.panel .go small { display: block; font-size: 11px; font-weight: 700; opacity: .7; }
+.bnav { margin-top: 0; border-radius: 0; background: #1A0D07; box-shadow: none; } .bnav span { color: #A88E7A; } .bnav .main i { box-shadow: 0 0 0 4px #1A0D07; }
+</style></head><body>
+<div class="ttl"><h1>Savat <small style="font:700 14px Manrope;color:var(--muted)">· 6 ta</small></h1><span class="clr"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6" />
+  <path d="M14 11v6" />
+  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+  <path d="M3 6h18" />
+  <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>Tozalash</span></div>
+<div style="margin-top:8px"><div class="ln"><span class="ph" style="background-image:url(/img/p/somsa.webp)"></span><div class="t"><h3>Goʻshtli somsa</h3><small>1 dona · 10 000 soʻm</small><div class="row"><span class="price">20 000 soʻm</span><span class="st"><span><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span><b>2</b><span class="p"><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg></span></span></div></div></div><div class="ln"><span class="ph" style="background-image:url(/img/p/medovik.webp)"></span><div class="t"><h3>Medovik</h3><small>Boʻlak · 22 000 soʻm</small><div class="row"><span class="price">22 000 soʻm</span><span class="st"><span><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span><b>1</b><span class="p"><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg></span></span></div></div></div><div class="ln"><span class="ph" style="background-image:url(/img/p/kruassan.webp)"></span><div class="t"><h3>Sariyogʻli kruassan</h3><small>1 dona · 12 000 soʻm</small><div class="row"><span class="price">36 000 soʻm</span><span class="st"><span><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /></svg></span><b>3</b><span class="p"><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg></span></span></div></div></div></div>
+<div class="panel"><div class="promo"><svg class="ic " width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 1 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 1 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+  <path d="M9 9h.01" />
+  <path d="m15 9-6 6" />
+  <path d="M15 15h.01" /></svg>Promokod kiriting<span class="ap">Qoʻllash</span></div>
+  <div class="rows"><div><span>Mahsulotlar</span><b>78 000 soʻm</b></div><div><span>Yetkazish</span><b>15 000 soʻm</b></div></div>
+  <div class="free"><svg class="ic " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+  <path d="M15 18H9" />
+  <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+  <circle cx="17" cy="18" r="2" />
+  <circle cx="7" cy="18" r="2" /></svg><span>72 000 soʻm qoldi</span><i></i><span>bepul</span></div>
+  <div class="go"><span>Rasmiylashtirish</span><span style="text-align:right"><small>Jami</small>93 000 soʻm</span></div></div>
+<nav class="bnav"><span><svg class="ic " width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>Asosiy</span><span><svg class="ic " width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="14" rx="1" />
+  <rect width="7" height="7" x="3" y="14" rx="1" /></svg>Menyu</span>
+<span class="main"><i><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a4 4 0 0 1-8 0" />
+  <path d="M3.103 6.034h17.794" />
+  <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /></svg>Savat<b class="badge" style="top:-2px;right:-3px">3</b></i></span>
+<span><svg class="ic " width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 1 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 1 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+  <path d="M9 9h.01" />
+  <path d="m15 9-6 6" />
+  <path d="M15 15h.01" /></svg>Aksiyalar</span><span><svg class="ic " width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5" />
+  <path d="M20 21a8 8 0 0 0-16 0" /></svg>Profil</span></nav></body></html>
