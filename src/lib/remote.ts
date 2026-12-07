@@ -71,6 +71,11 @@ export const staffSignOut = () => signOut(auth);
 export const idToken = async () => (await auth.currentUser?.getIdToken()) ?? "";
 export const watchAllOrders = (cb: (orders: unknown[]) => void, onError: (e: Error) => void) =>
   onSnapshot(query(collection(fs, "orders"), orderBy("at", "desc"), limit(500)), (s) => cb(s.docs.map((d) => d.data())), onError);
+/** One read of every order since `from` (analytics: the live list keeps only the newest 500). */
+export const fetchOrdersSince = async (from: number) => {
+  const { getDocs } = await import("firebase/firestore");
+  return (await getDocs(query(collection(fs, "orders"), where("at", ">=", from), orderBy("at", "desc")))).docs.map((d) => d.data());
+};
 export const watchCouriers = (cb: (rows: unknown[]) => void, onError: (e: Error) => void) =>
   onSnapshot(collection(fs, "couriers"), (s) => cb(s.docs.map((d) => ({ ...d.data(), id: d.id }))), onError);
 /** Staff edit courier records directly (allowed by firestore.rules); shift and location come from the server. */

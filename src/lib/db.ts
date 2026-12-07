@@ -24,6 +24,7 @@ export interface Order {
   courierId?: string; courierName?: string; courierPhone?: string; takenAt?: number; arrivedAt?: number; deliveredAt?: number;
   etaAt?: number; courierLoc?: { lat: number; lng: number; at: number }; cashStatus?: "held" | "pending" | "settled";
   problems?: { code: string; at: number }[];
+  rating?: number; ratedAt?: number; feedback?: string; // the customer's stars after delivery (bot)
 }
 export interface Courier {
   id: string; name: string; phone: string; active?: boolean; onShift?: boolean; shiftSince?: number;
@@ -185,6 +186,12 @@ export function startStaff(cb: (state: StaffState, email: string) => void) {
 export const staffSignIn = async (email: string, password: string) => (await remote!).staffSignIn(email, password);
 export const staffToken = async () => (await remote!).idToken();
 export const staffSignOut = async () => { await (await remote!).staffSignOut(); location.reload(); };
+
+/** Every order placed since `from` (analytics). Local mode: the orders in this browser. */
+export async function ordersSince(from: number): Promise<Order[]> {
+  if (!REMOTE) return db.orders.filter((o) => o.at >= from);
+  return ((await (await remote!).fetchOrdersSince(from)) as Order[]).sort((a, b) => b.at - a.at);
+}
 
 /** Server call (remote mode only). Throws an Error whose message is the server's error code. */
 export async function callApi<T>(path: string, body: object): Promise<T> {

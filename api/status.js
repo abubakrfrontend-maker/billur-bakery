@@ -5,6 +5,7 @@ import { sendMessage, staffChats, verifyInitData } from "./_lib/telegram.js";
 import { STEPS, isStaff } from "./_lib/shop.js";
 import { customerStatusText, staffCancelText } from "./_lib/texts.js";
 import { dispatchToCouriers } from "./_lib/courier.js";
+import { askRating } from "./_lib/rating.js";
 import { fail, requirePost, safe, str } from "./_lib/http.js";
 
 export default safe("status", async (req, res) => {
@@ -40,6 +41,7 @@ export default safe("status", async (req, res) => {
     if (/^\d+$/.test(order.uid)) {
       const lang = (await getDoc("customers/" + order.uid))?.lang || "uz";
       await sendMessage(order.uid, customerStatusText(lang, updated));
+      if (status === "done") await askRating(updated, lang);
     }
   } else {
     await Promise.all(staffChats().map((chat) => sendMessage(chat, staffCancelText(updated))));

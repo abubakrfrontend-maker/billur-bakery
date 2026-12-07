@@ -107,6 +107,19 @@ boʻlsangiz, avval `node tools/bot_webhook.mjs delete`. Bot tokeni almashtirilsa
 
 Lokal sinov (server va Telegram'siz): `http://localhost:5173/?local&courier`.
 
+## 5c. Kunlik hisobot, baholar, yetkazish hududi
+
+- **Kunlik hisobot**: Vercel Cron har kuni 17:00 UTC (Toshkent 22:00) da `/api/report` ni chaqiradi, bot
+  xodimlar chatiga kun yakunini yuboradi. Bepul (Hobby) tarifda Vercel uni shu soat ichida istalgan daqiqada
+  ishga tushirishi mumkin. Hisobot kuniga bir marta ketadi (`reports/<sana>` hujjati eslab qoladi).
+  Ixtiyoriy: Vercel'ga `CRON_SECRET` qoʻshilsa, faqat Vercel'ning oʻz chaqiruvi qabul qilinadi.
+- **Baho**: buyurtma yetkazilgach (yoki olib ketilgach) bot mijozdan 1–5 ⭐ soʻraydi. 1–3 yulduz boʻlsa,
+  nima yoqmaganini soʻraydi; baho va izoh xodimlar chatiga, admin panelga (buyurtma, Analitika) va Excel'ga tushadi.
+- **Yetkazish hududi**: faqat Toshkent shahri (`src/lib/zone.ts` va `api/_lib/zone.js`, OpenStreetMap chegarasi).
+  Hududni yangilash: `python -I tools/tashkent_zone.py <geojson>` (buyruq fayl boshida yozilgan).
+- **Chek (58 mm)**: admin panel → buyurtma → «Chek». Avtomatik chop etish qoʻngʻiroqcha menyusida yoqiladi;
+  chop etish oynasisiz chiqarish uchun Chrome'ni `--kiosk-printing` bilan oching va termoprinterni asosiy qiling.
+
 ## 6. Tekshirish
 
 - [ ] Telegram'da bot → «Menyu» → mini app ochiladi, katalog koʻrinadi

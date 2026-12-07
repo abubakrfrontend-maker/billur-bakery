@@ -5,6 +5,7 @@ import { mapLinks } from "../../lib/geo";
 import { goTo, routeArg } from "../AdminApp";
 import { Empty, Icon, Modal, PageHead, StatusPill, dateTime, money, nextLabel, stLabel, time, toast } from "../kit";
 import { downloadOrders } from "../lib/export";
+import { printReceipt } from "../lib/receipt";
 
 const FILTERS: ("all" | Status)[] = ["all", "new", "cooking", "way", "done", "cancelled"];
 const fLabel = (f: "all" | Status) => (f === "all" ? "Hammasi" : f === "way" ? "Yoʻlda / tayyor" : f === "done" ? "Yakunlangan" : stLabel(f));
@@ -67,6 +68,7 @@ function Details({ o, onClose }: { o: Order; onClose: () => void }) {
       footer={<>
         {!closed && <button type="button" className="a-btn danger ghost" onClick={() => { if (confirm(`№${o.no} buyurtmani bekor qilasizmi?`)) void move(o, "cancelled"); }}>Bekor qilish</button>}
         <span className="grow" />
+        <button type="button" className="a-btn ghost" onClick={() => printReceipt(o)}><Icon name="printer" size={16} />Chek</button>
         {o.phone && <a className="a-btn ghost" href={"tel:" + o.phone.replace(/\s/g, "")}><Icon name="phone" size={16} />Qoʻngʻiroq</a>}
         {next && <button type="button" className="a-btn" onClick={() => void move(o, next)}><Icon name="check" size={16} />{nextLabel(o)}</button>}
       </>}>
@@ -105,6 +107,7 @@ function Details({ o, onClose }: { o: Order; onClose: () => void }) {
             <dt><Icon name="clock" size={15} />Vaqt</dt><dd>{o.time === "asap" ? "Imkon qadar tez" : `Bugun, ${o.time}`}</dd>
             <dt><Icon name={o.pay === "cash" ? "banknote" : "credit-card"} size={15} />Toʻlov</dt><dd>{o.pay === "cash" ? "Naqd pul" : "Karta (terminal)"}</dd>
             {o.comment && <><dt><Icon name="message-circle" size={15} />Izoh</dt><dd>{o.comment}</dd></>}
+            {o.rating && <><dt><Icon name="star" size={15} />Mijoz bahosi</dt><dd><span className="a-rating">{"⭐".repeat(o.rating)} {o.rating}/5</span>{o.feedback && <><br />«{o.feedback}»</>}</dd></>}
           </dl>
           <h3>Tarix</h3>
           <ol className="a-history">{o.history.map((h, i) => <li key={i}><i /><b>{stLabel(h.st, o)}</b><span>{time(h.at)}</span></li>)}</ol>
@@ -155,6 +158,8 @@ export default function Orders() {
                 </div>
                 <footer>
                   <strong>{money(o.total)}</strong>
+                  {o.rating ? <span className="a-rating" title={o.feedback || "Mijoz bahosi"}>{o.rating} ⭐</span> : null}
+                  <button type="button" className="a-iconbtn sm" aria-label="Chek chop etish" title="Chek chop etish" onClick={(e) => { e.stopPropagation(); printReceipt(o); }}><Icon name="printer" size={16} /></button>
                   {next && <button type="button" className="a-btn sm" onClick={(e) => { e.stopPropagation(); void move(o, next); }}>{nextLabel(o)}</button>}
                 </footer>
               </article>

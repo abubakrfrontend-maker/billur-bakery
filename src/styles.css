@@ -460,6 +460,8 @@ main { animation: fade .2s ease-out; }
 .picker-place span { min-width: 0; color: var(--color-ink); }
 .picker-place b { display: block; font-size: 0.9375rem; font-weight: 800; line-height: 1.3; }
 .picker-place b.muted-b { font-weight: 600; color: var(--color-muted); }
+.zone-out { display: flex; gap: 0.5rem; align-items: flex-start; margin: -2px 0 0.75rem; padding: 0.625rem 0.75rem; border-radius: 0.875rem; background: #FDEEE4; color: #8A3B12; font-size: 0.7812rem; font-weight: 600; line-height: 1.35; }
+.zone-out .ic { flex: none; margin-top: 1px; }
 .picker-place small { display: block; font-size: 0.75rem; color: var(--color-muted); margin-top: 2px; }
 .picker-sheet { position: absolute; z-index: 500; left: 0; right: 0; bottom: 0; max-height: 92dvh; overflow-y: auto; padding: 0.875rem 1rem calc(1.125rem + var(--safe-b));
   border-radius: 1.5rem 1.5rem 0 0; background: var(--color-bg); animation: rise .26s cubic-bezier(.2, .8, .2, 1) both; }

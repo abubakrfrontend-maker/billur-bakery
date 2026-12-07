@@ -27,17 +27,17 @@ export function ordersSheet(db: DB, orders: Order[], title = "Buyurtmalar"): She
       o.pay === "cash" ? "Naqd" : "Karta",
       o.lines.map((l) => `${l.qty} × ${lineName(l.id, l.opt)}`).join("; "),
       o.subtotal, o.discount || null, o.promo, o.delivery || null, o.total, o.comment,
-      o.recipient?.name ?? "", o.recipient?.phone ?? "", o.lat !== undefined ? `https://www.google.com/maps/search/?api=1&query=${o.lat},${o.lng}` : "", o.courierName ?? "",
+      o.recipient?.name ?? "", o.recipient?.phone ?? "", o.lat !== undefined ? `https://www.google.com/maps/search/?api=1&query=${o.lat},${o.lng}` : "", o.courierName ?? "", o.rating ?? null, o.feedback ?? "",
     ];
   });
   const ok = orders.filter(paid);
   const sum = (f: (o: Order) => number) => ok.reduce((n, o) => n + f(o), 0);
-  rows.push([`Jami (${ok.length} ta, bekor qilinganlarsiz)`, "", "", "", "", "", "", "", "", "", "", sum((o) => o.subtotal), sum((o) => o.discount), "", sum((o) => o.delivery), sum((o) => o.total), "", "", "", "", ""]);
+  rows.push([`Jami (${ok.length} ta, bekor qilinganlarsiz)`, "", "", "", "", "", "", "", "", "", "", sum((o) => o.subtotal), sum((o) => o.discount), "", sum((o) => o.delivery), sum((o) => o.total), "", "", "", "", "", "", ""]);
   return {
     name: "Buyurtmalar", title: [`Billur Bakery · ${title}`, made()],
-    headers: ["№", "Sana", "Vaqt", "Holat", "Mijoz", "Telefon", "Turi", "Manzil / filial", "Yetkazish vaqti", "Toʻlov", "Mahsulotlar", "Mahsulotlar, soʻm", "Chegirma", "Promokod", "Yetkazish", "Jami, soʻm", "Izoh", "Qabul qiluvchi", "Qabul qiluvchi tel.", "Xarita", "Kuryer"],
-    styles: ["text", "text", "text", "text", "text", "text", "text", "text", "text", "text", "text", "money", "money", "text", "money", "money", "text", "text", "text", "text", "text"],
-    widths: [8, 12, 8, 18, 22, 19, 16, 36, 16, 9, 60, 17, 12, 13, 12, 14, 30, 22, 19, 40, 20],
+    headers: ["№", "Sana", "Vaqt", "Holat", "Mijoz", "Telefon", "Turi", "Manzil / filial", "Yetkazish vaqti", "Toʻlov", "Mahsulotlar", "Mahsulotlar, soʻm", "Chegirma", "Promokod", "Yetkazish", "Jami, soʻm", "Izoh", "Qabul qiluvchi", "Qabul qiluvchi tel.", "Xarita", "Kuryer", "Baho", "Mijoz izohi"],
+    styles: ["text", "text", "text", "text", "text", "text", "text", "text", "text", "text", "text", "money", "money", "text", "money", "money", "text", "text", "text", "text", "text", "number", "text"],
+    widths: [8, 12, 8, 18, 22, 19, 16, 36, 16, 9, 60, 17, 12, 13, 12, 14, 30, 22, 19, 40, 20, 7, 40],
     rows, totalRow: true,
   };
 }

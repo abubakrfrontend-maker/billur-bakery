@@ -142,6 +142,17 @@ export async function queryEqual(collection, field, value, limit = 50) {
   return (r || []).filter((x) => x.document).map((x) => ({ ...decodeFields(x.document.fields), _id: x.document.name.split("/").pop() }));
 }
 
+/** Documents of a collection where `from <= field < to` (one-field range: needs no extra index). */
+export async function queryRange(collection, field, from, to, limit = 1000) {
+  const f = (op, v) => ({ fieldFilter: { field: { fieldPath: field }, op, value: encode(v) } });
+  const r = await call(`${base()}:runQuery`, {
+    method: "POST",
+    body: JSON.stringify({ structuredQuery: { from: [{ collectionId: collection }],
+      where: { compositeFilter: { op: "AND", filters: [f("GREATER_THAN_OR_EQUAL", from), f("LESS_THAN", to)] } }, limit } }),
+  });
+  return (r || []).filter((x) => x.document).map((x) => ({ ...decodeFields(x.document.fields), _id: x.document.name.split("/").pop() }));
+}
+
 /** Reads a document with its update time (for conditional writes); null when it does not exist. */
 export async function getDocMeta(path) {
   const d = await call(`${base()}/${path}`);

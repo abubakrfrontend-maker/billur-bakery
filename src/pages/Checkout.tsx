@@ -8,6 +8,7 @@ import { useT } from "../i18n";
 import { Icon, PageHead, SumRows, toast } from "../components/ui";
 import AddressPicker from "../components/AddressPicker";
 import { addrText, usePicker } from "./Addresses";
+import { inTashkent } from "../lib/zone";
 
 // Time slots for today: every 30 minutes, starting an hour from now, until closing.
 function slots() {
@@ -21,7 +22,7 @@ function slots() {
   return out;
 }
 
-type Err = "" | "addr" | "name" | "phone" | "rcpName" | "rcpPhone";
+type Err = "" | "addr" | "zone" | "name" | "phone" | "rcpName" | "rcpPhone";
 
 export default function Checkout() {
   const { t, l, lang } = useT();
@@ -51,12 +52,13 @@ export default function Checkout() {
 
   const submit = async () => {
     const a = s.addresses.find((x) => x.id === addr);
-    const bad: Err = mode === "delivery" && !a ? "addr" : name.trim().length < 2 ? "name" : !phoneValid(phone) ? "phone"
+    const far = mode === "delivery" && a?.lat !== undefined && a?.lng !== undefined && !inTashkent(a.lat, a.lng);
+    const bad: Err = mode === "delivery" && !a ? "addr" : far ? "zone" : name.trim().length < 2 ? "name" : !phoneValid(phone) ? "phone"
       : other && rcpName.trim().length < 2 ? "rcpName" : other && !phoneValid(rcpPhone) ? "rcpPhone" : "";
     setErr(bad);
     if (bad) {
       haptic("error");
-      document.getElementById("co-" + bad)?.scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById("co-" + (bad === "zone" ? "addr" : bad))?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     setBusy(true);
@@ -74,7 +76,7 @@ export default function Checkout() {
       const code = e instanceof Error ? e.message : "";
       haptic("error");
       toast(code === "closed" ? t("closed", { hours: SHOP.workHours }) : code === "min" ? t("minOrder", { sum: money(SHOP.minOrder, lang) })
-        : code === "telegram" ? t("err.telegram") : code === "empty" ? t("err.empty") : code === "address" ? t("need.addr") : t("err.server"));
+        : code === "telegram" ? t("err.telegram") : code === "empty" ? t("err.empty") : code === "address" ? t("need.addr") : code === "zone" ? t("zone.addr") : t("err.server"));
       setBusy(false);
     }
   };
@@ -103,6 +105,7 @@ export default function Checkout() {
             <button type="button" className="radio-add" onClick={() => picker.open()}><Icon name="locate-fixed" size={17} stroke={2} /><span><b>{t("addr.add")}</b><small>{t("map.search")}</small></span></button>
           </div>
           {err === "addr" && <p className="field-err">{t("need.addr")}</p>}
+          {err === "zone" && <p className="field-err">{t("zone.addr")}</p>}
         </section>
       ) : (
         <section className="block">

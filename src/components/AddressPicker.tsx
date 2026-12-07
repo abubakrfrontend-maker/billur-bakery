@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { saveAddress, type Address } from "../lib/store";
+import { inTashkent } from "../lib/zone";
 import { DEFAULT_CENTER, inUz, myLocation, reverse, search, type LatLng, type Place } from "../lib/geo";
 import { haptic } from "../lib/telegram";
 import { useT } from "../i18n";
@@ -98,7 +99,9 @@ export default function AddressPicker({ edit, onClose, onSaved }:
   };
 
   // ---- steps ----
+  const outside = !inTashkent(center.lat, center.lng); // delivery works only inside Tashkent city for now
   const confirmPoint = () => {
+    if (outside) return;
     const p = place ?? { ...center, title: "", sub: "" };
     setF((x) => ({ ...x, street: p.title ? [p.title, p.sub].filter(Boolean).join(", ") : x.street }));
     setPlace(p);
@@ -163,7 +166,8 @@ export default function AddressPicker({ edit, onClose, onSaved }:
                       : <><b>{place?.title || t("map.unknown")}</b>{place?.sub && <small>{place.sub}</small>}</>}
                 </span>
               </div>
-              <button type="button" className="btn btn-wide" disabled={moving} onClick={confirmPoint}>{t("map.here")}</button>
+              {!moving && outside && <p className="zone-out"><Icon name="info" size={16} stroke={2} />{t("zone.out")}</p>}
+              <button type="button" className="btn btn-wide" disabled={moving || outside} onClick={confirmPoint}>{t("map.here")}</button>
             </div>
           </div>
         </>

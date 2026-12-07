@@ -30,6 +30,7 @@ export const uz = {
   "addr.home": "Uy", "addr.work": "Ish", "addr.other": "Boshqa", "addr.change": "Xaritada oʻzgartirish", "addr.notePh": "Masalan: koʻk darvoza, doʻkon yonida",
   "map.search": "Koʻcha, mahalla yoki joy nomi", "map.locate": "Mening joylashuvim", "map.denied": "Joylashuvni aniqlab boʻlmadi. Xaritani surib, joyni belgilang.",
   "map.outside": "Siz Oʻzbekistondan tashqaridasiz. Joyni xaritada belgilang.", "map.move": "Pin yetkazish joyini koʻrsatadi", "map.finding": "Manzil aniqlanmoqda…",
+  "zone.out": "Hozircha faqat Toshkent shahri boʻylab yetkazamiz. Viloyatlarga tez orada!", "zone.addr": "Bu manzil Toshkent shahridan tashqarida. Hozircha faqat Toshkent boʻylab yetkazamiz.",
   "map.unknown": "Belgilangan joy", "map.here": "Shu manzilga yetkazish", "map.noResults": "Hech narsa topilmadi", "map.details": "Manzil tafsilotlari",
   "map.onMap": "Joy xaritada belgilangan", "map.noPoint": "Joy xaritada belgilanmagan", "map.open": "Xaritada",
   "rcp.title": "Kim qabul qiladi?", "rcp.titlePickup": "Kim olib ketadi?", "rcp.me": "Oʻzim", "rcp.other": "Boshqa odam",

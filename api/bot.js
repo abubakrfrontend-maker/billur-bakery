@@ -3,12 +3,13 @@
 // (set together with the webhook by tools/bot_webhook.mjs).
 //
 // What it does: /start with language choice, the menu (opens the mini app), "my orders",
-// contacts, phone number, /id, and /panel for staff. Order and status messages are sent by
+// contacts, phone number, /id, /panel for staff, and the star rating after delivery (_lib/rating.js). Order and status messages are sent by
 // /api/orders and /api/status, not here.
 import { getDoc, queryEqual, setDoc } from "./_lib/google.js";
 import { tgApi, webhookSecret } from "./_lib/telegram.js";
 import { money, statusText } from "./_lib/texts.js";
 import { safe } from "./_lib/http.js";
+import { onRate, takeFeedback } from "./_lib/rating.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 
@@ -58,6 +59,10 @@ async function handle(u, req) {
   // ---- language buttons ----
   if (u.callback_query) {
     const q = u.callback_query;
+    if (String(q.data).startsWith("rate:")) {
+      const lang = (await getDoc("customers/" + q.from.id))?.lang === "ru" ? "ru" : "uz";
+      return onRate(q, lang);
+    }
     const lang = q.data === "lang:ru" ? "ru" : q.data === "lang:uz" ? "uz" : null;
     if (!lang || !q.message) return tgApi("answerCallbackQuery", { callback_query_id: q.id });
     const uid = String(q.from.id);
@@ -125,6 +130,8 @@ async function handle(u, req) {
     ].join("\n"));
     return tgApi("sendMessage", { chat_id: chat, parse_mode: "HTML", text: tr(lang, "myOrders") + "\n\n" + blocks.join("\n\n"), reply_markup: openApp(lang, base) });
   }
+  // Text after a low rating: the customer says what went wrong.
+  if (!cmd && await takeFeedback(me, uid, chat, text, lang)) return;
   // Anything else: show the keyboard again (a new user may have deleted it).
   return tgApi("sendMessage", { chat_id: chat, text: tr(lang, "unknown"), reply_markup: keyboard(lang) });
 }

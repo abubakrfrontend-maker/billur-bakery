@@ -16,6 +16,7 @@ import { sendMessage, staffChats, verifyInitData } from "./_lib/telegram.js";
 import { PROBLEMS, courierFor, etaMinutes, notifyStaffProblem, pointOf, shiftActive, tashkentMidnight, LOCATION_FRESH_MS } from "./_lib/courier.js";
 import { courierArrivedText, courierCallMeText, courierWayText, customerStatusText, money } from "./_lib/texts.js";
 import { fail, requirePost, safe, str } from "./_lib/http.js";
+import { askRating } from "./_lib/rating.js";
 
 const DAY = 86400000;
 const langOf = async (uid) => ((await getDoc("customers/" + uid))?.lang === "ru" ? "ru" : "uz");
@@ -132,7 +133,10 @@ export default safe("courier", async (req, res) => {
           ...(o.pay === "cash" ? { cashStatus: "held" } : {}),
         } };
       });
-      if (r.outcome === "done") await tellCustomer(r.order, (lang) => customerStatusText(lang, r.order));
+      if (r.outcome === "done") {
+        await tellCustomer(r.order, (lang) => customerStatusText(lang, r.order));
+        if (/^\d+$/.test(String(r.order.uid))) await askRating(r.order, await langOf(r.order.uid));
+      }
       return res.status(200).json({ outcome: r.outcome });
     }
 

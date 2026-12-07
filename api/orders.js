@@ -7,6 +7,7 @@ import { sendMessage, staffChats, verifyInitData } from "./_lib/telegram.js";
 import { OrderError, priceOrder } from "./_lib/shop.js";
 import { customerOrderText, staffOrderText } from "./_lib/texts.js";
 import { fail, requirePost, safe, str } from "./_lib/http.js";
+import { inTashkent } from "./_lib/zone.js";
 
 export default safe("orders", async (req, res) => {
   if (!requirePost(req, res)) return;
@@ -29,6 +30,8 @@ export default safe("orders", async (req, res) => {
   const lat = Number(input.lat), lng = Number(input.lng);
   const point = priced.order.mode === "delivery" && lat >= 37.1 && lat <= 45.6 && lng >= 55.9 && lng <= 73.2
     ? { lat: Math.round(lat * 1e6) / 1e6, lng: Math.round(lng * 1e6) / 1e6 } : {};
+  // Delivery works only inside Tashkent city for now (the mini app already stops this; old app versions may not).
+  if (point.lat !== undefined && !inTashkent(point.lat, point.lng)) return fail(res, 400, "zone");
   const rName = str(input.recipient?.name, 60), rPhone = str(input.recipient?.phone, 24);
   const recipient = rName.length >= 2 && rPhone.replace(/\D/g, "").length >= 9 ? { name: rName, phone: rPhone } : null;
 

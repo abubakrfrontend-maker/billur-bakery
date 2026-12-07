@@ -12,7 +12,7 @@ package receipt badge-percent tag rotate-ccw pencil info message-circle circle-c
 layout-grid flame sparkles copy clipboard-list history credit-card
 layout-dashboard image users settings log-out chevron-up eye eye-off upload refresh-cw external-link
 arrow-up arrow-down lock trending-up megaphone bike pizza ice-cream-cone candy egg-fried salad
-download file-spreadsheet locate-fixed navigation user-round""".split()
+download file-spreadsheet locate-fixed navigation user-round printer bell-off chart-column volume-2 volume-x""".split()
 
 out = {}
 for n in NAMES:

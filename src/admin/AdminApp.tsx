@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { REMOTE, onDbError, staffSignIn, staffSignOut, startStaff, useDb, type StaffState } from "../lib/db";
 import type { IconName } from "../components/icons";
-import { Icon, ToastHost, toast } from "./kit";
+import { Icon, ToastHost, Toggle, toast } from "./kit";
+import { askNotify, chime, loadPrefs, notifyPermission, osNotify, savePrefs, unlockAudio, type AlertPrefs } from "./lib/alert";
+import { printReceipt } from "./lib/receipt";
+import Analytics from "./pages/Analytics";
 import { Mark } from "../components/ui";
 import Dashboard from "./pages/Dashboard";
 import Orders from "./pages/Orders";
@@ -12,10 +15,11 @@ import Customers from "./pages/Customers";
 import Couriers from "./pages/Couriers";
 import Settings from "./pages/Settings";
 
-type Route = "dashboard" | "orders" | "couriers" | "products" | "categories" | "banners" | "promos" | "customers" | "settings";
+type Route = "dashboard" | "analytics" | "orders" | "couriers" | "products" | "categories" | "banners" | "promos" | "customers" | "settings";
 const NAV: ({ section: string } | { route: Route; label: string; icon: IconName })[] = [
   { route: "dashboard", label: "Boshqaruv paneli", icon: "layout-dashboard" },
   { route: "orders", label: "Buyurtmalar", icon: "clipboard-list" },
+  { route: "analytics", label: "Analitika", icon: "chart-column" },
   { route: "couriers", label: "Kuryerlar", icon: "bike" },
   { section: "Katalog" },
   { route: "products", label: "Mahsulotlar", icon: "package" },
@@ -78,21 +82,36 @@ function Login({ onDone }: { onDone: () => void }) {
 }
 
 // ---- new order alert --------------------------------------------------------
-function beep() {
-  try {
-    const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    const ctx = new Ctx();
-    [0, 0.18].forEach((t, i) => {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.frequency.value = i ? 1175 : 880;
-      g.gain.setValueAtTime(0.0001, ctx.currentTime + t);
-      g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + t + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + t + 0.16);
-      o.connect(g).connect(ctx.destination);
-      o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.17);
-    });
-    setTimeout(() => void ctx.close(), 600);
-  } catch { /* sound is blocked until the page is clicked once */ }
+/** The bell in the top bar: sound, browser notification, auto print. Settings are per device. */
+function AlertMenu({ prefs, setPrefs }: { prefs: AlertPrefs; setPrefs: (p: AlertPrefs) => void }) {
+  const [open, setOpen] = useState(false);
+  const [perm, setPerm] = useState(notifyPermission());
+  const set = (k: keyof AlertPrefs, v: boolean) => setPrefs({ ...prefs, [k]: v });
+  const on = prefs.sound || (prefs.notify && perm === "granted");
+  return (
+    <div className="a-alerts">
+      <button type="button" className={"a-iconbtn" + (on ? "" : " off")} aria-label="Buyurtma signallari" title="Buyurtma signallari" onClick={() => setOpen(!open)}>
+        <Icon name={on ? "bell" : "bell-off"} />
+      </button>
+      {open && <>
+        <div className="a-pop-scrim" onClick={() => setOpen(false)} />
+        <div className="a-pop">
+          <h4>Yangi buyurtma kelganda</h4>
+          <Toggle on={prefs.sound} onChange={(v) => { set("sound", v); if (v) { unlockAudio(); chime(); } }} label="Ovozli signal" />
+          <Toggle on={prefs.repeat} onChange={(v) => set("repeat", v)} label="Qabul qilinmaguncha har 45 soniyada takrorlash" />
+          <Toggle on={prefs.notify && perm === "granted"} label="Brauzer bildirishnomasi"
+            onChange={async (v) => {
+              if (!v) return set("notify", false);
+              const p = await askNotify(); setPerm(p);
+              if (p === "granted") set("notify", true); else toast("Brauzer bildirishnomaga ruxsat bermadi: manzil satridagi qulf belgisidan yoqing", true);
+            }} />
+          <Toggle on={prefs.autoPrint} onChange={(v) => set("autoPrint", v)} label="Chekni avtomatik chop etish (58 mm)" />
+          <p>Bu sozlamalar shu qurilma uchun. Chop etish oynasisiz chiqarish uchun Chrome'ni <code>--kiosk-printing</code> bilan oching.</p>
+          <button type="button" className="a-btn ghost sm" onClick={() => { unlockAudio(); if (!chime()) toast("Ovoz uchun sahifani bir marta bosing"); }}><Icon name="volume-2" size={15} />Ovozni sinash</button>
+        </div>
+      </>}
+    </div>
+  );
 }
 
 export default function AdminApp() {
@@ -105,17 +124,38 @@ export default function AdminApp() {
   const [menu, setMenu] = useState(false);
   const fresh = db.orders.filter((o) => o.status === "new").length;
 
-  // A customer placed an order in another tab: sound, toast and a count in the tab title.
+  // A new order arrived: chime, system notification, toast, receipt and a count in the tab title.
+  const [prefs, setPrefsState] = useState(loadPrefs);
+  const prefsRef = useRef(prefs);
+  const setPrefs = (p: AlertPrefs) => { prefsRef.current = p; setPrefsState(p); savePrefs(p); };
+  useEffect(() => {
+    // audio may start only after a click: the first click anywhere unlocks it
+    const unlock = () => unlockAudio();
+    window.addEventListener("pointerdown", unlock);
+    return () => window.removeEventListener("pointerdown", unlock);
+  }, []);
   const known = useRef<Set<string> | null>(null);
   useEffect(() => {
     const ids = new Set(db.orders.map((o) => o.id));
     if (known.current) {
       const added = db.orders.filter((o) => !known.current!.has(o.id) && o.status === "new");
-      if (added.length) { beep(); toast(`Yangi buyurtma №${added[0].no}`); }
+      const p = prefsRef.current;
+      if (added.length) {
+        if (p.sound) chime();
+        toast(`Yangi buyurtma №${added[0].no}`);
+        if (p.notify) added.forEach((o) => osNotify(o, (id) => goTo("orders", id)));
+        if (p.autoPrint) added.forEach((o, i) => setTimeout(() => printReceipt(o), i * 1500));
+      }
     }
     known.current = ids;
     document.title = (fresh ? `(${fresh}) ` : "") + "Billur Bakery · Boshqaruv";
   }, [db.orders, fresh]);
+  // Orders still waiting to be accepted: ring again every 45 seconds.
+  useEffect(() => {
+    if (!fresh || !prefs.sound || !prefs.repeat) return;
+    const id = window.setInterval(() => chime(), 45000);
+    return () => window.clearInterval(id);
+  }, [fresh, prefs.sound, prefs.repeat]);
   useEffect(() => setMenu(false), [route]);
 
   if (staff === "loading") return <div className="a-login"><p className="muted">Yuklanmoqda…</p></div>;
@@ -145,10 +185,12 @@ export default function AdminApp() {
         <header className="a-top">
           <button type="button" className="a-iconbtn a-burger" aria-label="Menyu" onClick={() => setMenu(true)}><Icon name="menu" /></button>
           <b>{title}</b>
+          <AlertMenu prefs={prefs} setPrefs={setPrefs} />
           <span className={"a-open" + (db.settings.open ? "" : " off")}><i />{db.settings.open ? "Buyurtma qabul qilinmoqda" : "Qabul toʻxtatilgan"}</span>
         </header>
         <main key={route}>
           {route === "dashboard" && <Dashboard />}
+          {route === "analytics" && <Analytics />}
           {route === "orders" && <Orders />}
           {route === "couriers" && <Couriers />}
           {route === "products" && <Products />}
