@@ -2,7 +2,7 @@
 //   ->  { order }      or  { error: "closed" | "empty" | "min" | "address" | "contact" | ... }
 // Prices, discount and delivery are computed here from the catalogue; the client only says what it wants.
 import crypto from "node:crypto";
-import { getDoc, nextCounter, setDoc } from "./_lib/google.js";
+import { getDoc, nextCounter, queryEqual, setDoc } from "./_lib/google.js";
 import { sendMessage, staffChats, verifyInitData } from "./_lib/telegram.js";
 import { OrderError, priceOrder } from "./_lib/shop.js";
 import { customerOrderText, staffOrderText } from "./_lib/texts.js";
@@ -35,6 +35,15 @@ export default safe("orders", async (req, res) => {
   const rName = str(input.recipient?.name, 60), rPhone = str(input.recipient?.phone, 24);
   const recipient = rName.length >= 2 && rPhone.replace(/\D/g, "").length >= 9 ? { name: rName, phone: rPhone } : null;
 
+  // Loyalty card: every N-th delivered order comes with a gift; the staff message says so.
+  const settings = (await getDoc("shop/settings")) || {};
+  const every = Number(settings.loyaltyEvery) || 0;
+  let gift = null;
+  if (every > 1 && settings.loyaltyGift?.uz) {
+    const done = (await queryEqual("orders", "uid", uid, 500)).filter((o) => o.status === "done").length;
+    if ((done + 1) % every === 0) gift = { uz: settings.loyaltyGift.uz, ru: settings.loyaltyGift.ru || settings.loyaltyGift.uz, no: done + 1 };
+  }
+
   const at = Date.now();
   const order = {
     id: crypto.randomBytes(10).toString("hex"),
@@ -42,7 +51,7 @@ export default safe("orders", async (req, res) => {
     at, uid, ...priced.order,
     time: /^\d{2}:\d{2}$/.test(input.time) ? input.time : "asap",
     name, phone, comment: str(input.comment, 300), pay: input.pay === "card" ? "card" : "cash", ...point, recipient,
-    status: "new", history: [{ st: "new", at }],
+    status: "new", history: [{ st: "new", at }], ...(gift ? { gift } : {}),
   };
   await setDoc("orders/" + order.id, order);
 

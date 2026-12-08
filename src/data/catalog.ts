@@ -10,6 +10,11 @@ export interface Product {
   opts?: ProductOption[];
   active?: boolean; // false hides the product from customers
   img?: string;     // uploaded photo (data URL now, a storage URL once the backend is connected)
+  // optional facts for the product page (filled in the admin panel)
+  long?: L;         // longer description; the short `desc` is the subtitle
+  weight?: string;  // "150 g"
+  kcal?: number;
+  shelf?: number;   // keeps for this many days
 }
 export interface Category { id: string; icon: IconName; name: L; active?: boolean }
 export interface Slide { id: string; img: string; accent: L; title: L; text: L; cta: L; to: string; active?: boolean }
@@ -17,11 +22,13 @@ export interface Promo {
   id: string; img: string; code: string; kind: "percent" | "delivery"; value: number; minTotal: number;
   weekendOnly?: boolean; firstOrderOnly?: boolean; tag: L; title: L; text: L; long: L; active?: boolean;
 }
-export interface Branch { id: string; name: L; addr: L; hours: string }
+export interface Branch { id: string; name: L; addr: L; hours: string; lat?: number; lng?: number } // the point draws the route on the checkout map
 
 export interface Settings {
   name: string; phone: string; deliveryFee: number; freeDeliveryFrom: number; minOrder: number;
   workHours: string; deliveryMinutes: number; open: boolean;
+  loyaltyEvery?: number; // loyalty card: every N-th delivered order comes with a gift (0 = off)
+  loyaltyGift?: L;       // what the gift is
 }
 
 const settings: Settings = {
@@ -33,6 +40,8 @@ const settings: Settings = {
   workHours: "07:00 – 22:00",
   deliveryMinutes: 45,
   open: true,
+  loyaltyEvery: 10,
+  loyaltyGift: { uz: "tort boʻlagi", ru: "кусок торта" },
 };
 
 const categories: Category[] = [
@@ -93,7 +102,9 @@ const products: Product[] = [
 
   // Tortlar
   P("medovik", "tort", "Medovik", "Медовик", "Asalli qatlamlar va smetanali krem", "Медовые коржи и сметанный крем", 22000,
-    { rating: 4.9, reviews: 1320, badge: "hit", popular: true, unit: BOLAK, opts: cakeOpts(22000, 180000) }),
+    { rating: 4.9, reviews: 1320, badge: "hit", popular: true, unit: BOLAK, opts: cakeOpts(22000, 180000), weight: "150 g", kcal: 380, shelf: 3,
+      long: { uz: "Yupqa asalli korjlar smetanali krem bilan qatlanadi va bir kecha dam oladi: shuning uchun ogʻizda erib ketadi.",
+        ru: "Тонкие медовые коржи прослаиваются сметанным кремом и отдыхают ночь, поэтому торт тает во рту." } }),
   P("napoleon", "tort", "Napoleon", "Наполеон", "Qat-qat xamir va zavarnoy krem", "Слоёные коржи и заварной крем", 24000,
     { rating: 4.8, reviews: 874, unit: BOLAK, opts: cakeOpts(24000, 195000) }),
   P("shok-tort", "tort", "Shokoladli tort", "Шоколадный торт", "Uch qavat biskvit, shokoladli ganash", "Три бисквита и шоколадный ганаш", 240000,

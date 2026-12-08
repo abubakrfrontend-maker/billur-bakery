@@ -25,6 +25,7 @@ export function receiptHtml(o: Order) {
     ["Vaqt", o.time === "asap" ? "Imkon qadar tez" : `Bugun, ${esc(o.time)}`],
     ["Toʻlov", o.pay === "cash" ? "Naqd pul" : "Karta (terminal)"],
     o.comment ? ["Izoh", esc(o.comment)] : null,
+    o.gift ? ["Sovgʻa", `${esc(o.gift.uz)} (${o.gift.no}-buyurtma)`] : null,
   ].filter(Boolean) as string[][];
 
   return `<!doctype html><html><head><meta charset="utf-8"><title>Chek №${o.no}</title><style>

@@ -5,6 +5,7 @@ import { Field, Icon, Modal, NumInput, PageHead, Pair, Toggle, saved, toast } fr
 
 function BranchEditor({ start, onClose }: { start: Branch; onClose: () => void }) {
   const [b, setB] = useState(start);
+  const [pt, setPt] = useState(start.lat !== undefined ? `${start.lat}, ${start.lng}` : "");
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!b.name.uz.trim() || !b.addr.uz.trim()) return toast("Nomi va manzilini kiriting", true);
@@ -17,6 +18,14 @@ function BranchEditor({ start, onClose }: { start: Branch; onClose: () => void }
         <Pair label="Nomi" value={b.name} onChange={(v) => setB({ ...b, name: v })} required />
         <Pair label="Manzil" value={b.addr} onChange={(v) => setB({ ...b, addr: v })} required />
         <Field label="Ish vaqti"><input value={b.hours} onChange={(e) => setB({ ...b, hours: e.target.value })} placeholder="07:00 – 22:00" /></Field>
+        <Field label="Xaritadagi joyi (ixtiyoriy)" hint="Google yoki Yandex xaritadan nusxalang, masalan: 41.311081, 69.240562. Checkout xaritasida yoʻl va masofa shu nuqtadan chiziladi.">
+          <input value={pt} placeholder="41.311081, 69.240562"
+            onChange={(e) => {
+              setPt(e.target.value);
+              const m = /(-?\d+(?:\.\d+)?)\s*[,; ]\s*(-?\d+(?:\.\d+)?)/.exec(e.target.value);
+              setB(m ? { ...b, lat: Number(m[1]), lng: Number(m[2]) } : { ...b, lat: undefined, lng: undefined });
+            }} />
+        </Field>
       </form>
     </Modal>
   );
@@ -61,6 +70,18 @@ export default function Settings() {
             <Field label="Bepul yetkazish, soʻmdan" hint="Shu summadan boshlab yetkazish bepul"><NumInput value={s.freeDeliveryFrom} onChange={(v) => set("freeDeliveryFrom", v)} /></Field>
             <Field label="Eng kam buyurtma, soʻm"><NumInput value={s.minOrder} onChange={(v) => set("minOrder", v)} /></Field>
             <Field label="Yetkazish vaqti, daqiqa"><NumInput value={s.deliveryMinutes} step={5} min={5} onChange={(v) => set("deliveryMinutes", v)} /></Field>
+          </div>
+        </div>
+      </section>
+
+      <section className="a-card">
+        <h2>Sodiqlik kartasi</h2>
+        <p className="muted">Mijoz profilida shtamplar: har yetkazilgan buyurtma bitta shtamp. Har N-buyurtmada sovgʻa beriladi, buyurtma kelganda bot xodimlarga eslatadi. 0 yozilsa, karta oʻchadi.</p>
+        <div className="a-form">
+          <div className="a-row">
+            <Field label="Har nechanchi buyurtmada sovgʻa"><NumInput value={s.loyaltyEvery ?? 0} step={1} onChange={(v) => set("loyaltyEvery", v)} /></Field>
+            <Field label="Sovgʻa · oʻzbekcha"><input value={s.loyaltyGift?.uz ?? ""} placeholder="tort boʻlagi" onChange={(e) => set("loyaltyGift", { uz: e.target.value, ru: s.loyaltyGift?.ru ?? "" })} /></Field>
+            <Field label="Sovgʻa · ruscha"><input value={s.loyaltyGift?.ru ?? ""} placeholder="кусок торта" onChange={(e) => set("loyaltyGift", { uz: s.loyaltyGift?.uz ?? "", ru: e.target.value })} /></Field>
           </div>
         </div>
       </section>

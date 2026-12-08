@@ -437,3 +437,4 @@ button:disabled { opacity: .4; cursor: default; }
   .a-vbars { height: 160px; }
   .a-heat { grid-template-columns: 22px repeat(16, 1fr); gap: 1px; }
 }
+.a-gift { color: #B86A00 !important; font-weight: 700; }

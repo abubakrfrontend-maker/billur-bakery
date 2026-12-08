@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { SHOP, getCategory, getProduct, optionOf } from "../lib/db";
-import { canOrder, cartLines, checkPromo, clearCart, setQty, setState, totals, useStore } from "../lib/store";
+import { canOrder, cartLines, checkPromo, clearCart, setQty, setState, totals, useStore, type Mode } from "../lib/store";
 import { go } from "../lib/router";
 import { haptic } from "../lib/telegram";
-import { money } from "../lib/format";
+import { money, num } from "../lib/format";
 import { useT } from "../i18n";
-import { Empty, Icon, Photo, Price, Stepper, SumRows, pImg, toast } from "../components/ui";
+import { Empty, Icon, Mark, Photo, Stepper, pImg, toast } from "../components/ui";
 
 export function PromoField() {
   const { t, lang } = useT();
@@ -51,11 +51,16 @@ export function PromoField() {
   );
 }
 
+/** Delivery or pickup, chosen in the cart; the checkout opens with the same choice. */
+export const cartMode: { v: Mode } = { v: "delivery" };
+
 export default function Cart() {
   const { t, l, lang } = useT();
   const s = useStore();
+  const [mode, setMode] = useState<Mode>(cartMode.v);
   const lines = cartLines(s);
-  const tt = totals(s, "delivery");
+  const tt = totals(s, mode);
+  const pick = (m: Mode) => { cartMode.v = m; setMode(m); haptic("light"); };
 
   if (!lines.length) {
     return (
@@ -67,52 +72,61 @@ export default function Cart() {
     );
   }
 
-  const pct = tt.freeLeft ? Math.min(100, Math.round((tt.subtotal / SHOP.freeDeliveryFrom) * 100)) : 100;
   const tooSmall = tt.subtotal < SHOP.minOrder;
+  const now = new Date();
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const stamp = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()} · ${now.toTimeString().slice(0, 5)}`;
 
   return (
-    <div className="page cart">
-      <div className="titlerow">
-        <h1 className="bigtitle">{t("cart.title")}</h1>
-        <button type="button" className="linkbtn" onClick={() => { clearCart(); haptic("light"); }}><Icon name="trash-2" size={14} stroke={1.9} />{t("cart.clear")}</button>
+    <div className="page cart ct">
+      <div className="ct-ttl">
+        <h1>{t("cart.title")}</h1>
+        <button type="button" className="ct-clr" onClick={() => { clearCart(); haptic("light"); }}><Icon name="trash-2" size={14} stroke={2} />{t("cart.clear")}</button>
       </div>
 
-      <div className={"freebar" + (tt.freeLeft ? "" : " done")}>
-        <span><Icon name="truck" size={15} stroke={1.9} />{tt.freeLeft ? t("freeLeft", { sum: money(tt.freeLeft, lang) }) : t("freeReached")}</span>
-        <i><b style={{ width: pct + "%" }} /></i>
+      <div className="ct-mode">
+        <button type="button" className={mode === "delivery" ? "on" : ""} onClick={() => pick("delivery")}><Icon name="truck" size={16} stroke={2} />{t("mode.delivery")}</button>
+        <button type="button" className={mode === "pickup" ? "on" : ""} onClick={() => pick("pickup")}><Icon name="store" size={16} stroke={2} />{t("mode.pickup")}</button>
       </div>
 
-      <ul className="lines">
+      <div className="ct-receipt">
+        <div className="ct-rh"><Mark width={54} /><b>BILLUR BAKERY</b><small>{stamp}</small></div>
+        <div className="ct-dash" />
         {lines.map((c) => {
           const p = getProduct(c.id)!;
           return (
-            <li key={c.id + c.opt}>
-              <div className="line-img" onClick={() => go("/product/" + p.id)}><Photo src={pImg(p.id, true)} alt={l(p.name)} icon={getCategory(p.cat)?.icon} /></div>
-              <div className="line-body">
-                <h3 onClick={() => go("/product/" + p.id)}>{l(p.name)}</h3>
-                <span className="line-unit">{p.opts ? l(optionOf(p, c.opt)!.name) : l(p.unit)}</span>
-                <div className="line-foot">
-                  <Price value={c.sum} />
-                  <Stepper qty={c.qty} size="sm" onChange={(n) => { setQty(c.id, c.opt, n); haptic("light"); }} />
-                </div>
+            <div className="ct-it" key={c.id + c.opt}>
+              <button type="button" className="ct-ph" onClick={() => go("/product/" + p.id)}><Photo src={pImg(p.id, true)} alt={l(p.name)} icon={getCategory(p.cat)?.icon} /></button>
+              <div className="ct-t" onClick={() => go("/product/" + p.id)}>
+                <b>{l(p.name)}</b>
+                {p.opts && <em>{l(optionOf(p, c.opt)!.name)}</em>}
+                <small>{c.qty} × {num(c.price)}</small>
               </div>
-            </li>
+              <div className="ct-r">
+                <b>{num(c.sum)}</b>
+                <Stepper qty={c.qty} size="sm" onChange={(n) => { setQty(c.id, c.opt, n); haptic("light"); }} />
+              </div>
+            </div>
           );
         })}
-      </ul>
-
-      <PromoField />
-
-      <div className="card">
-        <SumRows subtotal={tt.subtotal} discount={tt.discount} delivery={tt.delivery} total={tt.total} />
+        <div className="ct-dash" />
+        <div className="ct-rl"><span>{t("sum.items")}</span><span>{num(tt.subtotal)}</span></div>
+        {tt.discount > 0 && <div className="ct-rl ok"><span>{t("sum.discount")}</span><span>−{num(tt.discount)}</span></div>}
+        {mode === "delivery" && <div className="ct-rl"><span>{t("sum.delivery")}</span><span>{tt.delivery ? num(tt.delivery) : t("sum.free")}</span></div>}
+        {mode === "delivery" && tt.freeLeft > 0 && <div className="ct-rl hint"><span>{t("freeLeft", { sum: money(tt.freeLeft, lang) })}</span></div>}
+        <div className="ct-rl big"><span>{t("sum.totalCaps")}</span><span>{money(tt.total, lang)}</span></div>
+        <div className="ct-bars" />
+        <div className="ct-thanks">{t("ct.thanks")}</div>
       </div>
+
+      <div className="ct-promo"><PromoField /></div>
 
       {tooSmall && <p className="field-err center">{t("minOrder", { sum: money(SHOP.minOrder, lang) })}</p>}
       {!SHOP.open && <p className="field-err center">{t("closed", { hours: SHOP.workHours })}</p>}
       {!canOrder && <p className="field-err center">{t("needTelegram")}</p>}
 
       <div className="stickycta">
-        <button type="button" className="btn btn-wide" disabled={tooSmall || !SHOP.open || !canOrder} onClick={() => go("/checkout")}>
+        <button type="button" className="btn btn-wide ct-go" disabled={tooSmall || !SHOP.open || !canOrder} onClick={() => go("/checkout")}>
           <span>{t("checkoutCta")}</span><b>{money(tt.total, lang)}</b>
         </button>
       </div>

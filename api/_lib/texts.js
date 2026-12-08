@@ -18,7 +18,8 @@ export function statusText(lang, o) {
 const lines = (lang, o) => o.lines.map((l) => `• ${l.qty} × ${esc(l.name?.[lang] || l.name?.uz || l.id)}${l.optName ? ` (${esc(l.optName[lang] || l.optName.uz)})` : ""} — ${money(l.price * l.qty)}`).join("\n");
 
 export const customerOrderText = (lang, o) =>
-  `<b>${t(lang).received}</b>\n\n<b>${t(lang).order} №${o.no}</b>\n${lines(lang, o)}\n<b>${t(lang).total}: ${money(o.total)} ${t(lang).sum}</b>\n\n${t(lang).willTell}`;
+  `<b>${t(lang).received}</b>\n\n<b>${t(lang).order} №${o.no}</b>\n${lines(lang, o)}\n<b>${t(lang).total}: ${money(o.total)} ${t(lang).sum}</b>` +
+  (o.gift ? `\n\n🎁 ${lang === "ru" ? "Подарок по карте лояльности" : "Sodiqlik kartasi sovgʻasi"}: <b>${esc(o.gift[lang] || o.gift.uz)}</b>` : "") + `\n\n${t(lang).willTell}`;
 export const customerStatusText = (lang, o) => `<b>${t(lang).order} №${o.no}</b>\n${t(lang).status}: ${statusText(lang, o)}`;
 
 /** New order for the staff chat (always Uzbek). `placeText` is the address or the branch name. */
@@ -34,6 +35,7 @@ export function staffOrderText(o, placeText) {
   ];
   if (o.recipient) rows.push(`🎁 Qabul qiladi: <b>${esc(o.recipient.name)}</b>, ${esc(o.recipient.phone)}`);
   if (o.comment) rows.push(`💬 ${esc(o.comment)}`);
+  if (o.gift) rows.push("", `🎁 <b>Sodiqlik sovgʻasi:</b> ${esc(o.gift.uz)} qoʻshing (mijozning ${o.gift.no}-buyurtmasi)`);
   return rows.join("\n");
 }
 export const staffCancelText = (o) => `❌ <b>Buyurtma №${o.no} bekor qilindi</b> (mijoz tomonidan)\n👤 ${esc(o.name)}, ${esc(o.phone)}`;

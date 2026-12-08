@@ -6,7 +6,7 @@ import { go } from "../lib/router";
 import { haptic } from "../lib/telegram";
 import { formatPhone, money, phoneValid } from "../lib/format";
 import { useT } from "../i18n";
-import { Empty, Icon, PageHead, Photo, Sheet, toast } from "../components/ui";
+import { Empty, Icon, Mark, PageHead, Photo, Sheet, toast } from "../components/ui";
 import type { IconName } from "../components/icons";
 import { GridCard } from "../components/cards";
 import { showView, useMode } from "../courier/mode";
@@ -134,35 +134,79 @@ export function MenuRows({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
+/** Loyalty card numbers: every delivered order is a stamp; every `every`-th order comes with the gift. */
+export function loyalty(done: number, every: number) {
+  const k = every > 1 ? done % every : 0;
+  return { stamps: k, left: every - k, level: done >= 20 ? 2 : done >= 5 ? 1 : 0 };
+}
+
 export function Profile() {
-  const { t, lang } = useT();
+  const { t, l, lang } = useT();
   const mode = useMode();
   const s = useStore();
   const [sheet, setSheet] = useState(false);
   const name = s.profile.name || t("pr.guest");
+  const unread = unreadOrders(s).length;
+  const every = SHOP.loyaltyEvery ?? 0;
+  const gift = SHOP.loyaltyGift ? l(SHOP.loyaltyGift) : "";
+  const done = s.orders.filter((o) => o.status === "done").length;
+  const card = loyalty(done, every);
+  const quick: [IconName, string, string, boolean][] = [
+    ["receipt-text", t("pf.orders"), "/orders", unread > 0],
+    ["heart", t("fav.title"), "/favorites", false],
+    ["map-pin", t("pf.addresses"), "/addresses", false],
+    ["ticket-percent", t("nav.promos"), "/promos", false],
+  ];
 
   return (
-    <div className="page profile">
-      <h1 className="bigtitle">{t("pr.title")}</h1>
-      <button type="button" className="usercard" onClick={() => setSheet(true)}>
-        <span className="avatar">{name.trim().charAt(0).toUpperCase()}</span>
-        <span className="user-main"><b>{name}</b><small>{s.profile.phone || t("pr.noPhone")}</small></span>
-        <Icon name="pencil" size={16} stroke={1.9} />
-      </button>
+    <div className="page profile pf">
+      <div className="pf-ttl"><h1>{t("pr.title")}</h1>
+        <button type="button" className="tb-btn" aria-label={t("orders.title")} onClick={() => go("/orders")}><Icon name="bell" size={22} stroke={1.8} />{unread > 0 && <i className="hb-dot" />}</button></div>
 
-      <MenuRows />
+      <div className="pf-card">
+        <Mark width={220} className="pf-card-bg" />
+        <button type="button" className="pf-top" onClick={() => setSheet(true)}>
+          <span className="pf-av">{name.trim().charAt(0).toUpperCase()}</span>
+          <span className="pf-who"><b>{name}</b><small>{s.profile.phone || t("pr.noPhone")}</small></span>
+          <span className="pf-lvl"><Icon name="crown" size={13} stroke={2.2} />{t(`pf.lvl${card.level}` as "pf.lvl0")}</span>
+        </button>
+        {every > 1 && <>
+          <div className="pf-stamps" style={{ gridTemplateColumns: `repeat(${Math.min(5, every)}, 1fr)` }}>
+            {Array.from({ length: every }, (_, i) => i === every - 1
+              ? <span key={i} className="gift"><Icon name="gift" size={18} stroke={2} /></span>
+              : <span key={i} className={i < card.stamps ? "on" : ""}><Icon name="croissant" size={18} stroke={i < card.stamps ? 2 : 1.6} /></span>)}
+          </div>
+          <p>{card.left === 1
+            ? <>{t("pf.next")} <b>{gift} {t("pf.giftWord")}</b>!</>
+            : <>{t("pf.rule")} {t("pf.more")} <b>{t("pf.n", { n: card.left })}</b> {t("pf.after")} <b>{gift} {t("pf.giftWord")}</b>.</>}</p>
+        </>}
+      </div>
 
-      <h2 className="label pad-x">{t("pr.lang")}</h2>
-      <div className="pad-x"><LangSwitch /></div>
+      <div className="pf-body">
+        <div className="pf-quick">
+          {quick.map(([ic, label, to, dot]) => (
+            <button type="button" key={to} onClick={() => go(to)}><Icon name={ic} size={22} stroke={1.9} />{label}{dot && <i />}</button>
+          ))}
+        </div>
 
-      <ul className="rows rows-info">
-        <li><span className="row-ic"><Icon name="clock" size={17} stroke={1.75} /></span>
-          <div className="row-main"><span>{t("pr.hours")}</span><b>{SHOP.workHours}</b></div></li>
-        <li onClick={() => { location.href = "tel:" + SHOP.phone.replace(/\s/g, ""); }}><span className="row-ic"><Icon name="phone" size={17} stroke={1.75} /></span>
-          <div className="row-main"><span>{t("pr.support")}</span><b>{SHOP.phone}</b></div></li>
-      </ul>
+        <h2 className="pf-lbl">{t("pf.settings")}</h2>
+        <div className="pf-list">
+          <button type="button" onClick={() => setSheet(true)}><span className="pf-ri"><Icon name="pencil" size={19} stroke={2} /></span>
+            <span><b>{t("pf.namePhone")}</b><small>{[s.profile.name, s.profile.phone].filter(Boolean).join(" · ") || t("pr.noPhone")}</small></span>
+            <Icon name="chevron-right" size={18} stroke={2.2} className="pf-chev" /></button>
+          <div className="pf-row"><span className="pf-ri"><Icon name="bell" size={19} stroke={2} /></span>
+            <span><b>{t("pf.notify")}</b><small>{t("pf.notifyText")}</small></span></div>
+          <button type="button" onClick={() => { location.href = "tel:" + SHOP.phone.replace(/\s/g, ""); }}><span className="pf-ri"><Icon name="headset" size={19} stroke={2} /></span>
+            <span><b>{t("pf.help")}</b><small>{SHOP.phone}</small></span>
+            <Icon name="chevron-right" size={18} stroke={2.2} className="pf-chev" /></button>
+        </div>
 
-      {mode.courier && <div className="pad"><button type="button" className="btn btn-wide" onClick={() => showView("courier")}><Icon name="bike" size={16} stroke={2} />{lang === "ru" ? "Режим курьера" : "Kuryer rejimi"}</button></div>}
+        <h2 className="pf-lbl">{t("pr.lang")}</h2>
+        <LangSwitch />
+        <div className="pf-foot"><span><Icon name="clock" size={13} stroke={2} />{SHOP.workHours}</span><span><Icon name="phone" size={13} stroke={2} />{SHOP.phone}</span></div>
+
+        {mode.courier && <button type="button" className="btn btn-wide pf-courier" onClick={() => showView("courier")}><Icon name="bike" size={16} stroke={2} />{lang === "ru" ? "Режим курьера" : "Kuryer rejimi"}</button>}
+      </div>
       <ProfileSheet open={sheet} onClose={() => setSheet(false)} />
     </div>
   );

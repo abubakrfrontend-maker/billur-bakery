@@ -50,7 +50,13 @@ function Editor({ start, onClose }: { start: Product; onClose: () => void }) {
             </div>
           </div>
         </div>
-        <Pair label="Tavsif" value={p.desc} onChange={(v) => set("desc", v)} area />
+        <Pair label="Qisqa tavsif (nom ostida)" value={p.desc} onChange={(v) => set("desc", v)} area />
+        <Pair label="Batafsil tavsif (ixtiyoriy)" value={p.long ?? { uz: "", ru: "" }} onChange={(v) => set("long", v.uz.trim() || v.ru.trim() ? v : undefined)} area />
+        <div className="a-row">
+          <Field label="Ogʻirligi" hint="Masalan: 150 g"><input value={p.weight ?? ""} onChange={(e) => set("weight", e.target.value || undefined)} maxLength={20} /></Field>
+          <Field label="Kaloriya, kkal"><NumInput value={p.kcal ?? 0} step={10} onChange={(v) => set("kcal", v || undefined)} /></Field>
+          <Field label="Saqlash muddati, kun"><NumInput value={p.shelf ?? 0} step={1} onChange={(v) => set("shelf", v || undefined)} /></Field>
+        </div>
 
         {opts.length === 0 ? (
           <div className="a-row">

@@ -107,6 +107,7 @@ function Details({ o, onClose }: { o: Order; onClose: () => void }) {
             <dt><Icon name="clock" size={15} />Vaqt</dt><dd>{o.time === "asap" ? "Imkon qadar tez" : `Bugun, ${o.time}`}</dd>
             <dt><Icon name={o.pay === "cash" ? "banknote" : "credit-card"} size={15} />Toʻlov</dt><dd>{o.pay === "cash" ? "Naqd pul" : "Karta (terminal)"}</dd>
             {o.comment && <><dt><Icon name="message-circle" size={15} />Izoh</dt><dd>{o.comment}</dd></>}
+            {o.gift && <><dt><Icon name="gift" size={15} />Sodiqlik sovgʻasi</dt><dd><b>{o.gift.uz}</b> qoʻshing ({o.gift.no}-buyurtma)</dd></>}
             {o.rating && <><dt><Icon name="star" size={15} />Mijoz bahosi</dt><dd><span className="a-rating">{"⭐".repeat(o.rating)} {o.rating}/5</span>{o.feedback && <><br />«{o.feedback}»</>}</dd></>}
           </dl>
           <h3>Tarix</h3>
@@ -155,6 +156,7 @@ export default function Orders() {
                   {o.recipient && <div><Icon name="gift" size={15} /><span>{o.recipient.name}<small>Qabul qiladi · {o.recipient.phone}</small></span></div>}
                   {o.courierName && <div><Icon name="bike" size={15} /><span>{o.courierName}<small>{o.status === "way" ? (o.arrivedAt ? "eshik oldida" : "yoʻlda") : o.status === "cooking" ? "biriktirilgan" : "kuryer"}</small></span></div>}
                   <p>{o.lines.map((l) => `${l.qty} × ${getProduct(l.id)?.name.uz ?? l.id}`).join(", ")}</p>
+                  {o.gift && <p className="a-gift">🎁 Sovgʻa: {o.gift.uz}</p>}
                 </div>
                 <footer>
                   <strong>{money(o.total)}</strong>

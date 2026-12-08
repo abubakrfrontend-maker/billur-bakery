@@ -24,6 +24,7 @@ export interface Order {
   courierId?: string; courierName?: string; courierPhone?: string; takenAt?: number; arrivedAt?: number; deliveredAt?: number;
   etaAt?: number; courierLoc?: { lat: number; lng: number; at: number }; cashStatus?: "held" | "pending" | "settled";
   problems?: { code: string; at: number }[];
+  gift?: { uz: string; ru: string; no: number };       // loyalty card gift that comes with this order
   rating?: number; ratedAt?: number; feedback?: string; // the customer's stars after delivery (bot)
 }
 export interface Courier {
