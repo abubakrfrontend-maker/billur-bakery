@@ -31,12 +31,16 @@
   --shadow-2: 0 2px 6px rgb(60 30 10 / .06), 0 14px 32px rgb(60 30 10 / .12);
   --nav-h: 59px;
   --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: 0px; /* set by telegram.ts in full-screen mode */
   --app-w: 390px;
 }
 html { font-size: clamp(14.5PX, calc(100vw / 390 * 16), 19.2PX); -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); font-size: 14px; line-height: 1.4;
   font-weight: 500; -webkit-font-smoothing: antialiased; overscroll-behavior-y: none; }
 body.lock { overflow: hidden; }
+body { padding-top: var(--safe-t); }
+/* full screen: a band under Telegram's own buttons so the page scrolls below it */
+body::before { content: ""; position: fixed; z-index: 45; top: 0; left: 0; right: 0; height: var(--safe-t); background: var(--color-bg); pointer-events: none; }
 button, input, textarea { -webkit-tap-highlight-color: transparent; outline: none; }
 button { cursor: pointer; }
 button:disabled { opacity: .45; cursor: default; }
@@ -44,7 +48,7 @@ button:disabled { opacity: .45; cursor: default; }
 ::-webkit-scrollbar { display: none; }
 * { scrollbar-width: none; }
 
-.app { max-width: var(--app-w); margin: 0 auto; min-height: 100dvh; position: relative; background: var(--color-bg); overflow-x: clip; }
+.app { max-width: var(--app-w); margin: 0 auto; min-height: calc(100dvh - var(--safe-t)); position: relative; background: var(--color-bg); overflow-x: clip; }
 .app.with-nav main { padding-bottom: calc(var(--nav-h) + var(--safe-b) + 28px); }
 main { animation: fade .2s ease-out; }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
@@ -209,7 +213,7 @@ main { animation: fade .2s ease-out; }
 .roundbtn.danger { color: var(--color-danger); }
 .roundbtn.glass { background: rgb(255 255 255 / .92); backdrop-filter: blur(8px); }
 .card { margin: 14px 16px 0; padding: 14px 16px; border-radius: 16px; background: #fff; box-shadow: var(--shadow-1); }
-.pagehead { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: 38px 1fr auto; align-items: center; gap: 12px; padding: 10px 16px;
+.pagehead { position: sticky; top: var(--safe-t); z-index: 20; display: grid; grid-template-columns: 38px 1fr auto; align-items: center; gap: 12px; padding: 10px 16px;
   background: rgb(250 246 241 / .92); backdrop-filter: blur(10px); }
 .pagehead h1 { font-family: var(--font-serif); font-weight: 700; font-size: 20px; color: #33190C; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pagehead-right { min-width: 0; }
@@ -430,7 +434,7 @@ main { animation: fade .2s ease-out; }
 .pcard-min { display: block; font-size: 10.5px; color: var(--color-muted); margin: 8px 2px 0; }
 
 /* ---------- Address picker (map) ---------- */
-.picker { position: fixed; z-index: 65; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: var(--app-w); background: #EDE6DC; overflow: hidden; }
+.picker { position: fixed; z-index: 65; top: var(--safe-t); bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: var(--app-w); background: #EDE6DC; overflow: hidden; }
 .picker-map { position: absolute; inset: 0; }
 .picker-map .leaflet-tile-pane { filter: saturate(.8) sepia(.12); }
 .picker-map .leaflet-control-attribution { font-size: 9px; background: rgb(255 255 255 / .7); }
@@ -559,7 +563,7 @@ main { animation: fade .2s ease-out; }
 /* ---------- Sheet, drawer, toast ---------- */
 .sheet-wrap { position: fixed; z-index: 60; inset: 0; background: rgb(30 14 6 / .45); animation: fadein .2s ease-out; }
 @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
-.sheet { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: var(--app-w); max-height: 88dvh; overflow-y: auto;
+.sheet { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: var(--app-w); max-height: calc(88dvh - var(--safe-t)); overflow-y: auto;
   padding: 8px 16px calc(18px + var(--safe-b)); border-radius: 24px 24px 0 0; background: var(--color-bg); animation: up .26s cubic-bezier(.2, .8, .2, 1) both; }
 .sheet-grip { width: 38px; height: 4px; border-radius: 99px; background: #DDCFC2; margin: 0 auto 8px; }
 .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }

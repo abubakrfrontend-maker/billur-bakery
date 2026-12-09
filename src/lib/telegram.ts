@@ -14,6 +14,23 @@ export function initTelegram() {
     tg.setBackgroundColor?.("#FAF6F1");
     tg.disableVerticalSwipes?.();
   } catch { /* older clients */ }
+  goFullscreen();
+}
+
+/**
+ * On phones the app takes the whole screen (Bot API 8.0+). Telegram then draws its close and menu
+ * buttons over the page, so --safe-t pushes the page below them and the status bar.
+ */
+function goFullscreen() {
+  const mobile = tg.platform === "android" || tg.platform === "ios";
+  if (!mobile || !tg.isVersionAtLeast?.("8.0")) return;
+  const setInset = () => {
+    const top = (tg.isFullscreen ? (tg.safeAreaInset?.top || 0) + (tg.contentSafeAreaInset?.top || 0) : 0);
+    document.documentElement.style.setProperty("--safe-t", `${top}px`);
+  };
+  for (const ev of ["fullscreenChanged", "safeAreaChanged", "contentSafeAreaChanged"]) tg.onEvent?.(ev, setInset);
+  try { if (!tg.isFullscreen) tg.requestFullscreen?.(); } catch { /* not allowed here */ }
+  setInset();
 }
 export const tgUser = (): { id?: number; first_name?: string; last_name?: string; language_code?: string } | undefined => tg?.initDataUnsafe?.user;
 export const haptic = (kind: "light" | "medium" | "success" | "error" = "light") => {
