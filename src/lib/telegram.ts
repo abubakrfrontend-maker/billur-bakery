@@ -1,5 +1,6 @@
 // Thin wrapper over Telegram.WebApp. Every call is optional, so the app also runs in a normal browser.
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { useSyncExternalStore } from "react";
 const tg: any = (window as any).Telegram?.WebApp;
 /** Signed by Telegram; the server checks it to know who is ordering. Empty in a plain browser. */
 export const initData: string = tg?.initData || "";
@@ -24,14 +25,30 @@ export function initTelegram() {
 function goFullscreen() {
   const mobile = tg.platform === "android" || tg.platform === "ios";
   if (!mobile || !tg.isVersionAtLeast?.("8.0")) return;
-  const setInset = () => {
-    const top = (tg.isFullscreen ? (tg.safeAreaInset?.top || 0) + (tg.contentSafeAreaInset?.top || 0) : 0);
-    document.documentElement.style.setProperty("--safe-t", `${top}px`);
-  };
+  const setInset = () => setInsets(Boolean(tg.isFullscreen), tg.safeAreaInset?.top || 0, tg.contentSafeAreaInset?.top || 0);
   for (const ev of ["fullscreenChanged", "safeAreaChanged", "contentSafeAreaChanged"]) tg.onEvent?.(ev, setInset);
   try { if (!tg.isFullscreen) tg.requestFullscreen?.(); } catch { /* not allowed here */ }
   setInset();
 }
+
+/**
+ * Full-screen layout: --tg-sa is the status bar, --tg-csa the strip that holds Telegram's close and
+ * menu buttons (our TopBar shows the logo or page title between them), --safe-t both together.
+ */
+let fullscreen = false;
+const fsListeners = new Set<() => void>();
+function setInsets(on: boolean, sa: number, csa: number) {
+  const root = document.documentElement.style;
+  root.setProperty("--tg-sa", `${on ? sa : 0}px`);
+  root.setProperty("--tg-csa", `${on ? csa : 0}px`);
+  root.setProperty("--safe-t", `${on ? sa + csa : 0}px`);
+  document.documentElement.classList.toggle("tg-fs", on);
+  if (on !== fullscreen) { fullscreen = on; fsListeners.forEach((f) => f()); }
+}
+/** True while the mini app runs full screen inside Telegram. */
+export const useFullscreen = () => useSyncExternalStore((l) => { fsListeners.add(l); return () => fsListeners.delete(l); }, () => fullscreen);
+// Local preview of the full-screen layout in a normal browser: add ?fs to the address.
+if (import.meta.env.DEV && !tg?.initData && new URLSearchParams(location.search).has("fs")) setInsets(true, 40, 46);
 export const tgUser = (): { id?: number; first_name?: string; last_name?: string; language_code?: string } | undefined => tg?.initDataUnsafe?.user;
 export const haptic = (kind: "light" | "medium" | "success" | "error" = "light") => {
   try {

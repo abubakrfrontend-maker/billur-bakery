@@ -1,6 +1,7 @@
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { ICONS, type IconName } from "./icons";
-import { back } from "../lib/router";
+import { back, useRoute } from "../lib/router";
+import { useFullscreen } from "../lib/telegram";
 import { useT } from "../i18n";
 import { num, cur } from "../lib/format";
 import { productImg } from "../lib/db";
@@ -95,8 +96,35 @@ export function Stepper({ qty, onChange, size = "md" }: { qty: number; onChange:
   );
 }
 
+// ---- Full-screen top bar ----------------------------------------------------
+// In Telegram full screen the strip between Telegram's close and menu buttons shows the logo (home)
+// or the page title; the page then hides its own title and back button (Telegram shows a back button).
+const top = { path: "", title: "", v: 0 };
+const topListeners = new Set<() => void>();
+/** The title the full-screen top bar shows on this page. Without it the bar shows the logo. */
+export function useTopTitle(title: string) {
+  const { path } = useRoute();
+  useEffect(() => {
+    Object.assign(top, { path, title, v: top.v + 1 });
+    topListeners.forEach((f) => f());
+  }, [path, title]);
+}
+export function TopBar() {
+  const fs = useFullscreen();
+  const { path } = useRoute();
+  useSyncExternalStore((l) => { topListeners.add(l); return () => topListeners.delete(l); }, () => top.v);
+  if (!fs) return null;
+  const title = top.path === path ? top.title : "";
+  return (
+    <div className="tgbar">
+      {title ? <b>{title}</b> : <span className="tgbar-logo" role="img" aria-label="Billur Bakery"><Mark width={34} /><span>BILLUR BAKERY</span></span>}
+    </div>
+  );
+}
+
 // ---- Inner page header ------------------------------------------------------
 export function PageHead({ title, fallback = "/", right }: { title: string; fallback?: string; right?: ReactNode }) {
+  useTopTitle(title);
   return (
     <header className="pagehead">
       <button type="button" className="roundbtn" aria-label="Back" onClick={() => back(fallback)}><Icon name="chevron-left" size={20} stroke={2} /></button>

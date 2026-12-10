@@ -8,7 +8,7 @@ import { back, go } from "../lib/router";
 import { haptic } from "../lib/telegram";
 import { compact, money, num } from "../lib/format";
 import { useT } from "../i18n";
-import { Empty, Icon, PageHead, Photo, Stepper, pImg, toast } from "../components/ui";
+import { Empty, Icon, PageHead, Photo, Stepper, pImg, toast, useTopTitle } from "../components/ui";
 
 /** "Goes well with": drinks first (for anything that is not a drink), then the same category. */
 function matches(p: Product) {
@@ -23,6 +23,8 @@ export default function ProductPage({ id }: { id: string }) {
   const p = getProduct(id);
   const [opt, setOpt] = useState(p?.opts?.[0].id ?? "");
   const [n, setN] = useState(1);
+  const catOf = p ? getCategory(p.cat) : undefined;
+  useTopTitle(catOf ? l(catOf.name) : "");
 
   if (!p || p.active === false) return <div className="page"><PageHead title="" fallback="/catalog" /><Empty icon="search" title={t("p.notFound")} text="" /></div>;
 

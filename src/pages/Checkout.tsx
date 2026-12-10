@@ -8,7 +8,7 @@ import { back, go } from "../lib/router";
 import { haptic, tgUser } from "../lib/telegram";
 import { formatPhone, money, phoneValid } from "../lib/format";
 import { useT } from "../i18n";
-import { Icon, Sheet, toast } from "../components/ui";
+import { Icon, Sheet, toast, useTopTitle } from "../components/ui";
 import AddressPicker from "../components/AddressPicker";
 import RouteMap from "../components/RouteMap";
 import { addrText, usePicker } from "./Addresses";
@@ -40,6 +40,7 @@ export default function Checkout() {
   const { t, l, lang } = useT();
   const s = useStore();
   const picker = usePicker("checkout");
+  useTopTitle(t("co.title"));
   const [mode] = useState<Mode>(cartMode.v);
   const [addr, setAddr] = useState(s.addresses[s.addresses.length - 1]?.id ?? "");
   const [branch, setBranch] = useState(BRANCHES[0]?.id ?? "");
@@ -108,7 +109,7 @@ export default function Checkout() {
       <div className="co-map">
         <RouteMap to={to ?? me} from={from} />
         <div className="co-bar">
-          <button type="button" className="roundbtn" aria-label="Back" onClick={() => back("/cart")}><Icon name="chevron-left" size={21} stroke={2.2} /></button>
+          <button type="button" className="roundbtn co-back" aria-label="Back" onClick={() => back("/cart")}><Icon name="chevron-left" size={21} stroke={2.2} /></button>
           {mode === "delivery" && <button type="button" className="roundbtn" aria-label={t("map.locate")} onClick={locate}><Icon name="locate-fixed" size={19} stroke={2} /></button>}
         </div>
         {(to || mode === "pickup") && (

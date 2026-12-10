@@ -3,7 +3,7 @@ import { back, canGoBack, go, useRoute } from "./lib/router";
 import { cartCount, statusOf, unreadOrders, useStore, type Status } from "./lib/store";
 import { haptic, setBackButton } from "./lib/telegram";
 import { useT, type Key } from "./i18n";
-import { HomeFill, Icon, Logo, ToastHost, toast } from "./components/ui";
+import { HomeFill, Icon, Logo, ToastHost, TopBar, toast } from "./components/ui";
 import type { IconName } from "./components/icons";
 import Home from "./pages/Home";
 import Catalog from "./pages/Catalog";
@@ -96,6 +96,7 @@ export default function App() {
 
   return (
     <div className={"app" + (nav ? " with-nav" : "")}>
+      <TopBar />
       <main key={route.name}>{page}</main>
       {nav && <BottomNav active={route.name} />}
       <ToastHost />

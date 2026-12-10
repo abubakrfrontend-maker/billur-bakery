@@ -5,7 +5,7 @@ import { go } from "../lib/router";
 import { haptic } from "../lib/telegram";
 import { money, num } from "../lib/format";
 import { useT } from "../i18n";
-import { Empty, Icon, Mark, Photo, Stepper, pImg, toast } from "../components/ui";
+import { Empty, Icon, Mark, Photo, Stepper, pImg, toast, useTopTitle } from "../components/ui";
 
 export function PromoField() {
   const { t, lang } = useT();
@@ -58,6 +58,7 @@ export default function Cart() {
   const { t, l, lang } = useT();
   const s = useStore();
   const [mode, setMode] = useState<Mode>(cartMode.v);
+  useTopTitle(t("cart.title"));
   const lines = cartLines(s);
   const tt = totals(s, mode);
   const pick = (m: Mode) => { cartMode.v = m; setMode(m); haptic("light"); };

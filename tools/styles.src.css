@@ -32,6 +32,7 @@
   --nav-h: 59px;
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-t: 0px; /* set by telegram.ts in full-screen mode */
+  --tg-sa: 0px; --tg-csa: 0px;
   --app-w: 390px;
 }
 html { font-size: clamp(14.5PX, calc(100vw / 390 * 16), 19.2PX); -webkit-text-size-adjust: 100%; }
@@ -851,3 +852,28 @@ main { animation: fade .2s ease-out; }
 .pf-courier { margin-top: 18px; }
 .pf .langsw { border-radius: 16px; }
 .pf .langsw button { height: 40px; border-radius: 12px; font-size: 13px; font-weight: 800; }
+
+/* ---- Telegram full screen: logo / page title between Telegram's buttons ---- */
+.tgbar { position: fixed; z-index: 46; top: var(--tg-sa); left: 50%; transform: translateX(-50%); width: 100%; max-width: var(--app-w);
+  height: var(--tg-csa); padding: 0 104px; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.tgbar b { font: 700 18px/1.1 var(--font-serif); color: #33190C; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tgbar-logo { display: flex; align-items: center; gap: 7px; color: #682905; }
+.tgbar-logo > span { font-size: 12px; font-weight: 800; letter-spacing: .08em; white-space: nowrap; }
+.hb-pin { display: none; }
+.tg-fs .hb-top { height: auto; padding-top: 6px; }
+.tg-fs .hb-brand > .mark, .tg-fs .hb-brand b { display: none; }
+.tg-fs .hb-pin { display: block; flex: none; color: var(--color-accent); }
+.tg-fs .hb-brand { gap: 6px; }
+.tg-fs .hb-brand small { margin: 0; font-size: 14px; font-weight: 700; color: var(--color-ink); max-width: 250px; }
+.tg-fs .bigtitle, .tg-fs .pf-ttl, .tg-fs .ct-ttl h1 { display: none; }
+.tg-fs .ct-ttl { justify-content: flex-end; padding-top: 6px; }
+.tg-fs .ct-mode { margin-top: 8px; }
+.tg-fs .pagehead > .roundbtn:first-child, .tg-fs .pagehead h1 { display: none; }
+.tg-fs .pagehead { display: flex; justify-content: flex-end; }
+.tg-fs .pagehead:has(.pagehead-right:empty) { display: none; }
+.tg-fs .pd-bar { position: absolute; z-index: 2; top: 10px; right: 16px; }
+.tg-fs .pd-bar > .roundbtn:first-child, .tg-fs .pd-bar b { display: none; }
+.tg-fs .co-back { visibility: hidden; }
+/* the product stage's warm glow starts under Telegram's buttons */
+body:has(.pd-stage)::before { background: #F3E3D0; }
+.tg-fs .mn-sbar { margin-top: 6px; }

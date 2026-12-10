@@ -8,7 +8,8 @@ import { go } from "../lib/router";
 import { haptic } from "../lib/telegram";
 import { money } from "../lib/format";
 import { useT } from "../i18n";
-import { Empty, Icon, Photo, Sheet, pImg, toast } from "../components/ui";
+import { Empty, Icon, Photo, Sheet, pImg, toast, useTopTitle } from "../components/ui";
+import { useFullscreen } from "../lib/telegram";
 
 // Card heights repeat in this order, so the two columns stagger like a pin board.
 const HEIGHTS = [230, 180, 200, 250, 230, 180, 200, 170];
@@ -48,6 +49,8 @@ const memo = { q: "", sort: "pop" as Sort, sale: false };
 
 export default function Catalog({ cat }: { cat: string }) {
   const { t, l } = useT();
+  useTopTitle(t("cat.title"));
+  const fs = useFullscreen();
   const [q, setQ] = useState(memo.q);
   const [sort, setSort] = useState<Sort>(memo.sort);
   const [sale, setSale] = useState(memo.sale);
@@ -85,8 +88,8 @@ export default function Catalog({ cat }: { cat: string }) {
 
   return (
     <div className="page catalog mn">
-      <div className="mn-ttl"><h1>{t("cat.title")}</h1>
-        <button type="button" className="tb-btn" aria-label={t("fav.title")} onClick={() => go("/favorites")}><Icon name="heart" size={22} stroke={1.8} /></button></div>
+      {!fs && <div className="mn-ttl"><h1>{t("cat.title")}</h1>
+        <button type="button" className="tb-btn" aria-label={t("fav.title")} onClick={() => go("/favorites")}><Icon name="heart" size={22} stroke={1.8} /></button></div>}
       <div className="searchrow mn-sbar">
         <label className="search">
           <Icon name="search" size={17} stroke={2} />
@@ -96,6 +99,7 @@ export default function Catalog({ cat }: { cat: string }) {
         <button type="button" className={"filterbtn" + (filtered ? " on" : "")} aria-label={t("sort.title")} onClick={() => setSheet(true)}>
           <Icon name="sliders-horizontal" size={18} stroke={2} />{filtered && <i />}
         </button>
+        {fs && <button type="button" className="filterbtn" aria-label={t("fav.title")} onClick={() => go("/favorites")}><Icon name="heart" size={18} stroke={2} /></button>}
       </div>
 
       <div className="mn-chips" ref={chips}>

@@ -6,7 +6,7 @@ import { go } from "../lib/router";
 import { haptic } from "../lib/telegram";
 import { formatPhone, money, phoneValid } from "../lib/format";
 import { useT } from "../i18n";
-import { Empty, Icon, Mark, PageHead, Photo, Sheet, toast } from "../components/ui";
+import { Empty, Icon, Mark, PageHead, Photo, Sheet, toast, useTopTitle } from "../components/ui";
 import type { IconName } from "../components/icons";
 import { GridCard } from "../components/cards";
 import { showView, useMode } from "../courier/mode";
@@ -28,6 +28,7 @@ export function Favorites() {
 
 export function Promos() {
   const { t, l, lang } = useT();
+  useTopTitle(t("promos.title"));
   const s = useStore();
   const sale = PRODUCTS.filter((p) => p.old);
 
@@ -142,6 +143,7 @@ export function loyalty(done: number, every: number) {
 
 export function Profile() {
   const { t, l, lang } = useT();
+  useTopTitle(t("pr.title"));
   const mode = useMode();
   const s = useStore();
   const [sheet, setSheet] = useState(false);

@@ -73,6 +73,7 @@ export default function Home() {
       <header className="hb-top">
         <button type="button" className="hb-brand" onClick={() => go("/addresses")}>
           <Mark width={40} />
+          <Icon name="map-pin" size={20} stroke={2} className="hb-pin" />
           <span><b>BILLUR BAKERY</b><small><span>{addr ? (addr.title || addr.street) : t("home.pickAddr")}</span><Icon name="chevron-down" size={12} stroke={2.4} /></small></span>
         </button>
         <div className="hb-tools">
